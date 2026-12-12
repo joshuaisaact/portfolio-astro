@@ -36,7 +36,10 @@ html {
 }
 
 /* Balance all headings to prevent orphans */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   text-wrap: balance;
 }
 
@@ -92,7 +95,9 @@ html.dark {
   font-size: 0.9em;
   color: #1a1a1a;
   font-weight: 400;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
 }
 
 .dark .prose :not(pre) > code {
@@ -139,7 +144,9 @@ html.dark {
   padding: 0.25rem 0.5rem;
   font-size: 0.75rem;
   color: rgb(229 231 235);
-  transition: background-color 0.15s, opacity 0.15s;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
   backdrop-filter: blur(8px);
   opacity: 0;
 }
@@ -164,7 +171,9 @@ html.dark {
 .article-title {
   font-family: var(--font-fraunces);
   font-weight: 600;
-  font-variation-settings: "SOFT" 50, "WONK" 1;
+  font-variation-settings:
+    "SOFT" 50,
+    "WONK" 1;
 }
 
 /* Vertical rhythm - 8px baseline grid */
@@ -209,7 +218,9 @@ html.dark {
 .prose h4 {
   font-family: var(--font-fraunces);
   font-weight: 600;
-  font-variation-settings: "SOFT" 50, "WONK" 1;
+  font-variation-settings:
+    "SOFT" 50,
+    "WONK" 1;
   text-wrap: balance;
 }
 

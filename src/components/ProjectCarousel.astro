@@ -15,19 +15,17 @@ const { projects } = Astro.props;
     <!-- Carousel Viewport -->
     <div class="embla__viewport overflow-hidden py-2">
       <div class="embla__container flex gap-3 sm:gap-4" role="list">
-        {
-          projects.map((project, index) => (
-            <div
-              class="embla__slide flex-[0_0_90%] md:flex-[0_0_calc(50%-0.5rem)] min-w-0 stagger-in"
-              data-stagger-delay={index * 100}
-              role="listitem"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
-            >
-              <ProjectCard project={project} variant="full" />
-            </div>
-          ))
-        }
+        {projects.map((project, index) => (
+          <div
+            class="embla__slide flex-[0_0_90%] md:flex-[0_0_calc(50%-0.5rem)] min-w-0 stagger-in"
+            data-stagger-delay={index * 100}
+            role="listitem"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
+          >
+            <ProjectCard project={project} variant="full" />
+          </div>
+        ))}
       </div>
     </div>
 
@@ -71,23 +69,21 @@ const { projects } = Astro.props;
       role="tablist"
       aria-label="Slide navigation"
     >
-      {
-        projects.map((_, index) => (
-          <button
-            type="button"
-            class:list={[
-              "embla__dot relative w-2.5 h-2.5 rounded-full transition-colors duration-200 after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']",
-              index === 0
-                ? "bg-blue-600 dark:bg-blue-500"
-                : "bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500",
-            ]}
-            role="tab"
-            aria-label={`Go to slide ${index + 1}`}
-            aria-selected={index === 0 ? "true" : "false"}
-            data-index={index}
-          />
-        ))
-      }
+      {projects.map((_, index) => (
+        <button
+          type="button"
+          class:list={[
+            "embla__dot relative w-2.5 h-2.5 rounded-full transition-colors duration-200 after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']",
+            index === 0
+              ? "bg-blue-600 dark:bg-blue-500"
+              : "bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500",
+          ]}
+          role="tab"
+          aria-label={`Go to slide ${index + 1}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          data-index={index}
+        />
+      ))}
     </div>
   </div>
 </section>
@@ -128,11 +124,21 @@ const { projects } = Astro.props;
         const isSelected = index === selected;
         dot.setAttribute("aria-selected", isSelected ? "true" : "false");
         if (isSelected) {
-          dot.classList.remove("bg-gray-300", "dark:bg-gray-600", "hover:bg-gray-400", "dark:hover:bg-gray-500");
+          dot.classList.remove(
+            "bg-gray-300",
+            "dark:bg-gray-600",
+            "hover:bg-gray-400",
+            "dark:hover:bg-gray-500",
+          );
           dot.classList.add("bg-blue-600", "dark:bg-blue-500");
         } else {
           dot.classList.remove("bg-blue-600", "dark:bg-blue-500");
-          dot.classList.add("bg-gray-300", "dark:bg-gray-600", "hover:bg-gray-400", "dark:hover:bg-gray-500");
+          dot.classList.add(
+            "bg-gray-300",
+            "dark:bg-gray-600",
+            "hover:bg-gray-400",
+            "dark:hover:bg-gray-500",
+          );
         }
       });
     };

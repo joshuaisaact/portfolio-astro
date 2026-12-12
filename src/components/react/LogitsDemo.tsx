@@ -82,10 +82,10 @@ const LogitsDemo: React.FC = () => {
 
   const cursorText = useTypewriter(example.cursor, 100);
 
-  const maxLogit = Math.max(...example.candidates.map(c => c.logit));
-  const minLogit = Math.min(...example.candidates.map(c => c.logit));
+  const maxLogit = Math.max(...example.candidates.map((c) => c.logit));
+  const minLogit = Math.min(...example.candidates.map((c) => c.logit));
   const logitRange = maxLogit - minLogit;
-  const maxProb = Math.max(...example.candidates.map(c => c.prob));
+  const maxProb = Math.max(...example.candidates.map((c) => c.prob));
 
   return (
     <div className="not-prose my-10 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
@@ -94,7 +94,9 @@ const LogitsDemo: React.FC = () => {
         <div className="font-mono text-base sm:text-lg leading-relaxed overflow-x-auto">
           <span className="text-gray-500 select-none">{">>> "}</span>
           {example.context.map((t, i) => (
-            <span key={i} className="text-gray-300">{t}</span>
+            <span key={i} className="text-gray-300">
+              {t}
+            </span>
           ))}
           <span className="text-emerald-400">{cursorText}</span>
           <span
@@ -113,7 +115,10 @@ const LogitsDemo: React.FC = () => {
             {EXAMPLES.map((ex, i) => (
               <button
                 key={i}
-                onClick={() => { setExampleIdx(i); setShowProbs(false); }}
+                onClick={() => {
+                  setExampleIdx(i);
+                  setShowProbs(false);
+                }}
                 className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
                   exampleIdx === i
                     ? "bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
@@ -138,7 +143,9 @@ const LogitsDemo: React.FC = () => {
 
         {/* Column header */}
         <div className="flex items-center gap-3 mb-2 pl-9">
-          <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-16 shrink-0">token</span>
+          <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-16 shrink-0">
+            token
+          </span>
           <div className="flex-1" />
           <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-20 text-right shrink-0">
             {showProbs ? "probability" : "logit"}
@@ -157,11 +164,13 @@ const LogitsDemo: React.FC = () => {
                 <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-6 text-right shrink-0">
                   {i + 1}
                 </span>
-                <span className={`font-mono text-sm sm:text-base w-16 shrink-0 truncate ${
-                  i === 0
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                    : "text-gray-600 dark:text-gray-400"
-                }`}>
+                <span
+                  className={`font-mono text-sm sm:text-base w-16 shrink-0 truncate ${
+                    i === 0
+                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                      : "text-gray-600 dark:text-gray-400"
+                  }`}
+                >
                   {c.token}
                 </span>
                 <div className="flex-1 h-7 sm:h-8 relative rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800">
@@ -174,19 +183,20 @@ const LogitsDemo: React.FC = () => {
                     style={{ width: `${barWidth}%` }}
                   />
                 </div>
-                <span className={`font-mono text-sm w-20 text-right shrink-0 tabular-nums ${
-                  i === 0
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                    : "text-gray-400 dark:text-gray-500"
-                }`}>
+                <span
+                  className={`font-mono text-sm w-20 text-right shrink-0 tabular-nums ${
+                    i === 0
+                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                      : "text-gray-400 dark:text-gray-500"
+                  }`}
+                >
                   {showProbs
                     ? c.prob >= 0.01
                       ? `${(c.prob * 100).toFixed(1)}%`
                       : c.prob >= 0.001
                         ? `${(c.prob * 100).toFixed(2)}%`
                         : `${(c.prob * 100).toFixed(3)}%`
-                    : c.logit.toFixed(1)
-                  }
+                    : c.logit.toFixed(1)}
                 </span>
               </div>
             );
@@ -202,9 +212,8 @@ const LogitsDemo: React.FC = () => {
             more tokens
             {showProbs && (
               <span>
-                , sharing {(example.restProbSum * 100).toFixed(
-                  example.restProbSum < 0.01 ? 3 : 1
-                )}% of probability
+                , sharing {(example.restProbSum * 100).toFixed(example.restProbSum < 0.01 ? 3 : 1)}%
+                of probability
               </span>
             )}
           </span>

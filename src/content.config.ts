@@ -33,9 +33,7 @@ const projects = defineCollection({
       videoPreviewSrc: z.string().optional(),
       posterImage: image().optional(),
       award: z.string().optional(),
-      projectType: z
-        .enum(["application", "tool", "library", "starter"])
-        .optional(),
+      projectType: z.enum(["application", "tool", "library", "starter"]).optional(),
     }),
 });
 

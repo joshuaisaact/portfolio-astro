@@ -154,8 +154,7 @@ const MockSessionSuggestion: React.FC<MockSessionSuggestionProps> = ({
               <span className="text-xs text-gray-600">Level</span>
             </div>
             <div className="text-sm font-medium text-purple-700">
-              {sessionParams.difficulty.charAt(0).toUpperCase() +
-                sessionParams.difficulty.slice(1)}
+              {sessionParams.difficulty.charAt(0).toUpperCase() + sessionParams.difficulty.slice(1)}
             </div>
           </div>
 
@@ -188,9 +187,7 @@ const MockSessionSuggestion: React.FC<MockSessionSuggestionProps> = ({
               )}
               {sessionParams.anatomicalFocus && (
                 <>
-                  {sessionParams.focusArea && (
-                    <span className="text-gray-400">•</span>
-                  )}
+                  {sessionParams.focusArea && <span className="text-gray-400">•</span>}
                   <span className="text-sm text-blue-600">
                     {formatDisplay(sessionParams.anatomicalFocus)}
                   </span>
@@ -198,8 +195,7 @@ const MockSessionSuggestion: React.FC<MockSessionSuggestionProps> = ({
               )}
               {sessionParams.poseType && (
                 <>
-                  {(sessionParams.focusArea ||
-                    sessionParams.anatomicalFocus) && (
+                  {(sessionParams.focusArea || sessionParams.anatomicalFocus) && (
                     <span className="text-gray-400">•</span>
                   )}
                   <span className="text-sm text-green-600">
@@ -211,9 +207,7 @@ const MockSessionSuggestion: React.FC<MockSessionSuggestionProps> = ({
                 <>
                   {(sessionParams.focusArea ||
                     sessionParams.anatomicalFocus ||
-                    sessionParams.poseType) && (
-                    <span className="text-gray-400">•</span>
-                  )}
+                    sessionParams.poseType) && <span className="text-gray-400">•</span>}
                   <span className="text-sm text-orange-600">
                     {formatDisplay(sessionParams.sequenceStyle)}
                   </span>
@@ -224,12 +218,8 @@ const MockSessionSuggestion: React.FC<MockSessionSuggestionProps> = ({
                   {(sessionParams.focusArea ||
                     sessionParams.anatomicalFocus ||
                     sessionParams.poseType ||
-                    sessionParams.sequenceStyle) && (
-                    <span className="text-gray-400">•</span>
-                  )}
-                  <span className="text-sm text-teal-600">
-                    🌬️ Breathwork Focus
-                  </span>
+                    sessionParams.sequenceStyle) && <span className="text-gray-400">•</span>}
+                  <span className="text-sm text-teal-600">🌬️ Breathwork Focus</span>
                 </>
               )}
             </div>

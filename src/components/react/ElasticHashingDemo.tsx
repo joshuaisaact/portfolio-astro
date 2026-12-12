@@ -14,8 +14,10 @@ interface Slot {
 type TierSlots = Slot[][];
 
 function initializeTiers(): TierSlots {
-  return TIERS.map(size =>
-    Array(size).fill(null).map(() => ({ key: null, probes: 0, offset: 0 }))
+  return TIERS.map((size) =>
+    Array(size)
+      .fill(null)
+      .map(() => ({ key: null, probes: 0, offset: 0 })),
   );
 }
 
@@ -29,9 +31,32 @@ function hashString(str: string, size: number): number {
 
 function generateRandomKey(): string {
   const names = [
-    "alice", "bob", "carol", "dave", "eve", "frank", "grace", "henry",
-    "iris", "jack", "kate", "leo", "maya", "nick", "olive", "paul",
-    "quinn", "rose", "sam", "tara", "uma", "vic", "walt", "xena", "yuri", "zoe"
+    "alice",
+    "bob",
+    "carol",
+    "dave",
+    "eve",
+    "frank",
+    "grace",
+    "henry",
+    "iris",
+    "jack",
+    "kate",
+    "leo",
+    "maya",
+    "nick",
+    "olive",
+    "paul",
+    "quinn",
+    "rose",
+    "sam",
+    "tara",
+    "uma",
+    "vic",
+    "walt",
+    "xena",
+    "yuri",
+    "zoe",
   ];
   return names[Math.floor(Math.random() * names.length)] + Math.floor(Math.random() * 100);
 }
@@ -48,15 +73,21 @@ const ElasticHashingDemo: React.FC = () => {
   const [tiers, setTiers] = useState<TierSlots>(initializeTiers);
   const [totalProbes, setTotalProbes] = useState(0);
   const [insertCount, setInsertCount] = useState(0);
-  const [lastInsert, setLastInsert] = useState<{ key: string; tier: number; slot: number; probes: number; offset: number } | null>(null);
+  const [lastInsert, setLastInsert] = useState<{
+    key: string;
+    tier: number;
+    slot: number;
+    probes: number;
+    offset: number;
+  } | null>(null);
 
-  const filledSlots = tiers.flat().filter(s => s.key !== null);
+  const filledSlots = tiers.flat().filter((s) => s.key !== null);
   const filledCount = filledSlots.length;
   const loadFactor = Math.round((filledCount / TOTAL_SLOTS) * 100);
   const avgProbes = insertCount > 0 ? (totalProbes / insertCount).toFixed(1) : "0";
   // Worst lookup = max probes/offset of any key currently in the table
-  const maxProbes = filledSlots.length > 0 ? Math.max(...filledSlots.map(s => s.probes)) : 0;
-  const maxOffset = filledSlots.length > 0 ? Math.max(...filledSlots.map(s => s.offset)) : 0;
+  const maxProbes = filledSlots.length > 0 ? Math.max(...filledSlots.map((s) => s.probes)) : 0;
+  const maxOffset = filledSlots.length > 0 ? Math.max(...filledSlots.map((s) => s.offset)) : 0;
 
   // Elastic hashing: interleaved probing across tiers
   // Key insight: check offset 0 in ALL tiers, then offset 1 in ALL tiers, etc.
@@ -65,7 +96,7 @@ const ElasticHashingDemo: React.FC = () => {
     if (filledCount >= TOTAL_SLOTS - 1) return;
 
     const key = generateRandomKey();
-    const newTiers = tiers.map(tier => tier.map(slot => ({ ...slot })));
+    const newTiers = tiers.map((tier) => tier.map((slot) => ({ ...slot })));
 
     let probes = 0;
     let inserted = false;
@@ -74,7 +105,7 @@ const ElasticHashingDemo: React.FC = () => {
     let insertOffset = 0;
 
     // Precompute hash for each tier
-    const hashes = TIERS.map(size => hashString(key, size));
+    const hashes = TIERS.map((size) => hashString(key, size));
 
     // Interleaved probing: for each offset, try ALL tiers before increasing offset
     const maxTierSize = TIERS[0]; // Largest tier
@@ -99,55 +130,58 @@ const ElasticHashingDemo: React.FC = () => {
     if (inserted) {
       setTiers(newTiers);
       setLastInsert({ key, tier: insertTier, slot: insertSlot, probes, offset: insertOffset });
-      setTotalProbes(prev => prev + probes);
-      setInsertCount(prev => prev + 1);
+      setTotalProbes((prev) => prev + probes);
+      setInsertCount((prev) => prev + 1);
     }
   }, [tiers, filledCount]);
 
-  const insertMany = useCallback((count: number) => {
-    let currentTiers = tiers.map(tier => tier.map(slot => ({ ...slot })));
-    let currentTotal = totalProbes;
-    let currentCount = insertCount;
-    let currentFilled = filledCount;
+  const insertMany = useCallback(
+    (count: number) => {
+      let currentTiers = tiers.map((tier) => tier.map((slot) => ({ ...slot })));
+      let currentTotal = totalProbes;
+      let currentCount = insertCount;
+      let currentFilled = filledCount;
 
-    for (let i = 0; i < count && currentFilled < TOTAL_SLOTS - 1; i++) {
-      const key = generateRandomKey();
+      for (let i = 0; i < count && currentFilled < TOTAL_SLOTS - 1; i++) {
+        const key = generateRandomKey();
 
-      let probes = 0;
-      let inserted = false;
+        let probes = 0;
+        let inserted = false;
 
-      // Precompute hash for each tier
-      const hashes = TIERS.map(size => hashString(key, size));
+        // Precompute hash for each tier
+        const hashes = TIERS.map((size) => hashString(key, size));
 
-      // Interleaved probing: for each offset, try ALL tiers before increasing offset
-      const maxTierSize = TIERS[0];
-      for (let offset = 0; offset < maxTierSize && !inserted; offset++) {
-        for (let tierIdx = 0; tierIdx < TIERS.length && !inserted; tierIdx++) {
-          const tierSize = TIERS[tierIdx];
-          if (offset >= tierSize) continue;
+        // Interleaved probing: for each offset, try ALL tiers before increasing offset
+        const maxTierSize = TIERS[0];
+        for (let offset = 0; offset < maxTierSize && !inserted; offset++) {
+          for (let tierIdx = 0; tierIdx < TIERS.length && !inserted; tierIdx++) {
+            const tierSize = TIERS[tierIdx];
+            if (offset >= tierSize) continue;
 
-          const slotIdx = (hashes[tierIdx] + offset) % tierSize;
-          probes++;
+            const slotIdx = (hashes[tierIdx] + offset) % tierSize;
+            probes++;
 
-          if (currentTiers[tierIdx][slotIdx].key === null) {
-            currentTiers[tierIdx][slotIdx] = { key, probes, offset };
-            inserted = true;
+            if (currentTiers[tierIdx][slotIdx].key === null) {
+              currentTiers[tierIdx][slotIdx] = { key, probes, offset };
+              inserted = true;
+            }
           }
+        }
+
+        if (inserted) {
+          currentTotal += probes;
+          currentCount++;
+          currentFilled++;
         }
       }
 
-      if (inserted) {
-        currentTotal += probes;
-        currentCount++;
-        currentFilled++;
-      }
-    }
-
-    setTiers(currentTiers);
-    setTotalProbes(currentTotal);
-    setInsertCount(currentCount);
-    setLastInsert(null);
-  }, [tiers, totalProbes, insertCount, filledCount]);
+      setTiers(currentTiers);
+      setTotalProbes(currentTotal);
+      setInsertCount(currentCount);
+      setLastInsert(null);
+    },
+    [tiers, totalProbes, insertCount, filledCount],
+  );
 
   const reset = useCallback(() => {
     setTiers(initializeTiers());
@@ -217,8 +251,14 @@ const ElasticHashingDemo: React.FC = () => {
           <div className="text-xs text-gray-500 dark:text-gray-400">Avg Lookup</div>
         </div>
         <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <div className={`text-2xl font-bold ${maxOffset > 4 ? 'text-red-500' : 'text-emerald-500'}`}>
-            {maxOffset}<span className="text-base text-gray-400 dark:text-gray-500"> offset{maxOffset !== 1 ? 's' : ''}</span>
+          <div
+            className={`text-2xl font-bold ${maxOffset > 4 ? "text-red-500" : "text-emerald-500"}`}
+          >
+            {maxOffset}
+            <span className="text-base text-gray-400 dark:text-gray-500">
+              {" "}
+              offset{maxOffset !== 1 ? "s" : ""}
+            </span>
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">{maxProbes} checks</div>
         </div>
@@ -233,16 +273,21 @@ const ElasticHashingDemo: React.FC = () => {
             </div>
             <div className="flex gap-1 flex-wrap">
               {tier.map((slot, slotIdx) => {
-                const isLastInsert = lastInsert && lastInsert.tier === tierIdx && lastInsert.slot === slotIdx;
+                const isLastInsert =
+                  lastInsert && lastInsert.tier === tierIdx && lastInsert.slot === slotIdx;
                 return (
                   <div
                     key={slotIdx}
                     className={`
                       w-6 h-6 sm:w-7 sm:h-7 rounded transition-all duration-300
                       ${getSlotColor(slot.offset, slot.key === null)}
-                      ${isLastInsert ? 'ring-2 ring-blue-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900' : ''}
+                      ${isLastInsert ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900" : ""}
                     `}
-                    title={slot.key ? `${slot.key} (offset ${slot.offset}, ${slot.probes} checks)` : 'Empty'}
+                    title={
+                      slot.key
+                        ? `${slot.key} (offset ${slot.offset}, ${slot.probes} checks)`
+                        : "Empty"
+                    }
                   />
                 );
               })}
@@ -278,10 +323,18 @@ const ElasticHashingDemo: React.FC = () => {
       {/* Last Insert Info */}
       {lastInsert && (
         <div className="text-center text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-          <span className="font-mono font-medium text-gray-900 dark:text-gray-100">"{lastInsert.key}"</span>
-          {' → '}inserted into <span className="text-blue-500 font-medium">Tier {lastInsert.tier}</span>
-          {' '}at <span className={lastInsert.offset > 3 ? 'text-orange-500' : 'text-emerald-500'}>offset {lastInsert.offset}</span>
-          <span className="text-gray-400"> ({lastInsert.probes} check{lastInsert.probes !== 1 ? 's' : ''})</span>
+          <span className="font-mono font-medium text-gray-900 dark:text-gray-100">
+            "{lastInsert.key}"
+          </span>
+          {" → "}inserted into{" "}
+          <span className="text-blue-500 font-medium">Tier {lastInsert.tier}</span> at{" "}
+          <span className={lastInsert.offset > 3 ? "text-orange-500" : "text-emerald-500"}>
+            offset {lastInsert.offset}
+          </span>
+          <span className="text-gray-400">
+            {" "}
+            ({lastInsert.probes} check{lastInsert.probes !== 1 ? "s" : ""})
+          </span>
         </div>
       )}
     </div>

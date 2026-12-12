@@ -14,9 +14,7 @@ const beforeTheme = navLinks.slice(0, 3);
 const afterTheme = navLinks.slice(3);
 ---
 
-<header
-  class="sticky top-0 z-50 w-full backdrop-blur-lg border-b border-gray-200 bg-white/80 dark:border-gray-800/50 dark:bg-gray-900/80"
->
+<header class="sticky top-0 z-50 w-full backdrop-blur-lg border-b border-gray-200 bg-white/80 dark:border-gray-800/50 dark:bg-gray-900/80">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <nav class="flex h-14 items-center justify-between">
       <a
@@ -36,18 +34,16 @@ const afterTheme = navLinks.slice(3);
 
       {/* Desktop navigation */}
       <ul class="hidden items-center gap-8 md:flex">
-        {
-          beforeTheme.map(({ href, label }) => (
-            <li>
-              <a
-                href={href}
-                class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
+        {beforeTheme.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
         <li>
           <button
             type="button"
@@ -57,57 +53,53 @@ const afterTheme = navLinks.slice(3);
             Theme
           </button>
         </li>
-        {
-          afterTheme.map(({ href, label }) => (
-            <li>
-              <a
-                href={href}
-                class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
-              >
-                {label}
-              </a>
-            </li>
-          ))
-        }
+        {afterTheme.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
       </ul>
 
       <div class="flex items-center gap-3 md:gap-6">
         <div class="hidden items-center gap-6 md:flex">
-          {
-            [
-              {
-                href: "https://www.linkedin.com/in/joshuatuddenham/",
-                icon: "/media/nav/linkedin-original.svg",
-                label: "LinkedIn",
-              },
-              {
-                href: "https://github.com/joshuaisaact",
-                icon: "/media/nav/github.svg",
-                label: "GitHub",
-              },
-              {
-                href: "https://bsky.app/profile/joshtuddenham.dev",
-                icon: "/media/nav/bluesky.svg",
-                label: "Bluesky",
-              },
-            ].map(({ href, icon, label }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="relative opacity-80 hover:opacity-100 transition-opacity after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']"
-              >
-                <Image
-                  src={icon}
-                  alt={label}
-                  width={20}
-                  height={20}
-                  loading="eager"
-                  class={label === "GitHub" ? "dark:invert" : ""}
-                />
-              </a>
-            ))
-          }
+          {[
+            {
+              href: "https://www.linkedin.com/in/joshuatuddenham/",
+              icon: "/media/nav/linkedin-original.svg",
+              label: "LinkedIn",
+            },
+            {
+              href: "https://github.com/joshuaisaact",
+              icon: "/media/nav/github.svg",
+              label: "GitHub",
+            },
+            {
+              href: "https://bsky.app/profile/joshtuddenham.dev",
+              icon: "/media/nav/bluesky.svg",
+              label: "Bluesky",
+            },
+          ].map(({ href, icon, label }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="relative opacity-80 hover:opacity-100 transition-opacity after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']"
+            >
+              <Image
+                src={icon}
+                alt={label}
+                width={20}
+                height={20}
+                loading="eager"
+                class={label === "GitHub" ? "dark:invert" : ""}
+              />
+            </a>
+          ))}
         </div>
         <ThemeIcon />
 
@@ -143,22 +135,18 @@ const afterTheme = navLinks.slice(3);
     class="md:hidden absolute top-full left-0 right-0 grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-in data-[state=open]:grid-rows-[1fr] data-[state=open]:duration-300 data-[state=open]:ease-[cubic-bezier(0.2,0,0,1)]"
   >
     <div class="overflow-hidden">
-      <div
-        class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-4 space-y-3"
-      >
+      <div class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-4 space-y-3">
         <ul class="space-y-1">
-          {
-            beforeTheme.map(({ href, label }) => (
-              <li>
-                <a
-                  href={href}
-                  class="block px-3 py-2 rounded-md text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 dark:hover:text-gray-100 transition-colors"
-                >
-                  {label}
-                </a>
-              </li>
-            ))
-          }
+          {beforeTheme.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="block px-3 py-2 rounded-md text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 dark:hover:text-gray-100 transition-colors"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
           <li>
             <button
               type="button"
@@ -168,64 +156,59 @@ const afterTheme = navLinks.slice(3);
               Theme
             </button>
           </li>
-          {
-            afterTheme.map(({ href, label }) => (
-              <li>
-                <a
-                  href={href}
-                  class="block px-3 py-2 rounded-md text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 dark:hover:text-gray-100 transition-colors"
-                >
-                  {label}
-                </a>
-              </li>
-            ))
-          }
+          {afterTheme.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="block px-3 py-2 rounded-md text-base text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 dark:hover:text-gray-100 transition-colors"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
         <div
           data-mobile-socials
           class="flex items-center gap-4 px-3 pt-3 border-t border-gray-200 dark:border-gray-800"
         >
-          {
-            [
-              {
-                href: "https://www.linkedin.com/in/joshuatuddenham/",
-                icon: "/media/nav/linkedin-original.svg",
-                label: "LinkedIn",
-              },
-              {
-                href: "https://github.com/joshuaisaact",
-                icon: "/media/nav/github.svg",
-                label: "GitHub",
-              },
-              {
-                href: "https://bsky.app/profile/joshtuddenham.dev",
-                icon: "/media/nav/bluesky.svg",
-                label: "Bluesky",
-              },
-            ].map(({ href, icon, label }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="relative opacity-80 hover:opacity-100 transition-opacity after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']"
-              >
-                <Image
-                  src={icon}
-                  alt={label}
-                  width={20}
-                  height={20}
-                  loading="eager"
-                  class={label === "GitHub" ? "dark:invert" : ""}
-                />
-              </a>
-            ))
-          }
+          {[
+            {
+              href: "https://www.linkedin.com/in/joshuatuddenham/",
+              icon: "/media/nav/linkedin-original.svg",
+              label: "LinkedIn",
+            },
+            {
+              href: "https://github.com/joshuaisaact",
+              icon: "/media/nav/github.svg",
+              label: "GitHub",
+            },
+            {
+              href: "https://bsky.app/profile/joshtuddenham.dev",
+              icon: "/media/nav/bluesky.svg",
+              label: "Bluesky",
+            },
+          ].map(({ href, icon, label }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="relative opacity-80 hover:opacity-100 transition-opacity after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 after:content-['']"
+            >
+              <Image
+                src={icon}
+                alt={label}
+                width={20}
+                height={20}
+                loading="eager"
+                class={label === "GitHub" ? "dark:invert" : ""}
+              />
+            </a>
+          ))}
         </div>
       </div>
     </div>
   </div>
 </header>
-
 
 <style>
   #mobileMenuPanel ul a,
@@ -320,6 +303,8 @@ const afterTheme = navLinks.slice(3);
 
   // ---- Theme modal ----
   const modal = document.getElementById("themeModal") as HTMLDialogElement | null;
-  [document.getElementById("themeModalBtn"), document.getElementById("themeModalBtnMobile")]
-    .forEach((btn) => btn?.addEventListener("click", () => modal?.showModal()));
+  [
+    document.getElementById("themeModalBtn"),
+    document.getElementById("themeModalBtnMobile"),
+  ].forEach((btn) => btn?.addEventListener("click", () => modal?.showModal()));
 </script>

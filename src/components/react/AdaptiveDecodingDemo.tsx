@@ -45,7 +45,7 @@ type View = "overview" | "generalisation";
 const SSDResultsDemo: React.FC = () => {
   const [view, setView] = useState<View>("overview");
 
-  const maxPass1 = Math.max(...CONFIGS.map(c => c.pass1));
+  const maxPass1 = Math.max(...CONFIGS.map((c) => c.pass1));
 
   return (
     <div className="not-prose my-8 p-4 sm:p-6 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
@@ -60,10 +60,10 @@ const SSDResultsDemo: React.FC = () => {
           </p>
         </div>
         <div className="flex gap-1.5">
-          {([
+          {[
             { key: "overview" as View, label: "Results" },
             { key: "generalisation" as View, label: "Generalisation" },
-          ]).map(v => (
+          ].map((v) => (
             <button
               key={v.key}
               onClick={() => setView(v.key)}
@@ -83,12 +83,10 @@ const SSDResultsDemo: React.FC = () => {
         <>
           {/* Bar chart */}
           <div className="space-y-3 mb-6">
-            {CONFIGS.map(config => {
+            {CONFIGS.map((config) => {
               const delta = config.pass1 - CONFIGS[0].pass1;
               return (
-                <div
-                  key={config.key}
-                >
+                <div key={config.key}>
                   <div className="flex items-center gap-3">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-28 text-right shrink-0">
                       {config.label}
@@ -105,10 +103,13 @@ const SSDResultsDemo: React.FC = () => {
                           {config.pass1}%
                         </span>
                         {delta !== 0 && (
-                          <span className={`text-xs font-mono font-medium ${
-                            delta > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
-                          }`}>
-                            {delta > 0 ? "+" : ""}{delta.toFixed(1)}
+                          <span
+                            className={`text-xs font-mono font-medium ${
+                              delta > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
+                            }`}
+                          >
+                            {delta > 0 ? "+" : ""}
+                            {delta.toFixed(1)}
                           </span>
                         )}
                       </div>
@@ -121,8 +122,8 @@ const SSDResultsDemo: React.FC = () => {
 
           {/* Insight */}
           <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3 text-sm text-gray-600 dark:text-gray-400">
-            pass@5 stays at ~40% for both. The model can solve the same problems.
-            SSD makes it more reliable on the first try.
+            pass@5 stays at ~40% for both. The model can solve the same problems. SSD makes it more
+            reliable on the first try.
           </div>
         </>
       )}
@@ -131,14 +132,16 @@ const SSDResultsDemo: React.FC = () => {
         <>
           {/* Train vs Test comparison */}
           <div className="grid grid-cols-2 gap-4 mb-6">
-            {([
+            {[
               { label: "Train (50 problems)", data: GENERALISATION.train },
               { label: "Test (125 unseen)", data: GENERALISATION.test },
-            ]).map(split => {
+            ].map((split) => {
               const delta = split.data.ssd - split.data.baseline;
               return (
                 <div key={split.label} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{split.label}</h4>
+                  <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                    {split.label}
+                  </h4>
                   <div className="space-y-2">
                     <div>
                       <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1">
@@ -146,7 +149,10 @@ const SSDResultsDemo: React.FC = () => {
                         <span className="font-mono">{split.data.baseline}%</span>
                       </div>
                       <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-gray-400 dark:bg-gray-500 rounded-full" style={{ width: `${(split.data.baseline / 45) * 100}%` }} />
+                        <div
+                          className="h-full bg-gray-400 dark:bg-gray-500 rounded-full"
+                          style={{ width: `${(split.data.baseline / 45) * 100}%` }}
+                        />
                       </div>
                     </div>
                     <div>
@@ -155,11 +161,16 @@ const SSDResultsDemo: React.FC = () => {
                         <span className="font-mono">{split.data.ssd}%</span>
                       </div>
                       <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500 dark:bg-emerald-400 rounded-full" style={{ width: `${(split.data.ssd / 45) * 100}%` }} />
+                        <div
+                          className="h-full bg-emerald-500 dark:bg-emerald-400 rounded-full"
+                          style={{ width: `${(split.data.ssd / 45) * 100}%` }}
+                        />
                       </div>
                     </div>
                   </div>
-                  <div className={`mt-2 text-center text-lg font-bold ${delta > 3 ? "text-emerald-600 dark:text-emerald-400" : "text-emerald-500"}`}>
+                  <div
+                    className={`mt-2 text-center text-lg font-bold ${delta > 3 ? "text-emerald-600 dark:text-emerald-400" : "text-emerald-500"}`}
+                  >
                     +{delta.toFixed(1)}%
                   </div>
                 </div>
@@ -169,8 +180,8 @@ const SSDResultsDemo: React.FC = () => {
 
           {/* Insight */}
           <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3 text-sm text-gray-600 dark:text-gray-400">
-            SSD was trained on 50 problems. The gains are larger on the 125 it never saw (+5.3% vs +2.8%).
-            The model learns better coding distributions, not memorised solutions.
+            SSD was trained on 50 problems. The gains are larger on the 125 it never saw (+5.3% vs
+            +2.8%). The model learns better coding distributions, not memorised solutions.
           </div>
         </>
       )}
