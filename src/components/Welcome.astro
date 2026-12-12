@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import GranolaMark from "./GranolaMark.astro";
 import profilePicture from "../assets/focused.png";
 import teletextPicture from "../assets/teletext.svg";
 ---
@@ -24,7 +25,13 @@ import teletextPicture from "../assets/teletext.svg";
         <div class="prose dark:prose-invert max-w-none">
           <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300 m-0">
             i&apos;m an ai engineer at{" "}
-            <a href="https://www.granola.ai/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.granola.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whitespace-nowrap"
+            >
+              <GranolaMark class="mr-[0.2em] size-[0.85em] -translate-y-[0.06em]" />
               granola
             </a>
             . i like building evals, then using them to make things better. at granola that&apos;s
