@@ -30,10 +30,7 @@ const formatDate = (dateString: string) =>
         target={post.data.external_url ? "_blank" : undefined}
         rel={post.data.external_url ? "noopener" : undefined}
       >
-        <Heading
-          class="font-fraunces text-xl leading-snug text-gray-900 dark:text-gray-100 group-hover:text-(--theme-5) transition-colors"
-          style="font-variation-settings: 'SOFT' 50, 'WONK' 0;"
-        >
+        <Heading class="font-display text-xl leading-snug text-gray-900 dark:text-gray-100 group-hover:text-(--theme-5) transition-colors">
           {post.data.title}
           {post.data.external_url && (
             <span class="text-base text-gray-500 dark:text-gray-400">
