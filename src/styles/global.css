@@ -25,7 +25,6 @@
 }
 
 :root {
-  --granola: #5b6f00; /* Granola's accent ink, light */
   --paper: #f8f4ec;
   --ink: #1f1c18;
   --theme-5: #9a4a2c; /* Rust ink - links and small accents */
@@ -46,7 +45,6 @@
   --color-gray-900: #1e1c1a;
   --color-gray-950: #151413;
 
-  --granola: #b2c248; /* Granola's accent ink, dark */
   --paper: #1c1a18;
   --ink: #efe9df;
   --theme-5: #e8b07a;
@@ -296,9 +294,4 @@ h4 {
 
 .dark .prose blockquote {
   background: color-mix(in srgb, var(--theme-5) 8%, transparent);
-}
-
-/* Granola link in the intro (colour is set inline on the link) */
-.prose a.granola-link:hover {
-  text-decoration-color: currentColor !important;
 }
