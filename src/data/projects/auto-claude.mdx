@@ -2,11 +2,11 @@
 title: "Auto Claude"
 slug: "auto-claude"
 order: 5
-description: "A shell harness that lets Claude Code optimize code autonomously. Point it at a file, give it a benchmark, and it loops -editing, measuring, committing or rolling back -until it beats the baseline. Built 53% faster JSON serialization and 3.7x faster glob matching this way."
+description: "A shell harness that lets Claude Code optimize code autonomously. Point it at a file, give it a benchmark, and it loops until it beats the baseline: editing, measuring, then committing or rolling back. Built 53% faster JSON serialization and 3.7x faster glob matching this way."
 links:
   - type: "github"
     url: "https://github.com/joshuaisaact/auto-claude"
     label: "View on GitHub"
 ---
 
-Inspired by Karpathy's autoresearch but generalized beyond ML training. You define a problem in a `program.md` file -the editable source, a measurement command, and a metric to optimize -then the agent loops autonomously: reading the current state, proposing an edit, committing, measuring, and keeping or rolling back. Results so far include a 26% faster LRU cache than mnemonist, 3.7x faster glob matching than picomatch, and 53% faster JSON serialization than native `JSON.stringify`.
+Inspired by Karpathy's autoresearch but generalized beyond ML training. You define a problem in a `program.md` file (the editable source, a measurement command, and a metric to optimize), then the agent loops autonomously: reading the current state, proposing an edit, committing, measuring, and keeping or rolling back. Results so far include a 26% faster LRU cache than mnemonist, 3.7x faster glob matching than picomatch, and 53% faster JSON serialization than native `JSON.stringify`.

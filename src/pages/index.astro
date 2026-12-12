@@ -12,17 +12,17 @@ const projects = (await getCollection("projects")).sort(
   (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
 );
 
-const recentPosts = (await getCollection("blog"))
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-  .slice(0, 6);
+const selectedPosts = (await getCollection("blog", (post) => post.data.featured)).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+);
 ---
 
 <Layout>
   <Navbar />
   <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6">
     <Welcome />
-    <Section id="blog" title="Writing">
-      <PostList posts={recentPosts} headingLevel="h3" />
+    <Section id="blog" title="Selected writing">
+      <PostList posts={selectedPosts} headingLevel="h3" />
       <p class="mt-8 sm:pl-[8.5rem]">
         <a href="/blog" class="text-link text-sm">
           All writing →
