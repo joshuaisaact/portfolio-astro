@@ -31,6 +31,7 @@ const blog = defineCollection({
       featured_video: z.string().optional(),
       hide_featured_image: z.boolean().optional(),
       external_url: z.string().url().optional(),
+      featured: z.boolean().optional(),
       excerpt: z.string(),
     }),
 });

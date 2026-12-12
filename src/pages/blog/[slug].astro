@@ -21,7 +21,6 @@ const { Content } = await render(post);
 const formattedDate = new Date(post.data.date).toLocaleDateString("en-GB", {
   year: "numeric",
   month: "long",
-  day: "numeric",
 });
 
 const pageTitle = `${post.data.title} | Josh Tuddenham`;
