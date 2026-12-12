@@ -83,11 +83,11 @@ All commands are run from the root of the project:
 
 | Command            | Action                                        |
 | :----------------- | :-------------------------------------------- |
-| `pnpm install`     | Install dependencies                          |
-| `pnpm dev`         | Start dev server at `localhost:4321`          |
-| `pnpm build`       | Build production site to `./dist/`            |
-| `pnpm preview`     | Preview build locally before deploying        |
-| `pnpm astro ...`   | Run Astro CLI commands                        |
+| `bun install`      | Install dependencies                          |
+| `bun dev`          | Start dev server at `localhost:4321`          |
+| `bun run build`    | Build production site to `./dist/`            |
+| `bun preview`      | Preview build locally before deploying        |
+| `bun astro ...`    | Run Astro CLI commands                        |
 
 ## Migration Notes
 
