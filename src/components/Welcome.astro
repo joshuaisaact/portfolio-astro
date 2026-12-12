@@ -10,9 +10,9 @@ import teletextPicture from "../assets/teletext.svg";
 -->
 <div id="container">
   <section class="pt-14 sm:pt-20 pb-4" aria-label="Introduction">
-    <section class="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-7">
-      <div class="welcome-content-col contents">
-        <div class="space-y-4 col-start-2 row-start-1">
+    <section class="grid gap-8 sm:grid-cols-[11rem_1fr] sm:gap-10 items-start">
+      <div class="welcome-content-col row-start-2 sm:col-start-2 sm:row-start-1 space-y-5">
+        <div class="space-y-4">
           <h1
             class="font-fraunces text-4xl sm:text-5xl text-gray-900 dark:text-gray-100 tracking-tight"
             style="font-variation-settings: 'SOFT' 100, 'WONK' 1;"
@@ -21,37 +21,40 @@ import teletextPicture from "../assets/teletext.svg";
           </h1>
         </div>
 
-        <div class="prose dark:prose-invert max-w-none col-span-2 row-start-2">
+        <div class="prose dark:prose-invert max-w-none">
           <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300 m-0">
             I&apos;m an AI engineer at{" "}
             <a href="https://www.granola.ai/" target="_blank" rel="noopener noreferrer">
               Granola
             </a>
-            . With my team I rebuilt the retrieval behind our MCP server and the evals that tell us
-            whether it works,{" "}
+            . The part of the job I love most is building evals that tell you whether something is
+            actually good, then using them to make it better, one measured change at a time. At
+            Granola that&apos;s meant our voice transcription evals and the retrieval behind our MCP
+            server,{" "}
             <a
               href="https://www.granola.ai/blog/how-we-help-your-agent-find-what-its-looking-for"
               target="_blank"
               rel="noopener"
             >
-              which I wrote up here
+              which I wrote about here
             </a>
-            . Outside work I write Zig and Go, and build tools for verifying what AI agents are
-            allowed to do. In a past life I sold AI software to hedge fund managers.
+            . Most of my code now gets written alongside coding agents, and I write about what
+            that&apos;s doing to the job. Outside work I write Zig and Go. In a past life I sold AI
+            software to hedge fund managers.
           </p>
         </div>
       </div>
 
-      <div class="welcome-image-col col-start-1 row-start-1">
-        <div class="size-16 sm:size-20">
+      <div class="welcome-image-col row-start-1 sm:col-start-1">
+        <div class="w-32 sm:w-44">
           <Image
             src={profilePicture}
             alt="Josh Tuddenham"
-            width={160}
-            height={160}
+            width={352}
+            height={440}
             loading="eager"
             fetchpriority="high"
-            class="profile-default size-full rounded-full object-cover grayscale-[15%] dark:brightness-90"
+            class="profile-default aspect-[4/5] w-full rounded-md object-cover grayscale-[15%] dark:brightness-90"
           />
           <Image
             src={teletextPicture}

@@ -31,9 +31,23 @@
 }
 
 .dark {
-  --paper: #1a1815;
-  --ink: #ece6da;
-  --theme-5: #e09a78;
+  /* Near-neutral charcoal: the warm light-mode greys read as brown on dark. */
+  --color-gray-50: #f6f6f4;
+  --color-gray-100: #ececea;
+  --color-gray-200: #dbdad7;
+  --color-gray-300: #c3c2be;
+  --color-gray-400: #9c9b97;
+  --color-gray-500: #787773;
+  --color-gray-600: #5b5a57;
+  --color-gray-700: #42413f;
+  --color-gray-800: #2c2c2a;
+  --color-gray-850: #222221;
+  --color-gray-900: #1a1a19;
+  --color-gray-950: #121211;
+
+  --paper: #171716;
+  --ink: #ecebe8;
+  --theme-5: #e3a083;
 }
 
 .dark img[src*="github.svg"] {
