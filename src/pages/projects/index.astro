@@ -1,39 +1,27 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
-import Projects from "../../components/Projects.astro";
-import Section from "../../components/Section.astro";
+import ProjectList from "../../components/ProjectList.astro";
 import { getCollection } from "astro:content";
 
-const allProjects = await getCollection("projects");
-
-const applicationProjects = allProjects
-  .filter((p) => !p.data.projectType || p.data.projectType === "application")
-  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
-  .map((p) => p.data);
-
-const utilityProjects = allProjects
-  .filter((p) => ["tool", "library", "starter"].includes(p.data.projectType || ""))
-  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
-  .map((p) => p.data);
-
-const pageTitle = "All Projects | Josh Tuddenham";
-const canonicalURL = "https://joshtuddenham.dev/projects";
+const projects = (await getCollection("projects")).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
+);
 ---
 
 <Layout
-  title={pageTitle}
-  description="Browse all of my projects, from full-stack applications to developer tools and utilities."
-  canonicalURL={canonicalURL}
+  title="Projects | Josh Tuddenham"
+  description="Side projects: formal verification for AI agents, Petri nets, and systems programming in Zig."
+  canonicalURL="https://joshtuddenham.dev/projects"
 >
   <Navbar />
-  <main class="mx-auto max-w-7xl px-2 sm:px-4 lg:px-8" role="main">
-    <Section id="dev-tools" title="Developer Tools & Utilities">
-      <Projects projects={utilityProjects} projectType="tool" cardType="minimal" />
-    </Section>
-
-    <Section id="projects" title="Projects">
-      <Projects projects={applicationProjects} projectType="application" />
-    </Section>
+  <main id="main-content" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <h1
+      class="mb-12 font-fraunces text-3xl sm:text-4xl text-gray-900 dark:text-gray-100"
+      style="font-variation-settings: 'SOFT' 50, 'WONK' 0;"
+    >
+      Projects
+    </h1>
+    <ProjectList projects={projects} />
   </main>
 </Layout>

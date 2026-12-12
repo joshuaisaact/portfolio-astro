@@ -23,9 +23,7 @@
   --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 16px rgba(255, 255, 255, 0.03);
 }
 
-.dark img[src*="github.svg"],
-.dark img[src*="express.svg"],
-.dark img[src*="nodejs.svg"] {
+.dark img[src*="github.svg"] {
   filter: invert(1);
 }
 
