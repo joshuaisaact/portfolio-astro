@@ -47,7 +47,6 @@ const blog = defineCollection({
       hide_featured_image: z.boolean().optional(),
       external_url: z.string().url().optional(),
       excerpt: z.string(),
-      tags: z.array(z.string()),
     }),
 });
 
