@@ -18,11 +18,9 @@ const { src, alt, title } = Astro.props;
     loading="lazy"
     width={800}
   />
-  {
-    title && (
-      <figcaption class="text-center text-sm text-gray-400 dark:text-white mt-2 italic">
-        {title}
-      </figcaption>
-    )
-  }
+  {title && (
+    <figcaption class="text-center text-sm text-gray-400 dark:text-white mt-2 italic">
+      {title}
+    </figcaption>
+  )}
 </figure>

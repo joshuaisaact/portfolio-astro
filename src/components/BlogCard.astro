@@ -47,9 +47,7 @@ const formatDate = (dateString: string) => {
         hover:shadow-(--shadow-card-hover) h-full flex flex-col"
   >
     {metadata.featured_image && (
-      <div
-        class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800"
-      >
+      <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800">
         <Image
           src={metadata.featured_image}
           alt={metadata.title}

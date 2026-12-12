@@ -8,10 +8,12 @@ import Subscribe from "../../components/Subscribe.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  return posts.filter((post) => !post.data.external_url).map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts
+    .filter((post) => !post.data.external_url)
+    .map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    }));
 }
 
 const { post } = Astro.props;
@@ -67,28 +69,22 @@ const ogImage = post.data.featured_image
           >
             {formattedDate}
           </time>
-          {
-            post.data.tags && post.data.tags.length > 0 && (
-              <div
-                class="flex flex-wrap gap-1.5 sm:gap-2"
-                role="list"
-                aria-label="Article tags"
-              >
-                {post.data.tags.map((tag) => (
-                  <span
-                    role="listitem"
-                    class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )
-          }
+          {post.data.tags && post.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-1.5 sm:gap-2" role="list" aria-label="Article tags">
+              {post.data.tags.map((tag) => (
+                <span
+                  role="listitem"
+                  class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
-        {
-          (post.data.featured_image || post.data.featured_video) && !post.data.hide_featured_image && (
+        {(post.data.featured_image || post.data.featured_video) &&
+          !post.data.hide_featured_image && (
             <div
               class:list={[
                 "relative overflow-hidden rounded-lg mb-8 lg:-mx-32 xl:-mx-48",
@@ -119,8 +115,7 @@ const ogImage = post.data.featured_image
                 />
               ) : null}
             </div>
-          )
-        }
+          )}
       </div>
 
       <!-- Blog Content -->

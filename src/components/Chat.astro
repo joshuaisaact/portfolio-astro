@@ -1,15 +1,15 @@
 ---
 interface Props {
-  role: 'user' | 'assistant' | 'translation' | 'candidate';
+  role: "user" | "assistant" | "translation" | "candidate";
 }
 
 const { role } = Astro.props;
 
 const roleConfig = {
-  user: { class: 'chat-user', label: 'Me' },
-  assistant: { class: 'chat-assistant', label: 'Claude' },
-  translation: { class: 'chat-translation', label: 'Translated' },
-  candidate: { class: 'chat-candidate', label: 'Candidate' },
+  user: { class: "chat-user", label: "Me" },
+  assistant: { class: "chat-assistant", label: "Claude" },
+  translation: { class: "chat-translation", label: "Translated" },
+  candidate: { class: "chat-candidate", label: "Candidate" },
 };
 
 const config = roleConfig[role];

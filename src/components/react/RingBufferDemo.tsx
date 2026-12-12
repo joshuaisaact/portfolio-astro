@@ -35,8 +35,7 @@ const STEPS: Step[] = [
     tail: 4,
     isWrapPoint: false,
     label: "Filling up",
-    description:
-      "Conversation turns arrive and fill slots. The tail advances with each new turn.",
+    description: "Conversation turns arrive and fill slots. The tail advances with each new turn.",
   },
   {
     slots: ["filled", "filled", "filled", "filled", "filled", "filled", "filled", "empty"],
@@ -44,8 +43,7 @@ const STEPS: Step[] = [
     tail: 7,
     isWrapPoint: false,
     label: "Nearly full",
-    description:
-      "One slot left. The tail is one step from the head — that's the wrap point.",
+    description: "One slot left. The tail is one step from the head — that's the wrap point.",
   },
   {
     slots: Array(8).fill("filled") as SlotStatus[],
@@ -133,23 +131,38 @@ const RingBufferDemo: React.FC = () => {
       }, i * SLOT_DELAY);
     });
 
-    setTimeout(() => {
-      setStep(next);
-      setAnimating(false);
-      setVisible(true);
-    }, changes.length * SLOT_DELAY + FADE_DELAY);
+    setTimeout(
+      () => {
+        setStep(next);
+        setAnimating(false);
+        setVisible(true);
+      },
+      changes.length * SLOT_DELAY + FADE_DELAY,
+    );
   };
 
   return (
     <div className="not-prose my-10 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
       <div className="p-5 sm:p-6 flex flex-col items-center gap-5">
-
         {/* Ring + external store side by side */}
         <div className="flex items-center gap-4">
           {/* Ring */}
           <div className="relative shrink-0" style={{ width: CENTER * 2, height: CENTER * 2 }}>
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 256 256" style={{ pointerEvents: "none" }}>
-              <circle cx="128" cy="128" r={RADIUS} fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" className="text-gray-600 dark:text-gray-600" />
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 256 256"
+              style={{ pointerEvents: "none" }}
+            >
+              <circle
+                cx="128"
+                cy="128"
+                r={RADIUS}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="4 6"
+                className="text-gray-600 dark:text-gray-600"
+              />
             </svg>
             {Array.from({ length: SLOT_COUNT }, (_, i) => {
               const angle = (i / SLOT_COUNT) * 2 * Math.PI - Math.PI / 2;
@@ -195,8 +208,8 @@ const RingBufferDemo: React.FC = () => {
                           showWrap
                             ? "text-rose-600 dark:text-rose-400"
                             : showHead
-                            ? "text-amber-600 dark:text-amber-400"
-                            : "text-teal-600 dark:text-teal-400"
+                              ? "text-amber-600 dark:text-amber-400"
+                              : "text-teal-600 dark:text-teal-400"
                         }`}
                       >
                         {showWrap ? "head+tail" : showHead ? "head" : "tail"}

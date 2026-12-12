@@ -13,9 +13,7 @@ const applicationProjects = allProjects
   .map((p) => p.data);
 
 const utilityProjects = allProjects
-  .filter((p) =>
-    ["tool", "library", "starter"].includes(p.data.projectType || ""),
-  )
+  .filter((p) => ["tool", "library", "starter"].includes(p.data.projectType || ""))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
   .map((p) => p.data);
 

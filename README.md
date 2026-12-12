@@ -81,13 +81,13 @@ Mobile:
 
 All commands are run from the root of the project:
 
-| Command            | Action                                        |
-| :----------------- | :-------------------------------------------- |
-| `bun install`      | Install dependencies                          |
-| `bun dev`          | Start dev server at `localhost:4321`          |
-| `bun run build`    | Build production site to `./dist/`            |
-| `bun preview`      | Preview build locally before deploying        |
-| `bun astro ...`    | Run Astro CLI commands                        |
+| Command         | Action                                 |
+| :-------------- | :------------------------------------- |
+| `bun install`   | Install dependencies                   |
+| `bun dev`       | Start dev server at `localhost:4321`   |
+| `bun run build` | Build production site to `./dist/`     |
+| `bun preview`   | Preview build locally before deploying |
+| `bun astro ...` | Run Astro CLI commands                 |
 
 ## Migration Notes
 
@@ -98,6 +98,3 @@ Key differences from the Next.js version:
 - Replaced React components with Astro components
 - Improved build times and bundle size
 - Better Lighthouse scores out of the box
-
-
-

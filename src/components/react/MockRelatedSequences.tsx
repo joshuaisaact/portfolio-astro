@@ -119,9 +119,7 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
     if (minutes < 60) return `${minutes}m`;
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
-    return remainingMinutes > 0
-      ? `${hours}h ${remainingMinutes}m`
-      : `${hours}h`;
+    return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
   };
 
   // Focus area icon component matching your real component
@@ -133,21 +131,16 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
       if (lowerSequenceName.includes("moon")) {
         return {
           icon: LuMoonStar,
-          gradient:
-            "bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200",
+          gradient: "bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200",
           iconColor: "text-indigo-600",
         };
       }
 
       // Check for morning/energizing sequences
-      if (
-        lowerSequenceName.includes("morning") ||
-        lowerSequenceName.includes("energizing")
-      ) {
+      if (lowerSequenceName.includes("morning") || lowerSequenceName.includes("energizing")) {
         return {
           icon: WiSunrise,
-          gradient:
-            "bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200",
+          gradient: "bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200",
           iconColor: "text-amber-600",
         };
       }
@@ -160,8 +153,7 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
       ) {
         return {
           icon: WiSunset,
-          gradient:
-            "bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200",
+          gradient: "bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200",
           iconColor: "text-orange-600",
         };
       }
@@ -170,8 +162,7 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
       if (lowerSequenceName.includes("sun")) {
         return {
           icon: WiDaySunny,
-          gradient:
-            "bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-200",
+          gradient: "bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-200",
           iconColor: "text-yellow-600",
         };
       }
@@ -179,8 +170,7 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
       // Default to lotus with purple theme
       return {
         icon: LotusIcon,
-        gradient:
-          "bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200",
+        gradient: "bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-200",
         iconColor: "text-purple-600",
       };
     };
@@ -188,9 +178,7 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
     const { icon: Icon, gradient, iconColor } = getFocusAreaData();
 
     return (
-      <div
-        className={`w-14 h-14 rounded-full flex items-center justify-center ${gradient}`}
-      >
+      <div className={`w-14 h-14 rounded-full flex items-center justify-center ${gradient}`}>
         <Icon className={`w-7 h-7 ${iconColor}`} />
       </div>
     );
@@ -207,11 +195,8 @@ const MockSequenceCard = ({ sequence }: { sequence: Sequence }) => {
               {sequence.name}
             </h2>
             <div className="flex items-center flex-wrap gap-x-2 text-xs text-gray-500 mt-1">
-              <span
-                className={`font-medium ${getDifficultyClassName(sequence.difficulty)}`}
-              >
-                {sequence.difficulty.charAt(0).toUpperCase() +
-                  sequence.difficulty.slice(1)}
+              <span className={`font-medium ${getDifficultyClassName(sequence.difficulty)}`}>
+                {sequence.difficulty.charAt(0).toUpperCase() + sequence.difficulty.slice(1)}
               </span>
               <span className="text-gray-400">•</span>
               <span>Multi-pose flow</span>
@@ -432,15 +417,11 @@ export const Demo = () => {
     <div className="p-8 bg-gray-50 min-h-screen">
       <style>{mockRelatedSequencesStyles}</style>
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-2xl font-bold mb-8 text-gray-900">
-          Mock Related Sequences - Improved
-        </h1>
+        <h1 className="text-2xl font-bold mb-8 text-gray-900">Mock Related Sequences - Improved</h1>
 
         <div className="space-y-8">
           <div>
-            <h2 className="text-lg font-semibold mb-4 text-gray-700">
-              Full Width Version
-            </h2>
+            <h2 className="text-lg font-semibold mb-4 text-gray-700">Full Width Version</h2>
             <MockRelatedSequences sequences={mockSequences} />
           </div>
         </div>

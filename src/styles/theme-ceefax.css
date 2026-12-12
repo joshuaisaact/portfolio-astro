@@ -112,8 +112,6 @@
   padding: 0 !important;
 }
 
-
-
 /* Force all grids/flex to single column — except the welcome section */
 .theme-ceefax [class*="grid-cols"]:not(#container section > section) {
   grid-template-columns: 1fr !important;
@@ -168,7 +166,6 @@
   max-width: 100% !important;
 }
 
-
 /* ---- Header line (injected by JS) ---- */
 .theme-ceefax #ceefax-header {
   display: flex;
@@ -198,7 +195,6 @@
   color: var(--ceefax-yellow) !important;
 }
 
-
 /* ---- Hide the normal navbar ---- */
 .theme-ceefax nav,
 .theme-ceefax header {
@@ -227,10 +223,18 @@
   padding: 2px 0;
 }
 
-.theme-ceefax #ceefax-fastext a.ceefax-key-red    { color: var(--ceefax-red) !important; }
-.theme-ceefax #ceefax-fastext a.ceefax-key-green  { color: var(--ceefax-green) !important; }
-.theme-ceefax #ceefax-fastext a.ceefax-key-yellow { color: var(--ceefax-yellow) !important; }
-.theme-ceefax #ceefax-fastext a.ceefax-key-cyan   { color: var(--ceefax-cyan) !important; }
+.theme-ceefax #ceefax-fastext a.ceefax-key-red {
+  color: var(--ceefax-red) !important;
+}
+.theme-ceefax #ceefax-fastext a.ceefax-key-green {
+  color: var(--ceefax-green) !important;
+}
+.theme-ceefax #ceefax-fastext a.ceefax-key-yellow {
+  color: var(--ceefax-yellow) !important;
+}
+.theme-ceefax #ceefax-fastext a.ceefax-key-cyan {
+  color: var(--ceefax-cyan) !important;
+}
 
 /* ---- Remove all background gradients on html ---- */
 .theme-ceefax,
@@ -340,7 +344,6 @@
   color: var(--ceefax-black) !important;
   background: var(--ceefax-green) !important;
 }
-
 
 /* ---- Hide emoji and other non-teletext elements ---- */
 .theme-ceefax .ceefax-hide {
@@ -580,16 +583,12 @@
 }
 
 /* ---- CRT scanline overlay ---- */
-@supports (background: repeating-linear-gradient(transparent 0 1px, rgba(0,0,0,0.15) 1px 3px)) {
+@supports (background: repeating-linear-gradient(transparent 0 1px, rgba(0, 0, 0, 0.15) 1px 3px)) {
   .theme-ceefax #ceefax-scanlines {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 9999;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent 0px 1px,
-      rgba(0, 0, 0, 0.12) 1px 3px
-    );
+    background: repeating-linear-gradient(0deg, transparent 0px 1px, rgba(0, 0, 0, 0.12) 1px 3px);
   }
 }

@@ -18,9 +18,32 @@ function hashString(str: string, size: number): number {
 
 function generateRandomKey(): string {
   const names = [
-    "alice", "bob", "carol", "dave", "eve", "frank", "grace", "henry",
-    "iris", "jack", "kate", "leo", "maya", "nick", "olive", "paul",
-    "quinn", "rose", "sam", "tara", "uma", "vic", "walt", "xena", "yuri", "zoe"
+    "alice",
+    "bob",
+    "carol",
+    "dave",
+    "eve",
+    "frank",
+    "grace",
+    "henry",
+    "iris",
+    "jack",
+    "kate",
+    "leo",
+    "maya",
+    "nick",
+    "olive",
+    "paul",
+    "quinn",
+    "rose",
+    "sam",
+    "tara",
+    "uma",
+    "vic",
+    "walt",
+    "xena",
+    "yuri",
+    "zoe",
   ];
   return names[Math.floor(Math.random() * names.length)] + Math.floor(Math.random() * 100);
 }
@@ -42,21 +65,28 @@ function getCollisionLabel(probes: number): string {
 
 const LinearProbingDemo: React.FC = () => {
   const [slots, setSlots] = useState<Slot[]>(
-    Array(INITIAL_SIZE).fill(null).map(() => ({ key: null, probes: 0 }))
+    Array(INITIAL_SIZE)
+      .fill(null)
+      .map(() => ({ key: null, probes: 0 })),
   );
-  const [lastInsert, setLastInsert] = useState<{ key: string; hash: number; finalIndex: number; probes: number } | null>(null);
+  const [lastInsert, setLastInsert] = useState<{
+    key: string;
+    hash: number;
+    finalIndex: number;
+    probes: number;
+  } | null>(null);
   const [totalProbes, setTotalProbes] = useState(0);
   const [insertCount, setInsertCount] = useState(0);
 
-  const filledSlots = slots.filter(s => s.key !== null);
+  const filledSlots = slots.filter((s) => s.key !== null);
   const filledCount = filledSlots.length;
   const loadFactor = Math.round((filledCount / INITIAL_SIZE) * 100);
   const avgProbes = insertCount > 0 ? (totalProbes / insertCount).toFixed(1) : "0";
   // Worst lookup = max probes of any key currently in the table
-  const maxProbes = filledSlots.length > 0 ? Math.max(...filledSlots.map(s => s.probes)) : 0;
+  const maxProbes = filledSlots.length > 0 ? Math.max(...filledSlots.map((s) => s.probes)) : 0;
 
   const insert = useCallback(() => {
-    const filledCount = slots.filter(s => s.key !== null).length;
+    const filledCount = slots.filter((s) => s.key !== null).length;
     if (filledCount >= INITIAL_SIZE - 1) return;
 
     const key = generateRandomKey();
@@ -76,44 +106,51 @@ const LinearProbingDemo: React.FC = () => {
     newSlots[index] = { key, probes };
     setSlots(newSlots);
     setLastInsert({ key, hash, finalIndex: index, probes });
-    setTotalProbes(prev => prev + probes);
-    setInsertCount(prev => prev + 1);
+    setTotalProbes((prev) => prev + probes);
+    setInsertCount((prev) => prev + 1);
   }, [slots]);
 
-  const insertMany = useCallback((count: number) => {
-    let currentSlots = [...slots];
-    let currentTotal = totalProbes;
-    let currentCount = insertCount;
+  const insertMany = useCallback(
+    (count: number) => {
+      let currentSlots = [...slots];
+      let currentTotal = totalProbes;
+      let currentCount = insertCount;
 
-    for (let i = 0; i < count; i++) {
-      const currentFilledCount = currentSlots.filter(s => s.key !== null).length;
-      if (currentFilledCount >= INITIAL_SIZE - 1) break;
+      for (let i = 0; i < count; i++) {
+        const currentFilledCount = currentSlots.filter((s) => s.key !== null).length;
+        if (currentFilledCount >= INITIAL_SIZE - 1) break;
 
-      const key = generateRandomKey();
-      const hash = hashString(key, INITIAL_SIZE);
+        const key = generateRandomKey();
+        const hash = hashString(key, INITIAL_SIZE);
 
-      let probes = 0;
-      let index = hash;
+        let probes = 0;
+        let index = hash;
 
-      while (currentSlots[index].key !== null) {
+        while (currentSlots[index].key !== null) {
+          probes++;
+          index = (index + 1) % INITIAL_SIZE;
+        }
         probes++;
-        index = (index + 1) % INITIAL_SIZE;
+
+        currentSlots[index] = { key, probes };
+        currentTotal += probes;
+        currentCount++;
       }
-      probes++;
 
-      currentSlots[index] = { key, probes };
-      currentTotal += probes;
-      currentCount++;
-    }
-
-    setSlots(currentSlots);
-    setTotalProbes(currentTotal);
-    setInsertCount(currentCount);
-    setLastInsert(null);
-  }, [slots, totalProbes, insertCount]);
+      setSlots(currentSlots);
+      setTotalProbes(currentTotal);
+      setInsertCount(currentCount);
+      setLastInsert(null);
+    },
+    [slots, totalProbes, insertCount],
+  );
 
   const reset = useCallback(() => {
-    setSlots(Array(INITIAL_SIZE).fill(null).map(() => ({ key: null, probes: 0 })));
+    setSlots(
+      Array(INITIAL_SIZE)
+        .fill(null)
+        .map(() => ({ key: null, probes: 0 })),
+    );
     setLastInsert(null);
     setTotalProbes(0);
     setInsertCount(0);
@@ -165,7 +202,9 @@ const LinearProbingDemo: React.FC = () => {
       {/* Prompt */}
       {insertCount === 0 && (
         <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-4">
-          Click <span className="font-medium text-blue-500">+1</span> a few times, then <span className="font-medium text-orange-500">Fill to 90%</span> to see clustering in action
+          Click <span className="font-medium text-blue-500">+1</span> a few times, then{" "}
+          <span className="font-medium text-orange-500">Fill to 90%</span> to see clustering in
+          action
         </p>
       )}
 
@@ -180,8 +219,11 @@ const LinearProbingDemo: React.FC = () => {
           <div className="text-xs text-gray-500 dark:text-gray-400">Avg Lookup</div>
         </div>
         <div className="text-center p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <div className={`text-2xl font-bold ${maxProbes > 4 ? 'text-red-500' : 'text-gray-900 dark:text-gray-100'}`}>
-            {maxProbes}<span className="text-base text-gray-400 dark:text-gray-500">/{INITIAL_SIZE}</span>
+          <div
+            className={`text-2xl font-bold ${maxProbes > 4 ? "text-red-500" : "text-gray-900 dark:text-gray-100"}`}
+          >
+            {maxProbes}
+            <span className="text-base text-gray-400 dark:text-gray-500">/{INITIAL_SIZE}</span>
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">Worst Lookup</div>
         </div>
@@ -199,10 +241,14 @@ const LinearProbingDemo: React.FC = () => {
                 className={`
                   aspect-square rounded-md transition-all duration-300
                   ${getSlotColor(slot.probes, slot.key === null)}
-                  ${isOriginalHash ? 'ring-2 ring-blue-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900' : ''}
-                  ${isFinalPosition && lastInsert.probes > 1 ? 'ring-2 ring-red-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900' : ''}
+                  ${isOriginalHash ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900" : ""}
+                  ${isFinalPosition && lastInsert.probes > 1 ? "ring-2 ring-red-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-900" : ""}
                 `}
-                title={slot.key ? `Slot ${index}: ${slot.key} (${getCollisionLabel(slot.probes)})` : `Slot ${index}: empty`}
+                title={
+                  slot.key
+                    ? `Slot ${index}: ${slot.key} (${getCollisionLabel(slot.probes)})`
+                    : `Slot ${index}: empty`
+                }
               />
             );
           })}
@@ -236,11 +282,14 @@ const LinearProbingDemo: React.FC = () => {
       {/* Last Insert Info */}
       {lastInsert && (
         <div className="text-center text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
-          <span className="font-mono font-medium text-gray-900 dark:text-gray-100">"{lastInsert.key}"</span>
-          {' → '}hashed to <span className="text-blue-500 font-medium">slot {lastInsert.hash}</span>
+          <span className="font-mono font-medium text-gray-900 dark:text-gray-100">
+            "{lastInsert.key}"
+          </span>
+          {" → "}hashed to <span className="text-blue-500 font-medium">slot {lastInsert.hash}</span>
           {lastInsert.probes > 1 ? (
-            <span className={lastInsert.probes > 4 ? 'text-red-500 font-medium' : ''}>
-              {' → '}collision! walked {lastInsert.probes - 1} slots to <span className="text-red-500 font-medium">slot {lastInsert.finalIndex}</span>
+            <span className={lastInsert.probes > 4 ? "text-red-500 font-medium" : ""}>
+              {" → "}collision! walked {lastInsert.probes - 1} slots to{" "}
+              <span className="text-red-500 font-medium">slot {lastInsert.finalIndex}</span>
             </span>
           ) : (
             <span className="text-emerald-500 font-medium"> → inserted directly</span>

@@ -19,10 +19,7 @@ const { compact = false } = Astro.props;
         Subscribe to my newsletter
       </h3>
     )}
-    <p class:list={[
-      "text-gray-600 dark:text-gray-400",
-      compact ? "text-sm mb-3" : "mb-4"
-    ]}>
+    <p class:list={["text-gray-600 dark:text-gray-400", compact ? "text-sm mb-3" : "mb-4"]}>
       {compact
         ? "Liked this? Get an email when I publish a new post."
         : "Get notified when I publish new posts. No spam, unsubscribe anytime."}
@@ -34,7 +31,7 @@ const { compact = false } = Astro.props;
       onsubmit="window.open('https://buttondown.com/joshuaisaact', 'popupwindow')"
       class:list={[
         "flex gap-2",
-        compact ? "flex-col sm:flex-row sm:justify-center" : "flex-col sm:flex-row justify-center"
+        compact ? "flex-col sm:flex-row sm:justify-center" : "flex-col sm:flex-row justify-center",
       ]}
     >
       <input
@@ -45,7 +42,7 @@ const { compact = false } = Astro.props;
         aria-label="Email address"
         class:list={[
           "px-4 py-2.5 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--theme-5) focus:border-transparent",
-          compact ? "w-full sm:w-64" : "flex-1 sm:max-w-xs"
+          compact ? "w-full sm:w-64" : "flex-1 sm:max-w-xs",
         ]}
       />
       <button
@@ -56,12 +53,15 @@ const { compact = false } = Astro.props;
       </button>
     </form>
     <p class="mt-3 text-xs text-gray-600 dark:text-gray-400">
-      Powered by <a
+      Powered by{" "}
+      <a
         href="https://buttondown.com/joshuaisaact"
         target="_blank"
         rel="noopener noreferrer"
         class="underline hover:text-(--theme-5)"
-      >Buttondown</a>
+      >
+        Buttondown
+      </a>
     </p>
   </div>
 </div>

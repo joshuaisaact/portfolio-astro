@@ -19,14 +19,12 @@ const styles = {
 const base = styles[variant];
 ---
 
-{
-  href ? (
-    <a href={href} id={id} class={`${base} ${className}`}>
-      <slot />
-    </a>
-  ) : (
-    <button id={id} type={type} class={`${base} ${className}`}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} id={id} class={`${base} ${className}`}>
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type} class={`${base} ${className}`}>
+    <slot />
+  </button>
+)}

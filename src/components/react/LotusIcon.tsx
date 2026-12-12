@@ -1,9 +1,4 @@
-export const LotusIcon = ({
-  className = "",
-  size = 24,
-  color = "currentColor",
-  ...props
-}) => {
+export const LotusIcon = ({ className = "", size = 24, color = "currentColor", ...props }) => {
   return (
     <svg
       width={size}

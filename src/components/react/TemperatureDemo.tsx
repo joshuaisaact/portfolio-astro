@@ -47,11 +47,11 @@ const EXAMPLES: Example[] = [
 ];
 
 function softmaxWithTemp(logits: number[], temp: number): number[] {
-  const scaled = logits.map(l => l / temp);
+  const scaled = logits.map((l) => l / temp);
   const maxScaled = Math.max(...scaled);
-  const exps = scaled.map(s => Math.exp(s - maxScaled));
+  const exps = scaled.map((s) => Math.exp(s - maxScaled));
   const sum = exps.reduce((a, b) => a + b, 0);
-  return exps.map(e => e / sum);
+  return exps.map((e) => e / sum);
 }
 
 const TEMP_PRESETS = [
@@ -67,7 +67,7 @@ const TemperatureDemo: React.FC = () => {
   const [temperature, setTemperature] = useState(1.0);
   const example = EXAMPLES[exampleIdx];
 
-  const logits = example.candidates.map(c => c.logit);
+  const logits = example.candidates.map((c) => c.logit);
   const probs = useMemo(() => softmaxWithTemp(logits, temperature), [logits, temperature]);
   const probsAtOne = useMemo(() => softmaxWithTemp(logits, 1.0), [logits]);
   const maxProb = Math.max(...probs);
@@ -76,17 +76,18 @@ const TemperatureDemo: React.FC = () => {
   const shownProbSum = probs.reduce((a, b) => a + b, 0);
   const restProb = Math.max(0, 1 - shownProbSum);
 
-  const tempLabel = temperature <= 0.15
-    ? "Near-greedy. Top token dominates."
-    : temperature <= 0.5
-      ? "Low. Sharpens the distribution. Fewer surprises."
-      : temperature <= 0.85
-        ? "Moderate. The default for most code generation."
-        : temperature <= 1.05
-          ? "Neutral. The model's raw distribution, unchanged."
-          : temperature <= 1.5
-            ? "High. Flattens the distribution. More diversity, more noise."
-            : "Very high. Almost uniform. The model's rankings barely matter.";
+  const tempLabel =
+    temperature <= 0.15
+      ? "Near-greedy. Top token dominates."
+      : temperature <= 0.5
+        ? "Low. Sharpens the distribution. Fewer surprises."
+        : temperature <= 0.85
+          ? "Moderate. The default for most code generation."
+          : temperature <= 1.05
+            ? "Neutral. The model's raw distribution, unchanged."
+            : temperature <= 1.5
+              ? "High. Flattens the distribution. More diversity, more noise."
+              : "Very high. Almost uniform. The model's rankings barely matter.";
 
   return (
     <div className="not-prose my-10 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
@@ -96,9 +97,7 @@ const TemperatureDemo: React.FC = () => {
           <span className="text-gray-500 select-none">{">>> "}</span>
           <span className="text-gray-300">{example.context}</span>
           <span className="text-emerald-400">{example.candidates[0].token}</span>
-          <span className="text-gray-500 ml-2">
-            {" "}← p={((probs[0]) * 100).toFixed(1)}%
-          </span>
+          <span className="text-gray-500 ml-2"> ← p={(probs[0] * 100).toFixed(1)}%</span>
         </div>
       </div>
 
@@ -135,7 +134,7 @@ const TemperatureDemo: React.FC = () => {
               max={2.5}
               step={0.05}
               value={temperature}
-              onChange={e => setTemperature(parseFloat(e.target.value))}
+              onChange={(e) => setTemperature(parseFloat(e.target.value))}
               className="flex-1 accent-emerald-500 h-2"
             />
             <span className="font-mono text-lg font-semibold text-gray-900 dark:text-gray-100 w-12 text-right tabular-nums">
@@ -144,7 +143,7 @@ const TemperatureDemo: React.FC = () => {
           </div>
           {/* Presets */}
           <div className="flex gap-1.5 mb-2">
-            {TEMP_PRESETS.map(p => (
+            {TEMP_PRESETS.map((p) => (
               <button
                 key={p.value}
                 onClick={() => setTemperature(p.value)}
@@ -158,14 +157,14 @@ const TemperatureDemo: React.FC = () => {
               </button>
             ))}
           </div>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            {tempLabel}
-          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{tempLabel}</p>
         </div>
 
         {/* Column header */}
         <div className="flex items-center gap-3 mb-2 pl-9">
-          <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-16 shrink-0">token</span>
+          <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-16 shrink-0">
+            token
+          </span>
           <div className="flex-1" />
           <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-20 text-right shrink-0">
             probability
@@ -185,11 +184,13 @@ const TemperatureDemo: React.FC = () => {
                 <span className="font-mono text-xs text-gray-400 dark:text-gray-500 w-6 text-right shrink-0">
                   {i + 1}
                 </span>
-                <span className={`font-mono text-sm sm:text-base w-16 shrink-0 truncate ${
-                  i === 0
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                    : "text-gray-600 dark:text-gray-400"
-                }`}>
+                <span
+                  className={`font-mono text-sm sm:text-base w-16 shrink-0 truncate ${
+                    i === 0
+                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                      : "text-gray-600 dark:text-gray-400"
+                  }`}
+                >
                   {c.token}
                 </span>
                 <div className="flex-1 h-7 sm:h-8 relative rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800">
@@ -202,17 +203,18 @@ const TemperatureDemo: React.FC = () => {
                     style={{ width: `${barWidth}%` }}
                   />
                 </div>
-                <span className={`font-mono text-sm w-20 text-right shrink-0 tabular-nums ${
-                  i === 0
-                    ? "text-emerald-600 dark:text-emerald-400 font-semibold"
-                    : "text-gray-400 dark:text-gray-500"
-                }`}>
+                <span
+                  className={`font-mono text-sm w-20 text-right shrink-0 tabular-nums ${
+                    i === 0
+                      ? "text-emerald-600 dark:text-emerald-400 font-semibold"
+                      : "text-gray-400 dark:text-gray-500"
+                  }`}
+                >
                   {prob >= 0.01
                     ? `${(prob * 100).toFixed(1)}%`
                     : prob >= 0.001
                       ? `${(prob * 100).toFixed(2)}%`
-                      : `${(prob * 100).toFixed(3)}%`
-                  }
+                      : `${(prob * 100).toFixed(3)}%`}
                 </span>
               </div>
             );

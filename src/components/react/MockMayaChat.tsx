@@ -104,11 +104,7 @@ const CheckIcon = ({ className }: { className?: string }) => (
     stroke="currentColor"
     className={className}
   >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M4.5 12.75l6 6 9-13.5"
-    />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
   </svg>
 );
 
@@ -261,15 +257,11 @@ function MockGenerationUI() {
       for (let i = 0; i < generationSteps.length; i++) {
         if (!isMounted) return;
 
-        await new Promise((resolve) =>
-          setTimeout(resolve, 1000 + Math.random() * 500),
-        );
+        await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 500));
         if (!isMounted) return;
 
         setIsTyping(true);
-        await new Promise((resolve) =>
-          setTimeout(resolve, 600 + Math.random() * 300),
-        );
+        await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 300));
         if (!isMounted) return;
 
         const newMessage = {
@@ -328,12 +320,8 @@ function MockGenerationUI() {
             <ChatBubbleLeftRightIcon className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="font-semibold text-sm">
-              Maya&apos;s Personal Touch
-            </h3>
-            <p className="text-xs text-purple-100">
-              Crafting your perfect practice
-            </p>
+            <h3 className="font-semibold text-sm">Maya&apos;s Personal Touch</h3>
+            <p className="text-xs text-purple-100">Crafting your perfect practice</p>
           </div>
         </div>
       </div>
@@ -346,9 +334,7 @@ function MockGenerationUI() {
               <ClockIcon className="w-3 h-3 text-purple-600" />
               <span className="text-xs text-gray-600">Duration</span>
             </div>
-            <div className="text-sm text-purple-700 font-medium">
-              25 minutes
-            </div>
+            <div className="text-sm text-purple-700 font-medium">25 minutes</div>
           </div>
           <div className="text-center">
             <div className="flex items-center space-x-1 mb-1 justify-center">
@@ -362,9 +348,7 @@ function MockGenerationUI() {
               <FireIcon className="w-3 h-3 text-purple-600" />
               <span className="text-xs text-gray-600">Focus</span>
             </div>
-            <div className="text-sm text-purple-700 font-medium">
-              Stress Relief
-            </div>
+            <div className="text-sm text-purple-700 font-medium">Stress Relief</div>
           </div>
         </div>
       </div>
@@ -396,9 +380,7 @@ function MockGenerationUI() {
                       : "bg-white border-gray-200 text-gray-900 shadow-sm"
                   }`}
                 >
-                  <p className="text-xs font-medium mb-1 text-purple-600">
-                    Maya
-                  </p>
+                  <p className="text-xs font-medium mb-1 text-purple-600">Maya</p>
                   <p className="leading-relaxed">{message.text}</p>
                 </div>
               </div>
@@ -410,13 +392,9 @@ function MockGenerationUI() {
             <div className="flex justify-start">
               <div className="max-w-xs text-left">
                 <div className="bg-white border border-gray-200 rounded-xl px-3 py-2 shadow-sm">
-                  <p className="text-xs font-medium mb-1 text-purple-600">
-                    Maya
-                  </p>
+                  <p className="text-xs font-medium mb-1 text-purple-600">Maya</p>
                   <div className="flex items-center space-x-2">
-                    <span className="text-xs text-gray-500">
-                      is thinking...
-                    </span>
+                    <span className="text-xs text-gray-500">is thinking...</span>
                     <div className="flex space-x-1">
                       <div className="w-1 h-1 bg-purple-400 rounded-full animate-bounce"></div>
                       <div
@@ -439,12 +417,8 @@ function MockGenerationUI() {
         {/* Progress Indicator */}
         <div className="bg-white rounded-lg p-3 border border-gray-100 mb-4">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-gray-700">
-              Generation Progress
-            </span>
-            <span className="text-xs text-gray-500">
-              {Math.min(currentStep, 8)}/8 steps
-            </span>
+            <span className="text-xs font-medium text-gray-700">Generation Progress</span>
+            <span className="text-xs text-gray-500">{Math.min(currentStep, 8)}/8 steps</span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-1 overflow-hidden">
             <div
@@ -460,9 +434,7 @@ function MockGenerationUI() {
             <div className="w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-2 bg-gradient-to-r from-purple-500 to-pink-500">
               <CheckIcon className="w-4 h-4 text-white" />
             </div>
-            <h4 className="text-sm font-semibold text-purple-700 mb-1">
-              Your Session is Ready!
-            </h4>
+            <h4 className="text-sm font-semibold text-purple-700 mb-1">Your Session is Ready!</h4>
             <p className="text-gray-600 text-xs mb-2">
               Maya has crafted something beautiful for you.
             </p>
@@ -485,11 +457,7 @@ const scenarios = {
       content:
         'Hi there! I\'m <span class="maya-name">Maya</span>, your AI yoga companion 🧘‍♀️ How are you feeling today?',
       timestamp: new Date(),
-      suggestions: [
-        "I'm feeling stressed",
-        "I want to energize",
-        "Something gentle please",
-      ],
+      suggestions: ["I'm feeling stressed", "I want to energize", "Something gentle please"],
       delay: 0,
     },
     {
@@ -522,11 +490,7 @@ const scenarios = {
         personalizedNotes:
           "Focus on slow, flowing movements and deep breathing to calm your nervous system",
       },
-      suggestions: [
-        "Create this session",
-        "Tell me about the poses",
-        "Make it shorter",
-      ],
+      suggestions: ["Create this session", "Tell me about the poses", "Make it shorter"],
       delay: 4000,
     },
     {
@@ -552,11 +516,7 @@ const scenarios = {
       content:
         'Hi! I\'m <span class="maya-name">Maya</span> 🧘‍♀️ What kind of practice are you looking for today?',
       timestamp: new Date(),
-      suggestions: [
-        "Something for bedtime",
-        "Morning energy",
-        "Quick lunch break flow",
-      ],
+      suggestions: ["Something for bedtime", "Morning energy", "Quick lunch break flow"],
       delay: 0,
     },
     {
@@ -569,8 +529,7 @@ const scenarios = {
     {
       id: "3",
       type: "maya" as const,
-      content:
-        "Perfect! I found several bedtime sequences that would work beautifully:",
+      content: "Perfect! I found several bedtime sequences that would work beautifully:",
       timestamp: new Date(),
       foundSequences: [
         {
@@ -780,19 +739,13 @@ const MockMayaChat: React.FC<MockMayaChatProps> = ({ scenario }) => {
   const handleSuggestionClick = (suggestion: string) => {
     // Find the next user message that matches this suggestion
     const nextUserMessage = scenarioMessages.find(
-      (msg, index) =>
-        index > currentIndex &&
-        msg.type === "user" &&
-        msg.content === suggestion,
+      (msg, index) => index > currentIndex && msg.type === "user" && msg.content === suggestion,
     );
 
     if (nextUserMessage) {
       // Jump to that message and continue
       const messageIndex = scenarioMessages.findIndex(
-        (msg, index) =>
-          index > currentIndex &&
-          msg.type === "user" &&
-          msg.content === suggestion,
+        (msg, index) => index > currentIndex && msg.type === "user" && msg.content === suggestion,
       );
       setCurrentIndex(messageIndex);
 
@@ -918,9 +871,7 @@ const MockMayaChat: React.FC<MockMayaChatProps> = ({ scenario }) => {
                 }`}
               >
                 <div>
-                  {message.type === "maya" && (
-                    <p className="text-xs mb-2 maya-name">Maya</p>
-                  )}
+                  {message.type === "maya" && <p className="text-xs mb-2 maya-name">Maya</p>}
                   <p
                     className="text-sm leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: message.content }}
@@ -928,23 +879,16 @@ const MockMayaChat: React.FC<MockMayaChatProps> = ({ scenario }) => {
                 </div>
 
                 {/* Found Sequences */}
-                {message.foundSequences &&
-                  message.foundSequences.length > 0 && (
-                    <MockRelatedSequences
-                      sequences={message.foundSequences}
-                      className="mt-3"
-                    />
-                  )}
+                {message.foundSequences && message.foundSequences.length > 0 && (
+                  <MockRelatedSequences sequences={message.foundSequences} className="mt-3" />
+                )}
 
                 {/* Session Generation */}
                 {message.shouldGenerateSession && message.sessionParams && (
                   <MockSessionSuggestion
                     sessionParams={message.sessionParams}
                     onGenerateSession={(params) => {
-                      console.log(
-                        "Demo: Would create session with params:",
-                        params,
-                      );
+                      console.log("Demo: Would create session with params:", params);
                     }}
                   />
                 )}
@@ -974,26 +918,22 @@ const MockMayaChat: React.FC<MockMayaChatProps> = ({ scenario }) => {
 
       {/* Quick Replies at bottom like real Maya chat */}
       {(() => {
-        const latestMayaMessage = messages
-          .filter((m) => m.type === "maya")
-          .pop();
+        const latestMayaMessage = messages.filter((m) => m.type === "maya").pop();
         return (
           latestMayaMessage?.suggestions &&
           !isStreaming && (
             <div className="border-t border-gray-200 p-3 bg-white">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {latestMayaMessage.suggestions.map(
-                  (suggestion, suggestionIndex) => (
-                    <button
-                      key={suggestionIndex}
-                      onClick={() => handleSuggestionClick(suggestion)}
-                      className="text-left px-3 py-2 text-xs rounded-lg transition-all duration-200 ease-in-out bg-gradient-to-r from-gray-50 to-white border border-gray-200 text-gray-800 cursor-pointer shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                      disabled={!isPlaying}
-                    >
-                      {suggestion}
-                    </button>
-                  ),
-                )}
+                {latestMayaMessage.suggestions.map((suggestion, suggestionIndex) => (
+                  <button
+                    key={suggestionIndex}
+                    onClick={() => handleSuggestionClick(suggestion)}
+                    className="text-left px-3 py-2 text-xs rounded-lg transition-all duration-200 ease-in-out bg-gradient-to-r from-gray-50 to-white border border-gray-200 text-gray-800 cursor-pointer shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                    disabled={!isPlaying}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
               </div>
             </div>
           )
@@ -1009,10 +949,7 @@ const MockMayaChat: React.FC<MockMayaChatProps> = ({ scenario }) => {
             className="flex-1 px-3 py-2 border border-gray-200 rounded-md text-sm bg-gray-50 text-gray-600 placeholder-gray-500"
             disabled
           />
-          <button
-            disabled
-            className="px-3 py-2 bg-gray-200 text-gray-500 rounded-md"
-          >
+          <button disabled className="px-3 py-2 bg-gray-200 text-gray-500 rounded-md">
             <PaperAirplaneIcon className="w-4 h-4" />
           </button>
         </div>
