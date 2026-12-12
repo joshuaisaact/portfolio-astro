@@ -1,0 +1,19 @@
+---
+title: "hearth"
+slug: "hearth"
+order: 2
+description: "Local microVM sandboxes for AI agents, like E2B but on your own machine. Runs on Flint, my KVM virtual machine monitor written in Zig. A sandbox is ready in about 135ms and runs commands in about 2ms."
+links:
+  - type: "github"
+    url: "https://github.com/joshuaisaact/hearth"
+    label: "hearth on GitHub"
+  - type: "github"
+    url: "https://github.com/joshuaisaact/flint"
+    label: "Flint on GitHub"
+---
+
+Agents spin up a lot of sandboxes, and cloud sandboxes add network latency, cost and someone else's uptime to every one. hearth gives each agent a real KVM microVM with its own Linux kernel, running locally: an agent that runs `rm -rf /` inside one destroys nothing on the host.
+
+The first sandbox boots a VM and snapshots it. Every sandbox after that restores from the snapshot in about 135ms, and commands go to a small Zig guest agent over virtio-vsock in about 2ms. A `Hearthfile.toml` describes an environment (repo, setup steps, ports, files to inject), which is built once, snapshotted, and restored in about 200ms, so `hearth claude my-api` drops you into Claude Code inside an isolated copy of your project. It runs on Linux and WSL2, and Macs can connect to a Linux host running `hearth daemon`.
+
+Underneath is [Flint](https://github.com/joshuaisaact/flint), a virtual machine monitor written in Zig with no dependencies, using only Linux syscalls. It boots a minimal kernel to userspace in about 84ms, restores snapshots in about 10ms using demand-paged memory, keeps a pool of pre-warmed VMs, and implements virtio block, network and vsock devices. Each VM is locked down with a seccomp filter, mount namespaces, cgroups and dropped privileges.
