@@ -350,13 +350,6 @@
   display: none !important;
 }
 
-/* ---- Stagger animation ---- */
-/* Animations are killed globally above, so stagger-ready elements would
-   stay at opacity:0 forever. Force them visible. */
-.theme-ceefax .stagger-ready {
-  opacity: 1 !important;
-}
-
 /* ---- Hide dark/light toggle and theme switcher dropdown ---- */
 .theme-ceefax #themeToggle {
   display: none !important;
@@ -391,30 +384,6 @@
    the page header already shows today's date */
 .theme-ceefax time {
   display: none !important;
-}
-
-/* ---- Project card images ---- */
-.theme-ceefax .project-card-image {
-  display: none !important;
-}
-
-/* ---- Blog cards — tight teletext spacing ---- */
-.theme-ceefax [role="listitem"] ul {
-  display: none !important;
-}
-
-.theme-ceefax [role="listitem"] {
-  margin: 0 !important;
-}
-.theme-ceefax [role="listitem"] .card-body {
-  padding: 4px 1ch !important;
-}
-.theme-ceefax [role="listitem"] .card-title,
-.theme-ceefax [role="listitem"] .card-excerpt {
-  margin-bottom: 4px !important;
-}
-.theme-ceefax [role="list"][aria-label="Article list"] {
-  gap: 8px !important;
 }
 
 /* Profile image — hide the normal photo, show teletext version */
@@ -502,7 +471,8 @@
 }
 
 /* ---- Accent colour override ---- */
-.theme-ceefax .text-\(--theme-5\) {
+.theme-ceefax .text-\(--theme-5\),
+.theme-ceefax .ceefax-accent {
   color: var(--ceefax-yellow) !important;
 }
 
