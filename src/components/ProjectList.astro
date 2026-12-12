@@ -14,10 +14,7 @@ const Heading = headingLevel;
   {projects.map((project) => (
     <li>
       <a href={`/projects/${project.data.slug}`} class="group block">
-        <Heading
-          class="font-fraunces text-xl leading-snug text-gray-900 dark:text-gray-100 group-hover:text-(--theme-5) transition-colors"
-          style="font-variation-settings: 'SOFT' 50, 'WONK' 0;"
-        >
+        <Heading class="font-display text-xl leading-snug text-gray-900 dark:text-gray-100 group-hover:text-(--theme-5) transition-colors">
           {project.data.title}
         </Heading>
         <p class="mt-1.5 text-[0.95rem] leading-relaxed text-gray-600 dark:text-gray-400">
