@@ -1,60 +1,38 @@
 ---
-import { Image } from "astro:assets";
-const contactLinks = [
-  {
-    href: "mailto:joshuaisaact@gmail.com",
-    icon: "/media/nav/email.png",
-    label: "Email: joshuaisaact@gmail.com",
-    text: "joshuaisaact@gmail.com",
-    darkInvert: true,
-  },
-  {
-    href: "https://github.com/joshuaisaact",
-    icon: "/media/skills/github.svg",
-    label: "GitHub Profile: joshuaisaact",
-    text: "joshuaisaact",
-    darkInvert: true,
-  },
-  {
-    href: "https://www.linkedin.com/in/joshuatuddenham/",
-    icon: "/media/nav/linkedin-original.svg",
-    label: "LinkedIn Profile: joshuatuddenham",
-    text: "joshuatuddenham",
-    darkInvert: false,
-  },
-  {
-    href: "https://bsky.app/profile/joshtuddenham.dev",
-    icon: "/media/nav/bluesky.svg",
-    label: "Bluesky Profile: joshtuddenham.dev",
-    text: "@joshtuddenham.dev",
-    darkInvert: false,
-  },
-] as const;
+const linkClass = "text-(--theme-5) hover:underline font-semibold";
 ---
 
-<section class="pb-section space-y-8" id="contact" aria-label="Contact Information">
-  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Contact Links">
-    {contactLinks.map((link) => (
-      <a
-        href={link.href}
-        target={link.href.startsWith("mailto") ? undefined : "_blank"}
-        rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-        class="group flex items-center gap-3 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-(--theme-5) dark:hover:border-(--theme-5) transition-colors"
-        aria-label={link.label}
-      >
-        <Image
-          src={link.icon}
-          alt=""
-          width={18}
-          height={18}
-          class={`${link.darkInvert ? "dark:invert" : ""} opacity-75 group-hover:opacity-100 transition-opacity`}
-          sizes="18px"
-          aria-hidden="true"
-        />
-        <span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-(--theme-5) transition-colors">
-          {link.text}
-        </span>
-      </a>
-    ))}
-  </div>
-</section>
+<p class="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+  Email me at{" "}
+  <a class={linkClass} href="mailto:joshuaisaact@gmail.com">
+    joshuaisaact@gmail.com
+  </a>
+  , or find me on{" "}
+  <a
+    class={linkClass}
+    href="https://github.com/joshuaisaact"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    GitHub
+  </a>
+  ,{" "}
+  <a
+    class={linkClass}
+    href="https://www.linkedin.com/in/joshuatuddenham/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    LinkedIn
+  </a>{" "}
+  and{" "}
+  <a
+    class={linkClass}
+    href="https://bsky.app/profile/joshtuddenham.dev"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Bluesky
+  </a>
+  .
+</p>

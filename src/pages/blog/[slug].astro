@@ -61,7 +61,7 @@ const ogImage = post.data.featured_image
           {post.data.title}
         </h1>
 
-        <div class="flex items-center gap-4 mb-6">
+        <div class="mb-6">
           <time
             datetime={new Date(post.data.date).toISOString()}
             class="text-sm text-gray-500 dark:text-gray-400"
@@ -69,18 +69,6 @@ const ogImage = post.data.featured_image
           >
             {formattedDate}
           </time>
-          {post.data.tags && post.data.tags.length > 0 && (
-            <div class="flex flex-wrap gap-1.5 sm:gap-2" role="list" aria-label="Article tags">
-              {post.data.tags.map((tag) => (
-                <span
-                  role="listitem"
-                  class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
 
         {(post.data.featured_image || post.data.featured_video) &&

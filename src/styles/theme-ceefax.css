@@ -358,8 +358,7 @@
 }
 
 /* ---- Hide dark/light toggle and theme switcher dropdown ---- */
-.theme-ceefax #themeToggle,
-.theme-ceefax .theme-switcher {
+.theme-ceefax #themeToggle {
   display: none !important;
 }
 

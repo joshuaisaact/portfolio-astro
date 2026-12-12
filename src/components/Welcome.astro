@@ -1,7 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import { Palette } from "lucide-astro";
-import Button from "./Button.astro";
 import profilePicture from "../assets/focused.png";
 import teletextPicture from "../assets/teletext.svg";
 ---
@@ -18,8 +16,7 @@ import teletextPicture from "../assets/teletext.svg";
       >
         <div class="space-y-4">
           <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl dark:text-gray-200 leading-normal font-semibold">
-            Hi, I&apos;m <span class="text-(--theme-5) font-bold">Josh</span>
-            <span class="ceefax-hide"> 👋</span>
+            Hi, I&apos;m <span class="text-(--theme-5) font-bold">Josh</span>.
           </h1>
         </div>
 
@@ -34,21 +31,20 @@ import teletextPicture from "../assets/teletext.svg";
             >
               Granola
             </a>
-            , where I build AI features in TypeScript. Outside work I write Zig and Go on
-            systems-level projects. In a past life I sold AI software to hedge fund managers. I
-            write about engineering on my{" "}
-            <a class="text-(--theme-5) hover:underline font-semibold" href="/blog">
-              blog
+            . With my team I rebuilt the retrieval behind our MCP server and the evals that tell us
+            whether it works,{" "}
+            <a
+              class="text-(--theme-5) hover:underline font-semibold"
+              href="https://www.granola.ai/blog/how-we-help-your-agent-find-what-its-looking-for"
+              target="_blank"
+              rel="noopener"
+            >
+              which I wrote up here
             </a>
-            .
+            . Outside work I write Zig and Go, and build tools for verifying what AI agents are
+            allowed to do. In a past life I sold AI software to hedge fund managers.
           </p>
         </div>
-
-        <!-- Theme picker -->
-        <Button id="welcomeThemeBtn" variant="primary" class="theme-switcher">
-          <Palette class="w-4 h-4" />
-          Change Theme
-        </Button>
       </div>
 
       <div
@@ -77,8 +73,3 @@ import teletextPicture from "../assets/teletext.svg";
     </section>
   </section>
 </div>
-
-<script>
-  const modal = document.getElementById("themeModal") as HTMLDialogElement | null;
-  document.getElementById("welcomeThemeBtn")?.addEventListener("click", () => modal?.showModal());
-</script>
