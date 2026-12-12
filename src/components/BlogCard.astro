@@ -9,6 +9,7 @@ interface Props {
     date: string;
     featured_image?: ImageMetadata;
     hide_featured_image?: boolean;
+    external_url?: string;
     excerpt: string;
     tags: string[];
   };
@@ -16,6 +17,9 @@ interface Props {
 }
 
 const { slug, metadata, index = 0 } = Astro.props;
+const externalHost = metadata.external_url
+  ? new URL(metadata.external_url).hostname.replace(/^www\./, "")
+  : undefined;
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -27,7 +31,12 @@ const formatDate = (dateString: string) => {
 };
 ---
 
-<a href={`/blog/${slug}`} class="block h-full">
+<a
+  href={metadata.external_url ?? `/blog/${slug}`}
+  class="block h-full"
+  target={metadata.external_url ? "_blank" : undefined}
+  rel={metadata.external_url ? "noopener" : undefined}
+>
   <div
     class="group
         relative overflow-hidden
@@ -70,6 +79,11 @@ const formatDate = (dateString: string) => {
       >
         {metadata.excerpt}
       </p>
+      {externalHost && (
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+          On {externalHost} ↗<span class="sr-only"> (opens in a new tab)</span>
+        </p>
+      )}
     </div>
   </div>
 </a>
