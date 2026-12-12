@@ -71,12 +71,12 @@ h4 {
   background: color-mix(in srgb, var(--theme-5) 22%, transparent);
 }
 
-/* Small uppercase mono labels: section names, dates, metadata */
+/* Small lowercase mono labels: section names, dates, metadata */
 .label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
   color: var(--color-gray-500);
 }
 
