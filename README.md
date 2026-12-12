@@ -1,8 +1,8 @@
 # joshtuddenham.dev
 
-My portfolio and blog. Built with Astro and Tailwind. Posts are MDX, with a few React components for the interactive demos. Hosted on Cloudflare Pages.
+my portfolio and blog. built with astro and tailwind. posts are mdx, with a few react components for the interactive demos. hosted on cloudflare pages.
 
-## Running it
+## running it
 
 ```sh
 bun install
