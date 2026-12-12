@@ -1,193 +1,29 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
-import BlogCard from "../../components/BlogCard.astro";
 import PostList from "../../components/PostList.astro";
 import Subscribe from "../../components/Subscribe.astro";
-import { LayoutGrid, List } from "lucide-astro";
 import { getCollection } from "astro:content";
 
-// Get all blog posts
-const allPosts = await getCollection("blog");
-
-// Sort by date (newest first)
-const sortedPosts = allPosts.sort(
+const posts = (await getCollection("blog")).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
-
-// Pagination
-const postsPerPage = 9;
-const url = new URL(Astro.request.url);
-const currentPage = parseInt(url.searchParams.get("page") || "1");
-const totalPages = Math.ceil(sortedPosts.length / postsPerPage);
-const paginatedPosts = sortedPosts.slice(
-  (currentPage - 1) * postsPerPage,
-  currentPage * postsPerPage,
-);
-
-// Helper to create page URLs
-const createPageURL = (page: number) => {
-  return `/blog?page=${page}`;
-};
 ---
 
 <Layout
-  title="Blog | Josh Tuddenham"
-  description="Engineering posts on AI agents, knowledge debt, systems programming, and software practice."
+  title="Writing | Josh Tuddenham"
+  description="Posts on AI agents, retrieval, evals, systems programming and software practice."
   canonicalURL="https://joshtuddenham.dev/blog"
 >
-  <!-- Set blog view from localStorage before paint to prevent flash -->
-  <script is:inline>
-    (function () {
-      const view = localStorage.getItem("blog-view") === "grid" ? "grid" : "list";
-      document.documentElement.setAttribute("data-blog-view", view);
-    })();
-  </script>
-
-  <!-- Skip to main content -->
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-gray-900 focus:text-blue-600"
-  >
-    Skip to main content
-  </a>
-
   <Navbar />
-
-  <div class="min-h-screen">
-    <main id="main-content" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <!-- Header -->
-      <div class="mb-12 flex items-center justify-between gap-4">
-        <h1
-          class="font-fraunces text-3xl sm:text-4xl text-gray-900 dark:text-gray-100"
-          style="font-variation-settings: 'SOFT' 50, 'WONK' 0;"
-        >
-          Blog
-        </h1>
-
-        <div
-          class="relative flex items-center rounded-lg border border-gray-200 dark:border-gray-700 p-1"
-          role="group"
-          aria-label="View mode"
-        >
-          <div
-            data-blog-pill
-            aria-hidden="true"
-            class="absolute top-1 left-1 size-7 rounded-md bg-gray-100 dark:bg-gray-700 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)]"
-          ></div>
-          <button
-            id="viewToggleList"
-            type="button"
-            aria-label="List view"
-            aria-pressed="true"
-            class="relative z-10 rounded-md p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--theme-5)"
-          >
-            <List class="w-4 h-4" />
-          </button>
-          <button
-            id="viewToggleGrid"
-            type="button"
-            aria-label="Grid view"
-            aria-pressed="false"
-            class="relative z-10 rounded-md p-1.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--theme-5)"
-          >
-            <LayoutGrid class="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Grid view -->
-      <div
-        data-view="grid"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"
-        role="list"
-        aria-label="Blog posts grid"
-      >
-        {paginatedPosts.map((post, index) => (
-          <BlogCard slug={post.id} metadata={post.data} index={index} />
-        ))}
-      </div>
-
-      <!-- List view -->
-      <PostList posts={sortedPosts} data-view="list" class="mb-12" aria-label="Blog posts list" />
-
-      <!-- Pagination -->
-      {totalPages > 1 && (
-        <nav
-          data-view="grid"
-          class="flex justify-center gap-2 mt-12"
-          aria-label="Blog posts pagination"
-        >
-          <a
-            href={createPageURL(Math.max(currentPage - 1, 1))}
-            class={`px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 ${
-              currentPage === 1 ? "pointer-events-none opacity-50" : ""
-            }`}
-            aria-label="Previous page"
-            aria-disabled={currentPage === 1}
-          >
-            Previous
-          </a>
-
-          <span class="flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-            Page {currentPage} of {totalPages}
-          </span>
-
-          <a
-            href={createPageURL(Math.min(currentPage + 1, totalPages))}
-            class={`px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-700 ${
-              currentPage === totalPages ? "pointer-events-none opacity-50" : ""
-            }`}
-            aria-label="Next page"
-            aria-disabled={currentPage === totalPages}
-          >
-            Next
-          </a>
-        </nav>
-      )}
-
-      <Subscribe />
-    </main>
-  </div>
+  <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6 pt-14 sm:pt-20">
+    <h1
+      class="font-fraunces text-4xl text-gray-900 dark:text-gray-100 tracking-tight mb-10"
+      style="font-variation-settings: 'SOFT' 100, 'WONK' 1;"
+    >
+      Writing
+    </h1>
+    <PostList posts={posts} aria-label="All posts" />
+    <Subscribe />
+  </main>
 </Layout>
-
-<style is:global>
-  html[data-blog-view="grid"] [data-view="list"],
-  html[data-blog-view="list"] [data-view="grid"] {
-    display: none;
-  }
-
-  html[data-blog-view="grid"] [data-blog-pill] {
-    transform: translateX(100%);
-  }
-
-  html[data-blog-view="grid"] #viewToggleGrid,
-  html[data-blog-view="list"] #viewToggleList {
-    color: rgb(17 24 39);
-  }
-
-  html.dark[data-blog-view="grid"] #viewToggleGrid,
-  html.dark[data-blog-view="list"] #viewToggleList {
-    color: rgb(243 244 246);
-  }
-</style>
-
-<script>
-  const gridBtn = document.getElementById("viewToggleGrid");
-  const listBtn = document.getElementById("viewToggleList");
-
-  function setView(view: "grid" | "list") {
-    document.documentElement.setAttribute("data-blog-view", view);
-    localStorage.setItem("blog-view", view);
-    gridBtn?.setAttribute("aria-pressed", view === "grid" ? "true" : "false");
-    listBtn?.setAttribute("aria-pressed", view === "list" ? "true" : "false");
-  }
-
-  gridBtn?.addEventListener("click", () => setView("grid"));
-  listBtn?.addEventListener("click", () => setView("list"));
-
-  // Sync aria-pressed with the view set by the inline pre-paint script
-  const initialView = document.documentElement.getAttribute("data-blog-view");
-  gridBtn?.setAttribute("aria-pressed", initialView === "grid" ? "true" : "false");
-  listBtn?.setAttribute("aria-pressed", initialView === "list" ? "true" : "false");
-</script>

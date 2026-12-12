@@ -2,6 +2,9 @@
 import "../styles/global.css";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import Footer from "../components/Footer.astro";
 import ThemeModal from "../components/ThemeModal.astro";
 import { validThemeIds } from "../config/themes";
 
@@ -13,9 +16,9 @@ interface Props {
 }
 
 const {
-  title = "Joshua Tuddenham | Full-Stack Engineer",
-  description = "Full-stack engineer specializing in modern web technologies. View my latest projects and blog posts.",
-  image = "https://joshtuddenham.dev/og-image.jpg",
+  title = "Josh Tuddenham",
+  description = "AI engineer at Granola. Writing on AI agents, retrieval, evals and systems programming.",
+  image,
   canonicalURL = "https://joshtuddenham.dev/",
 } = Astro.props;
 ---
@@ -39,13 +42,9 @@ const {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content="Josh Tuddenham" />
-    <meta
-      name="keywords"
-      content="Full-Stack Engineer, Software Developer, React, TypeScript, Node.js, Enterprise Software, Capital Markets Technology, Web Development, JavaScript, Next.js, Astro"
-    />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f4ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1a18" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph / Facebook -->
@@ -54,30 +53,19 @@ const {
     <meta property="og:site_name" content="Josh Tuddenham" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Josh Tuddenham Portfolio" />
+    {image && <meta property="og:image" content={image} />}
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    {image && <meta property="twitter:image" content={image} />}
 
     <style is:inline>
       html {
-        background-color: white;
-      }
-      @media (prefers-color-scheme: dark) {
-        html {
-          background-color: #111827;
-        }
-      }
-      html.dark {
-        background-color: #111827;
+        background-color: var(--paper);
       }
       html.theme-ceefax {
         background-color: #000000 !important;
@@ -125,7 +113,14 @@ const {
     </script>
   </head>
   <body class="font-ibm-plex min-h-screen">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-gray-900 focus:px-3 focus:py-2 focus:text-sm focus:text-gray-50"
+    >
+      Skip to main content
+    </a>
     <slot />
+    <Footer />
     <ThemeModal />
   </body>
   <script>

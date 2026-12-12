@@ -4,62 +4,55 @@ import profilePicture from "../assets/focused.png";
 import teletextPicture from "../assets/teletext.svg";
 ---
 
+<!--
+  The ids, aria-label and welcome-* / space-y-4 / prose / profile-* classes are
+  hooks for the Ceefax theme (src/styles/theme-ceefax.css). Keep them.
+-->
 <div id="container">
-  <section
-    class="relative py-8 sm:py-12 border-t border-gray-200 dark:border-gray-800"
-    aria-label="Introduction"
-  >
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 justify-center lg:justify-items-end lg:items-center py-8 sm:py-12 md:py-16 lg:py-24 mx-0 sm:mx-4 lg:mx-8">
-      <div
-        class="welcome-content-col order-2 lg:order-1 p-2 sm:p-4 justify-self-center lg:justify-self-end space-y-6 stagger-in"
-        data-stagger-delay="0"
-      >
+  <section class="pt-14 sm:pt-20 pb-4" aria-label="Introduction">
+    <section class="grid gap-8 sm:grid-cols-[11rem_1fr] sm:gap-10 items-start">
+      <div class="welcome-content-col row-start-2 sm:col-start-2 sm:row-start-1 space-y-5">
         <div class="space-y-4">
-          <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl dark:text-gray-200 leading-normal font-semibold">
-            Hi, I&apos;m <span class="text-(--theme-5) font-bold">Josh</span>.
+          <h1
+            class="font-fraunces text-4xl sm:text-5xl text-gray-900 dark:text-gray-100 tracking-tight"
+            style="font-variation-settings: 'SOFT' 100, 'WONK' 1;"
+          >
+            Hi, I&apos;m <span class="ceefax-accent">Josh</span>.
           </h1>
         </div>
 
         <div class="prose dark:prose-invert max-w-none">
-          <p class="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+          <p class="text-lg leading-relaxed text-gray-700 dark:text-gray-300 m-0">
             I&apos;m an AI engineer at{" "}
-            <a
-              href="https://www.granola.ai/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-(--theme-5) hover:underline font-semibold"
-            >
+            <a href="https://www.granola.ai/" target="_blank" rel="noopener noreferrer">
               Granola
             </a>
-            . With my team I rebuilt the retrieval behind our MCP server and the evals that tell us
-            whether it works,{" "}
+            . I like building evals, then using them to make things better. At Granola that&apos;s
+            meant our voice transcription evals and the retrieval behind our MCP server,{" "}
             <a
-              class="text-(--theme-5) hover:underline font-semibold"
               href="https://www.granola.ai/blog/how-we-help-your-agent-find-what-its-looking-for"
               target="_blank"
               rel="noopener"
             >
-              which I wrote up here
+              which I wrote about here
             </a>
-            . Outside work I write Zig and Go, and build tools for verifying what AI agents are
-            allowed to do. In a past life I sold AI software to hedge fund managers.
+            . Most of my code now gets written alongside coding agents, and I write about what
+            that&apos;s doing to the job. Outside work I write Zig and Go. In a past life I sold AI
+            software to hedge fund managers.
           </p>
         </div>
       </div>
 
-      <div
-        class="welcome-image-col order-1 lg:order-2 flex justify-center items-start lg:justify-self-center stagger-in"
-        data-stagger-delay="100"
-      >
-        <div class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-80 lg:h-80 shrink-0">
+      <div class="welcome-image-col row-start-1 sm:col-start-1">
+        <div class="w-32 sm:w-44">
           <Image
             src={profilePicture}
             alt="Josh Tuddenham"
-            width={400}
-            height={400}
+            width={352}
+            height={440}
             loading="eager"
             fetchpriority="high"
-            class="profile-default w-full h-full rounded-full border-4 border-(--theme-5) dark:brightness-90 object-cover"
+            class="profile-default aspect-[4/5] w-full rounded-md object-cover grayscale-[15%] dark:brightness-90"
           />
           <Image
             src={teletextPicture}

@@ -18,21 +18,6 @@ const projects = defineCollection({
           label: z.string(),
         }),
       ),
-      skills: z.array(z.string()),
-      overview: z.string().optional(),
-      features: z.array(z.string()).optional(),
-      architecture: z
-        .object({
-          frontend: z.string().optional(),
-          backend: z.string().optional(),
-          testing: z.string().optional(),
-          infrastructure: z.string().optional(),
-        })
-        .optional(),
-      videoSrc: z.string().optional(),
-      videoPreviewSrc: z.string().optional(),
-      posterImage: image().optional(),
-      award: z.string().optional(),
     }),
 });
 

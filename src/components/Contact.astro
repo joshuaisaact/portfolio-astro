@@ -1,37 +1,22 @@
 ---
-const linkClass = "text-(--theme-5) hover:underline font-semibold";
+const external = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
-<p class="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+<p>
   Email me at{" "}
-  <a class={linkClass} href="mailto:joshuaisaact@gmail.com">
+  <a class="text-link" href="mailto:joshuaisaact@gmail.com">
     joshuaisaact@gmail.com
   </a>
   , or find me on{" "}
-  <a
-    class={linkClass}
-    href="https://github.com/joshuaisaact"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a class="text-link" href="https://github.com/joshuaisaact" {...external}>
     GitHub
   </a>
   ,{" "}
-  <a
-    class={linkClass}
-    href="https://www.linkedin.com/in/joshuatuddenham/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a class="text-link" href="https://www.linkedin.com/in/joshuatuddenham/" {...external}>
     LinkedIn
   </a>{" "}
   and{" "}
-  <a
-    class={linkClass}
-    href="https://bsky.app/profile/joshtuddenham.dev"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a class="text-link" href="https://bsky.app/profile/joshtuddenham.dev" {...external}>
     Bluesky
   </a>
   .

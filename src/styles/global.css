@@ -5,22 +5,49 @@
 @variant dark (.dark &);
 
 @theme {
-  --color-gray-850: #1a1d29;
+  /* Warm paper-and-ink greys. Every gray-* utility on the site uses these. */
+  --color-gray-50: #faf7f2;
+  --color-gray-100: #f2ede4;
+  --color-gray-200: #e4ddd0;
+  --color-gray-300: #cdc4b4;
+  --color-gray-400: #a39a8b;
+  --color-gray-500: #7d7467;
+  --color-gray-600: #5e564c;
+  --color-gray-700: #453f37;
+  --color-gray-800: #2f2b26;
+  --color-gray-850: #25221e;
+  --color-gray-900: #1c1a17;
+  --color-gray-950: #131210;
 
   --font-fraunces: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-ibm-plex: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  --theme-5: #4a6b62; /* Muted sage - primary accent */
-  --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 0 0 1px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --paper: #f8f4ec;
+  --ink: #1f1c18;
+  --theme-5: #9a4a2c; /* Rust ink - links and small accents */
 }
 
 .dark {
-  --theme-5: #7ab3a0; /* Lighter, more saturated sage for dark backgrounds */
-  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-card-hover: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 16px rgba(255, 255, 255, 0.03);
+  /* Lamplight: only faintly warm. The light-mode greys read as brown on dark. */
+  --color-gray-50: #f7f5f1;
+  --color-gray-100: #ede9e3;
+  --color-gray-200: #dcd7cf;
+  --color-gray-300: #c6c0b6;
+  --color-gray-400: #a19a8f;
+  --color-gray-500: #7d776e;
+  --color-gray-600: #5f5a53;
+  --color-gray-700: #46423d;
+  --color-gray-800: #302d2a;
+  --color-gray-850: #252321;
+  --color-gray-900: #1e1c1a;
+  --color-gray-950: #151413;
+
+  --paper: #1c1a18;
+  --ink: #efe9df;
+  --theme-5: #e8b07a;
 }
 
 .dark img[src*="github.svg"] {
@@ -28,9 +55,8 @@
 }
 
 html {
-  background: linear-gradient(to bottom, #f9fafb 0%, #ffffff 50%, #f9fafb 100%);
-  color: #000;
-  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* Balance all headings to prevent orphans */
@@ -41,24 +67,31 @@ h4 {
   text-wrap: balance;
 }
 
-html.dark {
-  background: linear-gradient(to bottom, #0f172a 0%, #0a0f1a 100%);
-  background-attachment: fixed;
-  color: #fff;
+::selection {
+  background: color-mix(in srgb, var(--theme-5) 22%, transparent);
 }
 
-.dark .menu {
-  background-color: #fff;
-  color: #000;
+/* Small uppercase mono labels: section names, dates, metadata */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-500);
 }
 
-.dark .nav-links a:hover,
-.dark .nav-links a:focus {
-  color: #0d0950;
+/* Plain text link with an accent underline */
+.text-link {
+  color: var(--theme-5);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--theme-5) 45%, transparent);
+  transition: text-decoration-color 0.15s;
 }
 
-.dark .nav-links a {
-  color: #fff;
+.text-link:hover {
+  text-decoration-color: currentColor;
 }
 
 /* Code block styling */
@@ -250,19 +283,15 @@ html.dark {
   text-decoration-color: currentColor;
 }
 
-.dark .prose a:not(.not-prose a):not([class*="bg-"]):hover {
-  color: #8fbdae;
-}
-
 /* Blockquotes with accent */
 .prose blockquote {
   border-left-color: var(--theme-5);
   border-left-width: 3px;
-  background: linear-gradient(to right, rgb(74 107 98 / 0.05), transparent);
+  background: color-mix(in srgb, var(--theme-5) 5%, transparent);
   padding-left: 1.25rem;
   font-style: normal;
 }
 
 .dark .prose blockquote {
-  background: linear-gradient(to right, rgb(107 158 143 / 0.1), transparent);
+  background: color-mix(in srgb, var(--theme-5) 8%, transparent);
 }

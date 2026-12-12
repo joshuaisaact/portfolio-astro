@@ -1,6 +1,4 @@
 ---
-import Button from "../components/Button.astro";
-import Contact from "../components/Contact.astro";
 import Navbar from "../components/Navbar.astro";
 import PostList from "../components/PostList.astro";
 import ProjectList from "../components/ProjectList.astro";
@@ -8,7 +6,6 @@ import Subscribe from "../components/Subscribe.astro";
 import Section from "../components/Section.astro";
 import Welcome from "../components/Welcome.astro";
 import Layout from "../layouts/Layout.astro";
-import { ArrowRight } from "lucide-astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects")).sort(
@@ -20,89 +17,21 @@ const recentPosts = (await getCollection("blog"))
   .slice(0, 6);
 ---
 
-<a
-  href="#main-content"
-  class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white dark:focus:bg-gray-900 focus:text-blue-600"
->
-  Skip to main content
-</a>
-
-<Layout description="AI engineer at Granola. Writing on AI agents, retrieval, evals and systems programming.">
+<Layout>
   <Navbar />
-  <main id="main-content" class="mx-auto max-w-7xl px-2 sm:px-4 lg:px-8" role="main">
+  <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6">
     <Welcome />
     <Section id="blog" title="Writing">
       <PostList posts={recentPosts} headingLevel="h3" />
-      <div class="mt-6 text-center">
-        <Button href="/blog">
-          <span>All posts</span>
-          <ArrowRight class="w-4 h-4" />
-        </Button>
-      </div>
+      <p class="mt-8 sm:pl-[8.5rem]">
+        <a href="/blog" class="text-link text-sm">
+          All writing →
+        </a>
+      </p>
     </Section>
     <Section id="projects" title="Projects">
       <ProjectList projects={projects} headingLevel="h3" />
     </Section>
-    <Section id="contact" title="Contact">
-      <Contact />
-    </Section>
-    <footer class="mt-8">
-      <Subscribe />
-    </footer>
+    <Subscribe />
   </main>
 </Layout>
-
-<style>
-  @keyframes stagger-fade-in {
-    from {
-      opacity: 0;
-      filter: blur(4px);
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      filter: blur(0);
-      transform: translateY(0);
-    }
-  }
-
-  :global(.stagger-ready) {
-    opacity: 0;
-  }
-
-  :global(.stagger-ready.is-visible) {
-    animation: stagger-fade-in 0.6s ease-out forwards;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(.stagger-ready) {
-      opacity: 1;
-    }
-    :global(.stagger-ready.is-visible) {
-      animation: none;
-    }
-  }
-</style>
-
-<script>
-  const els = document.querySelectorAll<HTMLElement>(".stagger-in");
-
-  // Mark elements as ready (hidden) only when JS is running on the homepage
-  els.forEach((el) => el.classList.add("stagger-ready"));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        const delay = parseInt(el.dataset.staggerDelay || "0", 10);
-        el.style.animationDelay = `${delay}ms`;
-        el.classList.add("is-visible");
-        observer.unobserve(el);
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  els.forEach((el) => observer.observe(el));
-</script>
