@@ -130,10 +130,20 @@ const createPageURL = (page: number) => {
         {
           sortedPosts.map((post) => (
             <li class="border-b border-gray-200 dark:border-gray-800 pb-6 last:border-0">
-              <a href={`/blog/${post.id}`} class="group block">
+              <a
+                href={post.data.external_url ?? `/blog/${post.id}`}
+                class="group block"
+                target={post.data.external_url ? "_blank" : undefined}
+                rel={post.data.external_url ? "noopener" : undefined}
+              >
                 <div class="flex items-baseline justify-between gap-4">
                   <h2 class="font-fraunces text-lg sm:text-xl text-gray-900 dark:text-gray-100 group-hover:text-(--theme-5) transition-colors">
                     {post.data.title}
+                    {post.data.external_url && (
+                      <span class="text-sm text-gray-500 dark:text-gray-400">
+                        {" "}↗<span class="sr-only"> (opens in a new tab)</span>
+                      </span>
+                    )}
                   </h2>
                   <time
                     datetime={post.data.date}
