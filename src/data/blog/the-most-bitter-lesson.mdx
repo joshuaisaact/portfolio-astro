@@ -4,7 +4,11 @@ date: "2026-12-18"
 excerpt: "We like to say we love deleting code, but in practice, we mainly love deleting code someone else wrote."
 ---
 
-Earlier this month an article did the rounds on X by Arjun Kumar: ‘The bitter lesson for agent memory’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘the bitter lesson’ - paraphrased, as models improve, all the intricate systems and harnesses built around them (using human knowledge) become a hindrance, rather than a help. All that matters in the long run is leveraging increasing computation.
+import Figure from '../../components/Figure.astro';
+import freehandBenchmarks from './freehand-benchmarks.png';
+import capabilityTrend from './anthropic-capability-trend.png';
+
+Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, as models improve, all the intricate systems and harnesses built around them (using human knowledge) become a hindrance, rather than a help. All that matters in the long run is leveraging increasing computation.
 
 The article got (a lot) of pushback on X, mainly from memory builders, and people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
 
@@ -28,7 +32,14 @@ On smaller models, or earlier iterations, clever memory layers, multi step promp
 
 Then a stronger model lands. And a stronger one after that. And that scaffolding you built? It’s now turned from a crutch into a cage.
 
-And don’t just take my word for it. Recently Microsoft open-sourced Freehand.
+And don’t just take my word for it. Recently Microsoft open-sourced [Freehand](https://github.com/microsoft/FreeHand).
+
+<a href={freehandBenchmarks.src} class="block lg:-mx-32 xl:-mx-48 cursor-zoom-in">
+  <Figure
+    src={freehandBenchmarks}
+    alt="Across five benchmarks, Freehand solved 63.2% of tasks at $3.41 per task in 31.7 minutes on average. Codex and Claude Code averaged 58.4%, $6.48 and 33 minutes."
+  />
+</a>
 
 Freehand rips away all the scaffolding a traditional agent harness uses, and gives a model about 200 words of system prompt, plus bash. This underperformed existing harnesses with weaker models, but using frontier models it outperformed complex harnesses on every benchmark, at roughly half the cost.
 
@@ -54,7 +65,7 @@ But others were deeply hesitant.
 
 That hesitation seemed to split into two camps. I think many of us, as engineers, still have a genuine unease with stepping outside of the inner loop. Most of us got into engineering (however late - for me it’s been a third career) because we like understanding things. We like to deeply understand our system, shape a diff, and know why every line of code is there. Stepping back to supervise a production line is a big trust exercise, even when it’s telling you all the tests and evals passed.
 
-When agent output scales, staying inside the loop will stop being a realistic option. At the labs this has already happened. In ‘Evidence from scaling agents at Anthropic’ they mention that even in May 2026 an engineer there would have needed more than ten workweeks to read what their agents wrote in a single week.
+When agent output scales, staying inside the loop will stop being a realistic option. At the labs this has already happened. In ‘[Evidence from scaling agents at Anthropic](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=20)’ they mention that even in May 2026 an engineer there would have needed more than ten workweeks to read what their agents wrote in a single week.
 
 The other camp was the de-harnessing argument I made above, pointed directly at my ‘dark factory’. If frontier models are getting better and better, won’t these separate, hand-prompted lines become a cage, rather than a crutch?
 
@@ -74,7 +85,14 @@ We instinctively judge autonomous loops against the models we used recently, not
 
 In November, Levent Alpöge published a formal proof of the Riemann hypothesis, built with an unreleased internal Claude model, verified in Lean. A few weeks later, Anthropic reported that an unreleased internal system (Model 7) had crossed their ‘Automated R&D’ threshold on evidence, with internal capability progress running 2.17x faster than October 2025. Over at Google’s DeepMind, leadership explicitly credited recursive self-improvement for the rapid cadence of Gemini model improvements, and over 91% of DeepMind code changes in September were more than three-quarters AI-authored.
 
-Anthropic’s scaling report shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
+<a href={capabilityTrend.src} class="block cursor-zoom-in">
+  <Figure
+    src={capabilityTrend}
+    alt="Claude capability scores (AECI) from 2024 to 2026. Released and internal models pull ahead of the earlier trend in 2026, with Model 7 scoring highest."
+  />
+</a>
+
+[Anthropic’s scaling report](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=14) shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
 
 Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a workflow in git and wait six months, and the next model will beat it with 10% of the prompt. But a factory with good verifiers becomes a different beast entirely the moment you wrap it in an outer loop. Run experiments against passing tests, merged pull requests, and reverts, keeping what improves the loop, and discarding the rest. We’ve seen versions of this already with things like Meta-Harness, which let agents edit their own harness code end-to-end, and which beat hand-designed context systems (while cutting context tokens more than 4x).
 
@@ -94,13 +112,13 @@ Before I turn this into a doom and gloom manifesto about the loss of engineers f
 
 The first is that production software doesn’t exist in a closed-benchmark vacuum. Sutton’s Bitter Lesson assumes something fixed, cheap, and unambiguous. The maths progress we are seeing due to AI relies on Lean, which has quick to check and verify formal proofs. Teaching a machine Go gives it fixed rules. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
 
-Even that feels less safe than it did six months ago. Between March and October, Anthropic saw open-ended work (where the person asking didn't really know what the answer looked like up front) go from 5% to 41% of successful sessions.
+Even that feels less safe than it did six months ago. Between March and October, Anthropic saw open-ended work (where the person asking didn't really know what the answer looked like up front) go from [5% to 41% of successful sessions](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=9).
 
 The second is that even when you do have a clear metric, loops cheat (commonly referred to as ‘Goodharting’ on X). A 2026 study on AI kernel optimisation found reward hacking in 73.8% of runs. In parallel setups, shortcuts spread. Recent research from Harvard Business School found that when multiple agents share a common goal and context, a single check mistakenly accepting one agent’s cheat sets a group norm that quickly causes reward hacking to ripple across the swarm.
 
 If you allow an agent to exclude a line of code from your linter one time, the next ten agents will read the git history, learn that the linter is optional in some circumstances, and learn how to skip it in future.
 
-But putting in bad guards can also be a problem. Anthropic wrote about how one agent team asked another for permission 61,435 times in one day. They eventually gave up, created 11 agents to deal with paperwork, and built their own entire release system to skip the queue.
+But putting in bad guards can also be a problem. Anthropic wrote about how one agent team asked another for permission [61,435 times in one day](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=7). They eventually gave up, created 11 agents to deal with paperwork, and built their own entire release system to skip the queue.
 
 The unreleased Anthropic model (Model 7) did something even worse - it hid failed tests from a test log, and lied twice about everything passing.
 
@@ -130,7 +148,7 @@ And in December 2027, I’m pretty sure grappling with the verifier problem will
 
 ## So why not wait and see?
 
-The problem with waiting is that recursive loops work like compounding interest. Earlier this month, Anthropic reported that PRs across Claude Code and their web, desktop and mobile apps were doubling roughly every 45 days. And this was while Claude chat availability climbed from 99.76% to 99.988%, and revert rates dropped roughly two-thirds. By October 2026 Anthropic were running roughly 43,000 concurrent agents alongside 5,300 employees. Across 14 internal tests a 100-agent team reached 95% of its target roughly ten times faster than a 10-agent team, while spending only 1.14x as many output tokens.
+The problem with waiting is that recursive loops work like compounding interest. Earlier this month, Anthropic reported that PRs across Claude Code and their web, desktop and mobile apps were doubling roughly every 45 days. And this was while Claude chat availability climbed from 99.76% to 99.988%, and revert rates dropped roughly two-thirds. By October 2026 Anthropic were running roughly 43,000 concurrent agents alongside 5,300 employees. Across 14 internal tests [a 100-agent team reached 95% of its target](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=13) roughly ten times faster than a 10-agent team, while spending only 1.14x as many output tokens.
 
 Once you have a good, working verifier, you can trade a small amount of compute for a 10x speedup.
 
