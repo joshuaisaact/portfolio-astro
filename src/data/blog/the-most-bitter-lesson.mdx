@@ -7,6 +7,7 @@ excerpt: "We like to say we love deleting code, but in practice, we mainly love 
 import Figure from '../../components/Figure.astro';
 import freehandBenchmarks from './freehand-benchmarks.png';
 import capabilityTrend from './anthropic-capability-trend.png';
+import agentHours from './anthropic-agent-hours.png';
 
 Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, as models improve, all the intricate systems and harnesses built around them (using human knowledge) become a hindrance, rather than a help. All that matters in the long run is leveraging increasing computation.
 
@@ -149,6 +150,13 @@ And in December 2027, I’m pretty sure grappling with the verifier problem will
 ## So why not wait and see?
 
 The problem with waiting is that recursive loops work like compounding interest. Earlier this month, Anthropic reported that PRs across Claude Code and their web, desktop and mobile apps were doubling roughly every 45 days. And this was while Claude chat availability climbed from 99.76% to 99.988%, and revert rates dropped roughly two-thirds. By October 2026 Anthropic were running roughly 43,000 concurrent agents alongside 5,300 employees. Across 14 internal tests [a 100-agent team reached 95% of its target](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=13) roughly ten times faster than a 10-agent team, while spending only 1.14x as many output tokens.
+
+<a href={agentHours.src} class="block cursor-zoom-in">
+  <Figure
+    src={agentHours}
+    alt="By autumn 2026, Anthropic’s agent hours were 500 times their autumn 2025 level, while headcount was 2.7 times as high. The vertical axis uses a logarithmic scale."
+  />
+</a>
 
 Once you have a good, working verifier, you can trade a small amount of compute for a 10x speedup.
 
