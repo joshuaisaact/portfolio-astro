@@ -6,6 +6,7 @@ excerpt: "We like to say we love deleting code, but in practice, we mainly love 
 
 import Figure from '../../components/Figure.astro';
 import PrVelocity from '../../components/blog-articles/PrVelocity.astro';
+import DarkFactory from '../../components/react/DarkFactory';
 import freehandBenchmarks from './freehand-benchmarks.png';
 import capabilityTrend from './anthropic-capability-trend.png';
 import agentHours from './anthropic-agent-hours.png';
@@ -56,6 +57,8 @@ It’s easy to pretend to be the smart alec in the corner watching other people�
 Over the past few months, I’ve been building what I’ve been pitching in our company as a small ‘dark factory’. Software factories have become a massively loaded term - ask three people what one is and you’ll get four definitions. But mine is simple - think of it as a loop.
 
 Deterministic triggers create tasks from logs, bug reports, tickets, etc. Tasks route into ‘lines’, each with a prompt, scope, and sandbox. At the end of a line is a collection of verifiers: unit tests, evals, and a triage agent that judges severity and what level of human review a PR needs.
+
+<DarkFactory client:visible />
 
 A good run looks mundane - an error spike causes an agent to pull a stack trace and recent commits, reproduces the error with failing unit tests, patches the issue, runs a test suite, then hands the diff to triage. If the PR doesn’t touch auth or billing, or doesn’t include any major database migrations, it’s a quick and easy skim and merge.
 
