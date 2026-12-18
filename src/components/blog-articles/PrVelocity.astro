@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import { Maximize2 } from "lucide-astro";
+import vercel from "../../data/blog/vercel-pr-velocity.png";
+import shopify from "../../data/blog/shopify-pr-velocity.png";
+
+const charts = [
+  {
+    company: "Vercel",
+    src: vercel,
+    alt: "Vercel’s weekly merged PRs rose towards the end of 2026. The four-week rate of high-severity incidents per merged PR fell from a peak of 0.45% to 0.02%.",
+  },
+  {
+    company: "Shopify",
+    src: shopify,
+    alt: "Shopify’s weekly merged PRs rose above 70,000 in November 2026. The four-week rate of bad and worst incidents fell from over 3 per 10,000 merged PRs in 2025 to 0.08.",
+  },
+];
+---
+
+<figure class="not-prose relative">
+  <fieldset class="flex gap-1 text-sm font-medium">
+    <legend class="sr-only">Merged pull requests and incident rates by company</legend>
+    {charts.map(({ company }, i) => (
+      <label class="cursor-pointer rounded-md px-4 py-2.5 hover:bg-gray-200 dark:hover:bg-gray-800 has-focus-visible:outline-2 outline-(--ink) outline-offset-2">
+        <input class="sr-only" type="radio" name="pr-velocity" value={company} checked={i === 0} />
+        {company}
+      </label>
+    ))}
+  </fieldset>
+  {charts.map(({ company, src, alt }) => (
+    <a href={src.src} data-company={company} class="mt-3 block cursor-zoom-in">
+      <span class="absolute right-0 top-0 flex h-10 items-center gap-1.5 text-sm text-gray-600 dark:text-gray-300">
+        Full size <Maximize2 size={14} aria-hidden="true" />
+      </span>
+      <Image
+        src={src}
+        alt={alt}
+        width={1280}
+        quality={90}
+        class="aspect-video w-full rounded-lg bg-black object-contain"
+      />
+    </a>
+  ))}
+</figure>
+
+<style>
+  label:has(input:checked) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  figure:has(input[value="Vercel"]:checked) a[data-company="Shopify"],
+  figure:has(input[value="Shopify"]:checked) a[data-company="Vercel"] {
+    display: none;
+  }
+</style>
