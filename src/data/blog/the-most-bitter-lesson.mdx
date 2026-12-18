@@ -54,21 +54,21 @@ Because all that complexity you built worked when you wrote it, deleting it neve
 
 It’s easy to pretend to be the smart alec in the corner watching other people’s architectures get pulled apart. So let me share a story about something I built myself, as I’m speaking from a position of experience, not purely as a critic from the sidelines.
 
-Over the past few months, I’ve been building what I’ve been pitching in our company as a small ‘dark factory’. Software factories have become a massively loaded term - ask three people what one is and you’ll get four definitions. But mine is simple - think of it as a loop.
+Over the past few months, I’ve been experimenting with building a small ‘dark factory’. Software factories have become a massively loaded term - ask three people what one is and you’ll get four definitions. But mine is simple - think of it as a loop.
 
 Deterministic triggers create tasks from logs, bug reports, tickets, etc. Tasks route into ‘lines’, each with a prompt, scope, and sandbox. At the end of a line is a collection of verifiers: unit tests, evals, and a triage agent that judges severity and what level of human review a PR needs.
 
 <DarkFactory client:visible />
 
-A good run looks mundane - an error spike causes an agent to pull a stack trace and recent commits, reproduces the error with failing unit tests, patches the issue, runs a test suite, then hands the diff to triage. If the PR doesn’t touch auth or billing, or doesn’t include any major database migrations, it’s a quick and easy skim and merge.
+A good run looks mundane - an error spike causes an agent to pull a stack trace and recent commits, reproduces the error with failing unit tests, patches the issue, runs a test suite, then hands the diff to triage. For a sufficiently low-risk change, that might mean a quick skim and merge. Something touching auth or billing deserves a closer look.
 
 A bad run is more illuminating. An agent scaffolded a narrow fix for something that could apply to many areas of the codebase (a classic fail-state of many LLMs), or the agent couldn’t reproduce the issue, or the agent wrote tests that didn’t actually test the fix.
 
-Pitching this factory to other engineers created an interesting (and unexpected) split.
+Talking to other engineers about this idea surfaced an interesting (and unexpected) split.
 
-Some jumped on it very quickly - they wanted leverage (and saw this could provide it quickly), copied an existing line, pointed it at a recurring operational headache, and loved having clean PRs show up quietly in the background for review.
+Some immediately saw the appeal. Take a recurring operational headache, point a line at it, and have clean PRs show up quietly in the background for review.
 
-But others were deeply hesitant.
+Others were more sceptical.
 
 That hesitation seemed to split into two camps. I think many of us, as engineers, still have a genuine unease with stepping outside of the inner loop. Most of us got into engineering (however late - for me it’s been a third career) because we like understanding things. We like to deeply understand our system, shape a diff, and know why every line of code is there. Stepping back to supervise a production line is a big trust exercise, even when it’s telling you all the tests and evals passed.
 
@@ -76,7 +76,7 @@ When agent output scales, staying inside the loop will stop being a realistic op
 
 The other camp was the de-harnessing argument I made above, pointed directly at my ‘dark factory’. If frontier models are getting better and better, won’t these separate, hand-prompted lines become a cage, rather than a crutch?
 
-In truth, I agree. Some of these lines probably are temporary crutches. And I wouldn’t be surprised if half of them get deleted early next year.
+In truth, I agree. Some of these lines probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
 
 The practical reason I kept them as separate lines is that it’s easier to improve something small. With distinct lines you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
 
