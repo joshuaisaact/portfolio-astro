@@ -8,12 +8,14 @@ const charts = [
   {
     company: "Vercel",
     src: vercel,
+    source: "https://x.com/rauchg/status/2133635805621129381",
     caption: "High-severity incidents as a percentage of merged PRs.",
     alt: "Vercel’s weekly merged PRs rose towards the end of 2026. The four-week rate of high-severity incidents per merged PR fell from a peak of 0.45% to 0.02%.",
   },
   {
     company: "Shopify",
     src: shopify,
+    source: "https://x.com/jmwind/status/2133007274528379291",
     caption: "‘Bad’ and ‘worst’ incidents per 10,000 merged PRs.",
     alt: "Shopify’s weekly merged PRs rose above 70,000 in November 2026. The four-week rate of bad and worst incidents fell from over 3 per 10,000 merged PRs in 2025 to 0.08.",
   },
@@ -45,9 +47,12 @@ const charts = [
     </a>
   ))}
   <figcaption class="chart-caption" aria-live="polite">
-    {charts.map(({ company, caption }) => (
+    {charts.map(({ company, caption, source }) => (
       <span data-company={company}>
-        {company} · {caption}
+        <a class="text-link" href={source}>
+          {company}
+        </a>{" "}
+        · {caption}
       </span>
     ))}
   </figcaption>
