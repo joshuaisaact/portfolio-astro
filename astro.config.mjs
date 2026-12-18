@@ -12,16 +12,6 @@ import react from "@astrojs/react";
 export default defineConfig({
   site: "https://joshtuddenham.dev",
   integrations: [
-    {
-      name: "local-prototypes",
-      hooks: {
-        "astro:config:setup"({ command, injectRoute }) {
-          if (command === "dev") {
-            injectRoute({ pattern: "/prototypes", entrypoint: "./src/prototypes/index.astro" });
-          }
-        },
-      },
-    },
     mdx({
       syntaxHighlight: "shiki",
       shikiConfig: {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./DarkFactory.css";
 
 const stages = {
@@ -131,10 +131,20 @@ export default function DarkFactory() {
   const [selected, select] = useState<Stage>("Telemetry");
   const [run, setRun] = useState<{ trigger: Trigger; step: number; id: number } | null>(null);
   const step = run && workflow(run.trigger)[run.step];
+  const duration = step?.wire ? step.pause + step.travel : 0;
   const active = step?.stage ?? selected;
   const failed = step?.wire === "retry";
   const passed =
     step?.wire === "triage" || step?.stage === "Triage" || step?.stage === "Human review";
+
+  // The diagram still advances in themes that disable CSS animations.
+  useEffect(() => {
+    if (!run || !duration) return;
+    const timer = window.setTimeout(() => {
+      setRun({ ...run, step: run.step + 1 });
+    }, duration);
+    return () => window.clearTimeout(timer);
+  }, [run, duration]);
 
   function choose(name: Stage) {
     select(name);
@@ -204,7 +214,6 @@ export default function DarkFactory() {
               animationDuration: `${step.travel}ms`,
               animationDelay: `${step.pause}ms`,
             }}
-            onAnimationEnd={() => setRun({ ...run, step: run.step + 1 })}
           />
         )}
       </svg>

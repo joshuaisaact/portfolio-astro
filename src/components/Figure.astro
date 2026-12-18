@@ -17,14 +17,18 @@ const imageProps = {
   class:
     "rounded-lg max-w-full h-auto outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10",
   loading: "lazy",
-  width: 800,
+  width: zoomable ? Math.min(src.width, 1008) : 800,
 } as const;
 ---
 
 <figure class:list={["my-8 flex flex-col items-center", className]}>
   {zoomable ? (
     <a href={src.src} class="not-prose block max-w-full cursor-zoom-in">
-      <Image {...imageProps} />
+      <Image
+        {...imageProps}
+        densities={src.width >= imageProps.width * 2 ? [1, 2] : undefined}
+        quality={90}
+      />
     </a>
   ) : (
     <Image {...imageProps} />

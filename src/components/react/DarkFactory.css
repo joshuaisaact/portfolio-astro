@@ -137,7 +137,7 @@
   stroke-width: 2;
   animation-name: factory-travel;
   animation-timing-function: ease-in-out;
-  animation-fill-mode: backwards;
+  animation-fill-mode: both;
 }
 @keyframes factory-travel {
   from {
@@ -225,6 +225,42 @@
   .factory-retry {
     left: 214px;
     top: 214px;
+  }
+}
+/* Ceefax normally scales all text with the viewport. Keep the labels inside the SVG grid. */
+.theme-ceefax .factory-map {
+  --theme-5: var(--ceefax-yellow);
+}
+.theme-ceefax .factory-map span,
+.theme-ceefax .factory-map small {
+  font-size: 13px !important;
+}
+.theme-ceefax .factory-map button {
+  padding-inline: 0;
+  justify-content: center;
+}
+.theme-ceefax .factory-map button[aria-pressed="true"] {
+  color: var(--ceefax-yellow) !important;
+  border-color: currentColor !important;
+  background: var(--ceefax-blue) !important;
+}
+.theme-ceefax .factory-map button svg {
+  color: inherit !important;
+}
+.theme-ceefax .factory-outcomes button:last-child {
+  border-style: dashed !important;
+}
+.theme-ceefax .factory-wires circle {
+  display: none;
+}
+@container (width >= 940px) {
+  .theme-ceefax .factory-map {
+    zoom: 1.5;
+  }
+}
+@container (width < 264px) {
+  .factory-map {
+    margin-inline: calc(50% - 132px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
