@@ -15,10 +15,10 @@
   margin: auto;
   display: grid;
   width: 580px;
-  height: 220px;
-  padding-top: 50px;
+  height: 244px;
+  padding-top: 44px;
   grid-template-columns: 160px 92px 92px 92px;
-  grid-template-rows: 100px;
+  grid-template-rows: 156px;
   column-gap: 48px;
   align-items: center;
 }
@@ -133,7 +133,7 @@
 .factory-retry {
   position: absolute;
   left: 324px;
-  top: 186px;
+  top: 208px;
   transform: translateX(-50%);
   font: 12px var(--font-mono);
   color: var(--quiet);
@@ -152,19 +152,23 @@
 @container (width < 596px) {
   .factory-map {
     width: 264px;
-    height: 382px;
+    height: 402px;
     padding-top: 40px;
     grid-template-columns: 1fr;
-    grid-template-rows: 44px 50px 48px 40px 48px 40px 48px;
+    grid-template-rows: 64px 50px 48px 40px 48px 40px 48px;
     justify-items: center;
   }
   .factory-inputs {
     width: 264px;
-    grid-template-columns: 128px 128px;
-    gap: 8px;
+    grid-template-columns: repeat(3, 84px);
+    gap: 6px;
   }
   .factory-inputs button {
-    padding-inline: 8px;
+    height: 64px;
+    padding-inline: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
   }
   .factory-map > button {
     width: 128px;
@@ -192,7 +196,7 @@
   }
   .factory-retry {
     left: 214px;
-    top: 194px;
+    top: 214px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -7,10 +7,13 @@ const stages = {
     detail:
       "An error spike crosses a threshold. A rule opens a task with the stack trace and recent commits.",
   },
-  "Linear tickets": {
+  Linear: {
     icon: "M3 12a9 9 0 0 0 9 9M3.4 8.9l11.7 11.7M5.2 5.9l12.9 12.9M7.9 3.9a9 9 0 0 1 12.2 12.2Z",
-    detail:
-      "A ticket marked for the factory becomes a task. Its description and acceptance criteria go to the agent.",
+    detail: "A new bug report opens a task.",
+  },
+  Slack: {
+    icon: "M9 2a2 2 0 0 0 0 4h2V4a2 2 0 0 0-2-2ZM4 7a2 2 0 0 0 0 4h5a2 2 0 0 0 0-4ZM22 9a2 2 0 0 0-4 0v2h2a2 2 0 0 0 2-2ZM17 4a2 2 0 0 0-4 0v5a2 2 0 0 0 4 0ZM15 22a2 2 0 0 0 0-4h-2v2a2 2 0 0 0 2 2ZM20 17a2 2 0 0 0 0-4h-5a2 2 0 0 0 0 4ZM2 15a2 2 0 0 0 4 0v-2H4a2 2 0 0 0-2 2ZM7 20a2 2 0 0 0 4 0v-5a2 2 0 0 0-4 0Z",
+    detail: "A flagged message opens a task.",
   },
   Agent: {
     icon: "M4 5l7 7-7 7m9 0h7",
@@ -31,26 +34,30 @@ const stages = {
 
 type Stage = keyof typeof stages;
 
-type Trigger = "Telemetry" | "Linear tickets";
+const triggers = ["Telemetry", "Linear", "Slack"] as const;
+type Trigger = (typeof triggers)[number];
 type Wire = Trigger | "check" | "retry" | "review";
+const wires: Wire[] = [...triggers, "check", "retry", "review"];
 
 // The dot follows the very same paths as the printed lines, in grid pixels.
 const landscape = {
-  Telemetry: "M144 72H162Q174 72 174 84V88Q174 100 186 100H207",
-  "Linear tickets": "M144 128H162Q174 128 174 116V112Q174 100 186 100H207",
-  check: "M300 100H347",
-  retry: "M394 141V168Q394 180 382 180H266Q254 180 254 168V142",
-  review: "M440 100H487",
-  arrows: "M202 95l5 5-5 5M342 95l5 5-5 5M482 95l5 5-5 5M249 147l5-5 5 5",
+  Telemetry: "M144 66H162Q174 66 174 78V110Q174 122 186 122H207",
+  Linear: "M144 122H207",
+  Slack: "M144 178H162Q174 178 174 166V134Q174 122 186 122H207",
+  check: "M300 122H347",
+  retry: "M394 163V190Q394 202 382 202H266Q254 202 254 190V164",
+  review: "M440 122H487",
+  arrows: "M202 117l5 5-5 5M342 117l5 5-5 5M482 117l5 5-5 5M249 169l5-5 5 5",
 };
 
 const portrait = {
-  Telemetry: "M64 84V96Q64 106 74 106H122Q132 106 132 116V133",
-  "Linear tickets": "M200 84V96Q200 106 190 106H142Q132 106 132 116V133",
-  check: "M132 182V221",
-  retry: "M196 246H232Q244 246 244 234V170Q244 158 232 158H197",
-  review: "M132 270V309",
-  arrows: "M127 128l5 5 5-5M127 216l5 5 5-5M127 304l5 5 5-5M202 153l-5 5 5 5",
+  Telemetry: "M42 104V116Q42 126 52 126H122Q132 126 132 136V153",
+  Linear: "M132 104V153",
+  Slack: "M222 104V116Q222 126 212 126H142Q132 126 132 136V153",
+  check: "M132 202V241",
+  retry: "M196 266H232Q244 266 244 254V190Q244 178 232 178H197",
+  review: "M132 290V329",
+  arrows: "M127 148l5 5 5-5M127 236l5 5 5-5M127 324l5 5 5-5M202 173l-5 5 5 5",
 };
 
 function workflow(trigger: Trigger) {
@@ -58,8 +65,7 @@ function workflow(trigger: Trigger) {
     {
       stage: trigger,
       wire: trigger,
-      detail:
-        trigger === "Telemetry" ? "An error spike opens a task." : "A new bug report opens a task.",
+      detail: trigger === "Telemetry" ? "An error spike opens a task." : stages[trigger].detail,
       pause: 250,
       travel: 750,
     },
@@ -109,8 +115,9 @@ export default function DarkFactory() {
 
   function choose(name: Stage) {
     select(name);
-    if (name === "Telemetry" || name === "Linear tickets") {
-      setRun((previous) => ({ trigger: name, step: 0, id: (previous?.id ?? 0) + 1 }));
+    const trigger = triggers.find((item) => item === name);
+    if (trigger) {
+      setRun((previous) => ({ trigger, step: 0, id: (previous?.id ?? 0) + 1 }));
     } else {
       setRun(null);
     }
@@ -120,6 +127,7 @@ export default function DarkFactory() {
     const result = name === "Verifiers" && (failed ? "failed" : passed ? "passed" : undefined);
     return (
       <button
+        key={name}
         type="button"
         aria-pressed={active === name}
         data-result={result || undefined}
@@ -127,6 +135,8 @@ export default function DarkFactory() {
       >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path
+            fill={name === "Slack" ? "currentColor" : undefined}
+            stroke={name === "Slack" ? "none" : undefined}
             d={
               result === "failed"
                 ? "M5 5L19 19M19 5L5 19"
@@ -143,15 +153,19 @@ export default function DarkFactory() {
 
   function wiring(layout: "landscape" | "portrait") {
     const paths = layout === "landscape" ? landscape : portrait;
-    const wires: Wire[] = ["Telemetry", "Linear tickets", "check", "retry", "review"];
+    const activeWire = step ? step.wire : triggers.find((item) => item === selected);
+    // Draw the active path last so its colour continues through the shared junction.
+    const ordered = activeWire
+      ? [...wires.filter((wire) => wire !== activeWire), activeWire]
+      : wires;
     return (
       <svg className={`factory-wires ${layout}`} aria-hidden="true">
-        {wires.map((wire) => (
+        {ordered.map((wire) => (
           <path
             key={wire}
             d={paths[wire]}
+            className={wire === activeWire ? "active" : undefined}
             strokeDasharray={wire === "retry" ? "3 4" : undefined}
-            className={wire === (step ? step.wire : selected) ? "active" : undefined}
           />
         ))}
         <path d={paths.arrows} />
@@ -177,8 +191,7 @@ export default function DarkFactory() {
         <div className="factory-map">
           <div className="factory-inputs" role="group" aria-label="Triggers">
             <span aria-hidden="true">Triggers</span>
-            {node("Telemetry")}
-            {node("Linear tickets")}
+            {triggers.map(node)}
           </div>
           {node("Agent")}
           {node("Verifiers")}
