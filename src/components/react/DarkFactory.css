@@ -14,12 +14,12 @@
   position: relative;
   margin: auto;
   display: grid;
-  width: 580px;
+  width: 604px;
   height: 244px;
   padding-top: 44px;
-  grid-template-columns: 160px 92px 92px 92px;
+  grid-template-columns: 132px 76px 76px 76px 116px;
   grid-template-rows: 156px;
-  column-gap: 48px;
+  column-gap: 32px;
   align-items: center;
 }
 .factory button {
@@ -61,10 +61,10 @@
 .factory-inputs {
   position: relative;
   display: grid;
-  width: 144px;
+  width: 122px;
   gap: 12px;
 }
-.factory-inputs span {
+.factory-inputs > span {
   position: absolute;
   bottom: calc(100% + 8px);
   color: var(--quiet);
@@ -75,12 +75,35 @@
   height: 44px;
   flex-direction: row;
   justify-content: start;
-  padding-inline: 12px;
+  padding-inline: 10px;
   white-space: nowrap;
 }
 .factory-inputs svg {
   width: 19px;
   height: 19px;
+}
+.factory-outcomes {
+  display: grid;
+  justify-self: end;
+  width: 104px;
+  gap: 12px;
+}
+.factory-outcomes button {
+  height: 72px;
+  gap: 4px;
+  line-height: 1.25;
+}
+.factory-outcomes svg {
+  width: 20px;
+  height: 20px;
+}
+.factory-outcomes button:last-child {
+  border-style: dashed;
+}
+.factory-outcomes small {
+  display: block;
+  color: var(--quiet);
+  font: 11px var(--font-mono);
 }
 .dark .factory {
   color-scheme: dark;
@@ -132,7 +155,7 @@
 }
 .factory-retry {
   position: absolute;
-  left: 324px;
+  left: 256px;
   top: 208px;
   transform: translateX(-50%);
   font: 12px var(--font-mono);
@@ -149,13 +172,13 @@
   margin-right: 0.4em;
   font-weight: 600;
 }
-@container (width < 596px) {
+@container (width < 616px) {
   .factory-map {
     width: 264px;
-    height: 402px;
+    height: 524px;
     padding-top: 40px;
     grid-template-columns: 1fr;
-    grid-template-rows: 64px 50px 48px 40px 48px 40px 48px;
+    grid-template-rows: 64px 50px 48px 40px 48px 40px 48px 50px 72px;
     justify-items: center;
   }
   .factory-inputs {
@@ -183,6 +206,11 @@
   }
   .factory-map > button:nth-of-type(3) {
     grid-row: 7;
+  }
+  .factory-outcomes {
+    grid-row: 9;
+    width: 264px;
+    grid-template-columns: 1fr 1fr;
   }
   .factory-map > button svg {
     width: 20px;

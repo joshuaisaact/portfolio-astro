@@ -25,10 +25,18 @@ const stages = {
     detail:
       "Tests and evals check the patch. Failures go back to the agent. If the checks pass, triage decides how much human review the change needs.",
   },
-  Review: {
-    icon: "M5 7v10m0-10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m0 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M19 17V9q0-4-4-4h-4m4-4-4 4 4 4m4 8a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",
+  Triage: {
+    icon: "M12 21v-5c0-5-7-5-7-10V3m-3 3 3-3 3 3m4 10c0-5 7-5 7-10V3m-3 3 3-3 3 3",
+    detail: "A triage agent assesses the risk of the change and decides how much review it needs.",
+  },
+  "Human review": {
+    icon: "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2",
     detail:
       "A reviewer gets the pull request and the evidence. A small fix might need a skim. A billing change calls for a closer look.",
+  },
+  "Auto-merge": {
+    icon: "M6 8v8m0-8a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm0 8a3 3 0 1 0 0 6 3 3 0 1 0 0-6ZM6 8q0 9 9 9m0 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z",
+    detail: "If enabled, low-risk changes could merge automatically once all required checks pass.",
   },
 };
 
@@ -36,18 +44,22 @@ type Stage = keyof typeof stages;
 
 const triggers = ["Telemetry", "Linear", "Slack"] as const;
 type Trigger = (typeof triggers)[number];
-type Wire = Trigger | "check" | "retry" | "review";
-const wires: Wire[] = [...triggers, "check", "retry", "review"];
+const outcomes = ["Human review", "Auto-merge"] as const;
+type Wire = Trigger | "check" | "retry" | "triage" | (typeof outcomes)[number];
+const wires: Wire[] = [...triggers, "check", "retry", "triage", ...outcomes];
 
 // The dot follows the very same paths as the printed lines, in grid pixels.
 const landscape = {
-  Telemetry: "M144 66H162Q174 66 174 78V110Q174 122 186 122H207",
-  Linear: "M144 122H207",
-  Slack: "M144 178H162Q174 178 174 166V134Q174 122 186 122H207",
-  check: "M300 122H347",
-  retry: "M394 163V190Q394 202 382 202H266Q254 202 254 190V164",
-  review: "M440 122H487",
-  arrows: "M202 117l5 5-5 5M342 117l5 5-5 5M482 117l5 5-5 5M249 169l5-5 5 5",
+  Telemetry: "M122 66H132Q142 66 142 76V112Q142 122 152 122H163",
+  Linear: "M122 122H163",
+  Slack: "M122 178H132Q142 178 142 168V132Q142 122 152 122H163",
+  check: "M240 122H271",
+  retry: "M310 163V190Q310 202 298 202H214Q202 202 202 190V164",
+  triage: "M348 122H379",
+  "Human review": "M456 112H468Q478 112 478 102V90Q478 80 488 80H499",
+  "Auto-merge": "M456 132H468Q478 132 478 142V154Q478 164 488 164H499",
+  arrows:
+    "M158 117l5 5-5 5M266 117l5 5-5 5M374 117l5 5-5 5M197 169l5-5 5 5M494 75l5 5-5 5M494 159l5 5-5 5",
 };
 
 const portrait = {
@@ -56,8 +68,11 @@ const portrait = {
   Slack: "M222 104V116Q222 126 212 126H142Q132 126 132 136V153",
   check: "M132 202V241",
   retry: "M196 266H232Q244 266 244 254V190Q244 178 232 178H197",
-  review: "M132 290V329",
-  arrows: "M127 148l5 5 5-5M127 236l5 5 5-5M127 324l5 5 5-5M202 173l-5 5 5 5",
+  triage: "M132 290V329",
+  "Human review": "M120 378V392Q120 402 110 402H73Q63 402 63 412V427",
+  "Auto-merge": "M144 378V392Q144 402 154 402H191Q201 402 201 412V427",
+  arrows:
+    "M127 148l5 5 5-5M127 236l5 5 5-5M127 324l5 5 5-5M202 173l-5 5 5 5M58 422l5 5 5-5M196 422l5 5 5-5",
 };
 
 function workflow(trigger: Trigger) {
@@ -92,13 +107,20 @@ function workflow(trigger: Trigger) {
     },
     {
       stage: "Verifiers",
-      wire: "review",
-      detail: "All checks pass. The patch is ready for review.",
+      wire: "triage",
+      detail: "All checks pass. The patch moves to triage.",
       pause: 900,
       travel: 520,
     },
     {
-      stage: "Review",
+      stage: "Triage",
+      wire: "Human review",
+      detail: "The patch touches billing, so it needs a human review.",
+      pause: 950,
+      travel: 750,
+    },
+    {
+      stage: "Human review",
       wire: null,
       detail: "The reviewer gets the pull request and the passing tests.",
     },
@@ -111,7 +133,8 @@ export default function DarkFactory() {
   const step = run && workflow(run.trigger)[run.step];
   const active = step?.stage ?? selected;
   const failed = step?.wire === "retry";
-  const passed = step?.wire === "review" || step?.stage === "Review";
+  const passed =
+    step?.wire === "triage" || step?.stage === "Triage" || step?.stage === "Human review";
 
   function choose(name: Stage) {
     select(name);
@@ -146,14 +169,17 @@ export default function DarkFactory() {
             }
           />
         </svg>
-        {name}
+        <span>
+          {name}
+          {name === "Auto-merge" && <small>(optional)</small>}
+        </span>
       </button>
     );
   }
 
   function wiring(layout: "landscape" | "portrait") {
     const paths = layout === "landscape" ? landscape : portrait;
-    const activeWire = step ? step.wire : triggers.find((item) => item === selected);
+    const activeWire = step?.wire ?? wires.find((wire) => wire === active);
     // Draw the active path last so its colour continues through the shared junction.
     const ordered = activeWire
       ? [...wires.filter((wire) => wire !== activeWire), activeWire]
@@ -165,7 +191,7 @@ export default function DarkFactory() {
             key={wire}
             d={paths[wire]}
             className={wire === activeWire ? "active" : undefined}
-            strokeDasharray={wire === "retry" ? "3 4" : undefined}
+            strokeDasharray={wire === "retry" || wire === "Auto-merge" ? "3 4" : undefined}
           />
         ))}
         <path d={paths.arrows} />
@@ -195,7 +221,10 @@ export default function DarkFactory() {
           </div>
           {node("Agent")}
           {node("Verifiers")}
-          {node("Review")}
+          {node("Triage")}
+          <div className="factory-outcomes" role="group" aria-label="Triage outcomes">
+            {outcomes.map(node)}
+          </div>
           {wiring("landscape")}
           {wiring("portrait")}
           <span className="factory-retry" aria-hidden="true">
