@@ -31,52 +31,167 @@ const stages = {
 
 type Stage = keyof typeof stages;
 
+type Trigger = "Telemetry" | "Linear tickets";
+type Wire = Trigger | "check" | "retry" | "review";
+
+// The dot follows the very same paths as the printed lines, in grid pixels.
+const landscape = {
+  Telemetry: "M144 72H162Q174 72 174 84V88Q174 100 186 100H207",
+  "Linear tickets": "M144 128H162Q174 128 174 116V112Q174 100 186 100H207",
+  check: "M300 100H347",
+  retry: "M394 141V168Q394 180 382 180H266Q254 180 254 168V142",
+  review: "M440 100H487",
+  arrows: "M202 95l5 5-5 5M342 95l5 5-5 5M482 95l5 5-5 5M249 147l5-5 5 5",
+};
+
+const portrait = {
+  Telemetry: "M64 84V96Q64 106 74 106H122Q132 106 132 116V133",
+  "Linear tickets": "M200 84V96Q200 106 190 106H142Q132 106 132 116V133",
+  check: "M132 182V221",
+  retry: "M196 246H232Q244 246 244 234V170Q244 158 232 158H197",
+  review: "M132 270V309",
+  arrows: "M127 128l5 5 5-5M127 216l5 5 5-5M127 304l5 5 5-5M202 153l-5 5 5 5",
+};
+
+function workflow(trigger: Trigger) {
+  return [
+    {
+      stage: trigger,
+      wire: trigger,
+      detail:
+        trigger === "Telemetry" ? "An error spike opens a task." : "A new bug report opens a task.",
+      pause: 250,
+      travel: 750,
+    },
+    {
+      stage: "Agent",
+      wire: "check",
+      detail: "The agent reproduces the bug and writes a patch.",
+      pause: 950,
+      travel: 520,
+    },
+    {
+      stage: "Verifiers",
+      wire: "retry",
+      detail: "A test fails. The agent gets the failure trace.",
+      pause: 1000,
+      travel: 1450,
+    },
+    {
+      stage: "Agent",
+      wire: "check",
+      detail: "The agent fixes the missed case and tries again.",
+      pause: 950,
+      travel: 520,
+    },
+    {
+      stage: "Verifiers",
+      wire: "review",
+      detail: "All checks pass. The patch is ready for review.",
+      pause: 900,
+      travel: 520,
+    },
+    {
+      stage: "Review",
+      wire: null,
+      detail: "The reviewer gets the pull request and the passing tests.",
+    },
+  ] as const;
+}
+
 export default function DarkFactory() {
   const [selected, select] = useState<Stage>("Telemetry");
+  const [run, setRun] = useState<{ trigger: Trigger; step: number; id: number } | null>(null);
+  const step = run && workflow(run.trigger)[run.step];
+  const active = step?.stage ?? selected;
+  const failed = step?.wire === "retry";
+  const passed = step?.wire === "review" || step?.stage === "Review";
+
+  function choose(name: Stage) {
+    select(name);
+    if (name === "Telemetry" || name === "Linear tickets") {
+      setRun((previous) => ({ trigger: name, step: 0, id: (previous?.id ?? 0) + 1 }));
+    } else {
+      setRun(null);
+    }
+  }
 
   function node(name: Stage) {
+    const result = name === "Verifiers" && (failed ? "failed" : passed ? "passed" : undefined);
     return (
-      <button type="button" aria-pressed={selected === name} onClick={() => select(name)}>
+      <button
+        type="button"
+        aria-pressed={active === name}
+        data-result={result || undefined}
+        onClick={() => choose(name)}
+      >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d={stages[name].icon} />
+          <path
+            d={
+              result === "failed"
+                ? "M5 5L19 19M19 5L5 19"
+                : result === "passed"
+                  ? "M3 12L9 18L21 5"
+                  : stages[name].icon
+            }
+          />
         </svg>
         {name}
       </button>
     );
   }
 
+  function wiring(layout: "landscape" | "portrait") {
+    const paths = layout === "landscape" ? landscape : portrait;
+    const wires: Wire[] = ["Telemetry", "Linear tickets", "check", "retry", "review"];
+    return (
+      <svg className={`factory-wires ${layout}`} aria-hidden="true">
+        {wires.map((wire) => (
+          <path
+            key={wire}
+            d={paths[wire]}
+            strokeDasharray={wire === "retry" ? "3 4" : undefined}
+            className={wire === (step ? step.wire : selected) ? "active" : undefined}
+          />
+        ))}
+        <path d={paths.arrows} />
+        {run && step?.wire && (
+          <circle
+            key={`${run.id}-${run.step}`}
+            r="5"
+            style={{
+              offsetPath: `path('${paths[step.wire]}')`,
+              animationDuration: `${step.travel}ms`,
+              animationDelay: `${step.pause}ms`,
+            }}
+            onAnimationEnd={() => setRun({ ...run, step: run.step + 1 })}
+          />
+        )}
+      </svg>
+    );
+  }
+
   return (
     <figure className="factory not-prose" aria-label="Dark factory workflow">
-      <div className="factory-map">
-        <div className="factory-inputs" role="group" aria-label="Triggers">
-          <span aria-hidden="true">Triggers</span>
-          {node("Telemetry")}
-          {node("Linear tickets")}
-        </div>
-        <div className="factory-join" aria-hidden="true">
-          <svg viewBox="0 0 60 100" preserveAspectRatio="none">
-            <path
-              className={selected === "Telemetry" ? "active" : ""}
-              d="M0 22H17Q27 22 27 32V40Q27 50 37 50"
-            />
-            <path
-              className={selected === "Linear tickets" ? "active" : ""}
-              d="M0 78H17Q27 78 27 68V60Q27 50 37 50"
-            />
-            <path d="M37 50H58" />
-          </svg>
-        </div>
-        {node("Agent")}
-        <span className="factory-link" aria-hidden="true" />
-        {node("Verifiers")}
-        <span className="factory-link" aria-hidden="true" />
-        {node("Review")}
-        <div className="factory-return" aria-hidden="true">
-          <span>retry</span>
+      <div className="factory-background">
+        <div className="factory-map">
+          <div className="factory-inputs" role="group" aria-label="Triggers">
+            <span aria-hidden="true">Triggers</span>
+            {node("Telemetry")}
+            {node("Linear tickets")}
+          </div>
+          {node("Agent")}
+          {node("Verifiers")}
+          {node("Review")}
+          {wiring("landscape")}
+          {wiring("portrait")}
+          <span className="factory-retry" aria-hidden="true">
+            retry
+          </span>
         </div>
       </div>
       <figcaption aria-live="polite" aria-atomic="true">
-        <strong>{selected}</strong> {stages[selected].detail}
+        <strong>{active}</strong> {step?.detail ?? stages[active].detail}
       </figcaption>
     </figure>
   );
