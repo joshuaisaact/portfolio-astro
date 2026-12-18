@@ -1,0 +1,181 @@
+.outer-loop {
+  --edge: color-mix(in srgb, var(--ink) 21%, transparent);
+  --wire: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --quiet: color-mix(in srgb, var(--ink) 74%, var(--paper));
+  container-type: inline-size;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.loop-map {
+  background: radial-gradient(var(--edge) 0.6px, transparent 0.8px) center / 14px 14px;
+  border-block: 1px solid var(--edge);
+}
+.loop-map > svg {
+  max-width: 592px;
+  width: 100%;
+  margin-inline: auto;
+  text-anchor: middle;
+  font-size: 14px;
+  font-weight: 500;
+  fill: currentColor;
+}
+.loop-map .loop-portrait {
+  display: none;
+  max-width: 328px;
+}
+.loop-label {
+  color: var(--quiet);
+  font: 12px var(--font-mono);
+  text-transform: lowercase;
+}
+.loop-node rect {
+  stroke: var(--edge);
+  fill: var(--paper);
+}
+.loop-node.active {
+  color: var(--theme-5);
+}
+.loop-node.kept {
+  color: light-dark(#21693f, #8ace9e);
+}
+.loop-node.discarded {
+  color: light-dark(#ae3428, #ff9686);
+}
+.dark .outer-loop {
+  color-scheme: dark;
+}
+.loop-node:is(.active, .kept, .discarded) rect {
+  stroke: currentColor;
+  fill: color-mix(in srgb, currentColor 9%, var(--paper));
+}
+.loop-map circle {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  animation: outer-travel 540ms ease-in-out 260ms both;
+}
+@keyframes outer-travel {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+.loop-controls {
+  margin-block: 1.25rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.loop-controls .loop-label {
+  margin-bottom: 0.375rem;
+}
+.loop-controls > div {
+  min-height: 4.35rem;
+}
+.loop-controls button {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  height: 44px;
+  width: 162px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--theme-5);
+  background: color-mix(in srgb, var(--theme-5) 7%, var(--paper));
+}
+.loop-controls button:hover {
+  border-color: currentColor;
+}
+.loop-controls button:focus-visible {
+  outline: 2px solid var(--theme-5);
+  outline-offset: 3px;
+}
+.outer-loop table {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 0.9375rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.outer-loop caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.8125rem;
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+.outer-loop tr {
+  border-bottom: 1px solid var(--edge);
+}
+.outer-loop th {
+  font-weight: 500;
+  text-align: inherit;
+}
+.outer-loop :is(td, th) {
+  padding-block: 0.375rem;
+}
+.outer-loop th:first-child {
+  text-align: left;
+}
+.outer-loop thead {
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+.outer-loop thead th {
+  vertical-align: bottom;
+}
+.outer-loop figcaption {
+  margin-top: 1rem;
+  min-height: 3em;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+.outer-loop strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+@container (width < 520px) {
+  .loop-map .loop-portrait {
+    display: block;
+  }
+  .loop-landscape {
+    display: none;
+  }
+  .loop-controls {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 1rem;
+  }
+  .loop-controls > div {
+    min-height: 0;
+  }
+  .outer-loop thead {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+  .outer-loop table {
+    font-size: 0.875rem;
+  }
+  .outer-loop th {
+    text-wrap: balance;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop-map circle {
+    animation: none;
+    display: none;
+  }
+}

@@ -2,15 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import DarkFactory from "../components/react/DarkFactory";
+import OuterLoop from "./OuterLoop";
 ---
 
 <Layout title="Prototypes | Josh Tuddenham">
   <Navbar />
   <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6 pt-10 sm:pt-14">
     <p class="label">prototypes / the most bitter lesson</p>
-    <h1 class="font-display text-4xl font-semibold tracking-tight mt-2 mb-6">
+    <h1 class="font-display text-4xl font-semibold tracking-tight mt-2 mb-5">Recursive looping</h1>
+    <OuterLoop client:load />
+    <h2 class="font-display text-2xl font-semibold tracking-tight mt-14 mb-6">
       Inside the dark factory
-    </h1>
+    </h2>
     <DarkFactory client:load />
   </main>
 </Layout>
