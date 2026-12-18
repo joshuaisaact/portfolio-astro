@@ -8,11 +8,13 @@ const charts = [
   {
     company: "Vercel",
     src: vercel,
+    caption: "High-severity incidents as a percentage of merged PRs.",
     alt: "Vercel’s weekly merged PRs rose towards the end of 2026. The four-week rate of high-severity incidents per merged PR fell from a peak of 0.45% to 0.02%.",
   },
   {
     company: "Shopify",
     src: shopify,
+    caption: "‘Bad’ and ‘worst’ incidents per 10,000 merged PRs.",
     alt: "Shopify’s weekly merged PRs rose above 70,000 in November 2026. The four-week rate of bad and worst incidents fell from over 3 per 10,000 merged PRs in 2025 to 0.08.",
   },
 ];
@@ -42,6 +44,13 @@ const charts = [
       />
     </a>
   ))}
+  <figcaption class="chart-caption" aria-live="polite">
+    {charts.map(({ company, caption }) => (
+      <span data-company={company}>
+        {company} · {caption}
+      </span>
+    ))}
+  </figcaption>
 </figure>
 
 <style>
@@ -55,8 +64,8 @@ const charts = [
     background: var(--color-gray-700);
   }
 
-  figure:has(input[value="Vercel"]:checked) a[data-company="Shopify"],
-  figure:has(input[value="Shopify"]:checked) a[data-company="Vercel"] {
+  figure:has(input[value="Vercel"]:checked) [data-company="Shopify"],
+  figure:has(input[value="Shopify"]:checked) [data-company="Vercel"] {
     display: none;
   }
 </style>
