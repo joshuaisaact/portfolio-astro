@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import DarkFactory from "../components/react/DarkFactory";
+---
+
+<Layout title="Prototypes | Josh Tuddenham">
+  <Navbar />
+  <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6 pt-10 sm:pt-14">
+    <p class="label">prototypes / the most bitter lesson</p>
+    <h1 class="font-display text-4xl font-semibold tracking-tight mt-2">Inside the dark factory</h1>
+    <p class="mt-3 mb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
+      Follow an error from the logs to a pull request. Try a different fix or select a stage to see
+      what the factory does next.
+    </p>
+    <DarkFactory client:load />
+    <p class="text-sm text-gray-600 dark:text-gray-400 mt-3">
+      Simulated runs. All three start with the same error.
+    </p>
+  </main>
+</Layout>
