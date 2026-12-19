@@ -3,7 +3,6 @@ import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
-import Subscribe from "../../components/Subscribe.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -98,8 +97,6 @@ const ogImage = post.data.featured_image
       <div class="prose prose-lg dark:prose-invert max-w-none">
         <Content />
       </div>
-
-      <Subscribe compact />
     </article>
   </main>
 </Layout>
