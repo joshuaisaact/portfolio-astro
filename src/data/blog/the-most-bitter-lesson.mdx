@@ -11,7 +11,7 @@ import freehandBenchmarks from './freehand-benchmarks.png';
 import capabilityTrend from './anthropic-capability-trend.png';
 import agentHours from './anthropic-agent-hours.png';
 
-Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, as models improve, all the intricate systems and harnesses built around them (using human knowledge) become a hindrance, rather than a help. All that matters in the long run is leveraging increasing computation.
+Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, the history of AI is littered with very clever people building very clever solutions to specific problems, only to eventually be beaten by general methods (like search and learning) that make better use of increasing computation.
 
 The article got (a lot) of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from memory builders, and people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
 
@@ -118,7 +118,7 @@ Told you this article was going places, didn’t I? The AI psychosis intensifies
 
 Before I turn this into a doom and gloom manifesto about the loss of engineers forever, it’s worth flagging the two places recursively improving software breaks.
 
-The first is that production software doesn’t exist in a closed-benchmark vacuum. Sutton’s Bitter Lesson assumes something fixed, cheap, and unambiguous. The maths progress we are seeing due to AI relies on Lean, which has quick to check and verify formal proofs. Teaching a machine Go gives it fixed rules. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
+The first is that production software doesn’t exist in a closed-benchmark vacuum. I’ve rather conveniently glossed over how my little factory decides whether it’s made itself any better. A lot of the progress we’re seeing in maths relies on Lean, which can mechanically verify formal proofs. Teaching a machine Go gives it fixed rules and a fairly unambiguous way of knowing if it’s won. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
 
 Even that feels less safe than it did six months ago. Between March and October, Anthropic saw open-ended work (where the person asking didn't really know what the answer looked like up front) go from 5% to 41% of successful sessions.
 
