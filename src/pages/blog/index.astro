@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import PostList from "../../components/PostList.astro";
 import { getCollection } from "astro:content";
+import { Rss } from "lucide-astro";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
@@ -16,9 +17,15 @@ const posts = (await getCollection("blog")).sort(
 >
   <Navbar />
   <main id="main-content" class="mx-auto max-w-2xl px-5 sm:px-6 pt-14 sm:pt-20">
-    <h1 class="font-display text-4xl text-gray-900 dark:text-gray-100 tracking-tight mb-10">
-      writing
-    </h1>
+    <div class="mb-10 flex items-center justify-between gap-4">
+      <h1 class="font-display text-4xl text-gray-900 dark:text-gray-100 tracking-tight">
+        writing
+      </h1>
+      <a href="/rss.xml" class="text-link inline-flex items-center gap-1.5 py-2 text-sm">
+        <Rss size={14} aria-hidden="true" />
+        RSS
+      </a>
+    </div>
     <PostList posts={posts} aria-label="All posts" />
   </main>
 </Layout>
