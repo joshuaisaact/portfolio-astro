@@ -1,0 +1,273 @@
+.factory {
+  container-type: inline-size;
+  --edge: color-mix(in srgb, var(--ink) 22%, transparent);
+  --wire: color-mix(in srgb, var(--ink) 53%, var(--paper));
+  --quiet: color-mix(in srgb, var(--ink) 75%, var(--paper));
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+.factory-background {
+  border-block: 1px solid var(--edge);
+  background: radial-gradient(var(--edge) 0.6px, transparent 0.8px) center / 14px 14px;
+}
+.factory-map {
+  position: relative;
+  margin: auto;
+  display: grid;
+  width: 604px;
+  height: 244px;
+  padding-top: 44px;
+  grid-template-columns: 132px 76px 76px 76px 116px;
+  grid-template-rows: 156px;
+  column-gap: 32px;
+  align-items: center;
+}
+.factory button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 82px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.factory svg {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.factory button:hover,
+.factory button[aria-pressed="true"] {
+  color: var(--theme-5);
+  border-color: currentColor;
+}
+.factory button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--theme-5) 9%, var(--paper));
+}
+.factory button:focus-visible {
+  outline: 2px solid var(--theme-5);
+  outline-offset: 3px;
+}
+.factory-inputs {
+  position: relative;
+  display: grid;
+  width: 122px;
+  gap: 12px;
+}
+.factory-inputs > span {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  color: var(--quiet);
+  font: 12px var(--font-mono);
+  text-transform: lowercase;
+}
+.factory-inputs button {
+  height: 44px;
+  flex-direction: row;
+  justify-content: start;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+.factory-inputs svg {
+  width: 19px;
+  height: 19px;
+}
+.factory-outcomes {
+  display: grid;
+  justify-self: end;
+  width: 104px;
+  gap: 12px;
+}
+.factory-outcomes button {
+  height: 72px;
+  gap: 4px;
+  line-height: 1.25;
+}
+.factory-outcomes svg {
+  width: 20px;
+  height: 20px;
+}
+.factory-outcomes button:last-child {
+  border-style: dashed;
+}
+.factory-outcomes small {
+  display: block;
+  color: var(--quiet);
+  font: 11px var(--font-mono);
+}
+.dark .factory {
+  color-scheme: dark;
+}
+.factory button[data-result="failed"] {
+  --theme-5: light-dark(#ae3428, #ff9686);
+}
+.factory button[data-result="passed"] {
+  --theme-5: light-dark(#21693f, #8ace9e);
+  color: var(--theme-5);
+  border-color: currentColor;
+}
+.factory .factory-wires {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  color: var(--wire);
+  stroke-width: 1.25;
+}
+.factory-wires.portrait {
+  display: none;
+}
+.factory-wires .active {
+  stroke: var(--theme-5);
+}
+.factory-wires circle {
+  fill: var(--theme-5);
+  stroke: var(--paper);
+  stroke-width: 2;
+  animation-name: factory-travel;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+@keyframes factory-travel {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+.factory-retry {
+  position: absolute;
+  left: 256px;
+  top: 208px;
+  transform: translateX(-50%);
+  font: 12px var(--font-mono);
+  color: var(--quiet);
+}
+.factory figcaption {
+  margin-top: 14px;
+  color: var(--quiet);
+  line-height: 1.55;
+  min-height: 4.65em;
+}
+.factory figcaption strong {
+  color: var(--ink);
+  margin-right: 0.4em;
+  font-weight: 600;
+}
+@container (width < 616px) {
+  .factory-map {
+    width: 264px;
+    height: 524px;
+    padding-top: 40px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 64px 50px 48px 40px 48px 40px 48px 50px 72px;
+    justify-items: center;
+  }
+  .factory-inputs {
+    width: 264px;
+    grid-template-columns: repeat(3, 84px);
+    gap: 6px;
+  }
+  .factory-inputs button {
+    height: 64px;
+    padding-inline: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .factory-map > button {
+    width: 128px;
+    height: 48px;
+    flex-direction: row;
+  }
+  .factory-map > button:first-of-type {
+    grid-row: 3;
+  }
+  .factory-map > button:nth-of-type(2) {
+    grid-row: 5;
+  }
+  .factory-map > button:nth-of-type(3) {
+    grid-row: 7;
+  }
+  .factory-outcomes {
+    grid-row: 9;
+    width: 264px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .factory-map > button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .factory-wires.landscape {
+    display: none;
+  }
+  .factory-wires.portrait {
+    display: block;
+  }
+  .factory-retry {
+    left: 214px;
+    top: 214px;
+  }
+}
+/* Ceefax normally scales all text with the viewport. Keep the labels inside the SVG grid. */
+.theme-ceefax .factory-map {
+  --theme-5: var(--ceefax-yellow);
+}
+.theme-ceefax .factory-map span,
+.theme-ceefax .factory-map small {
+  font-size: 13px !important;
+}
+.theme-ceefax .factory-map button {
+  padding-inline: 0;
+  justify-content: center;
+}
+.theme-ceefax .factory-map button[aria-pressed="true"] {
+  color: var(--ceefax-yellow) !important;
+  border-color: currentColor !important;
+  background: var(--ceefax-blue) !important;
+}
+.theme-ceefax .factory-map button svg {
+  color: inherit !important;
+}
+.theme-ceefax .factory-outcomes button:last-child {
+  border-style: dashed !important;
+}
+.theme-ceefax .factory-wires circle {
+  display: none;
+}
+@container (width >= 940px) {
+  .theme-ceefax .factory-map {
+    zoom: 1.5;
+  }
+}
+@container (width < 264px) {
+  .factory-map {
+    margin-inline: calc(50% - 132px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .factory-wires circle {
+    visibility: hidden;
+  }
+  .factory button {
+    transition: none;
+  }
+}

@@ -5,21 +5,45 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   title?: string;
+  source?: { label: string; href: string };
+  zoomable?: boolean;
+  class?: string;
 }
 
-const { src, alt, title } = Astro.props;
+const { src, alt, title, source, zoomable, class: className } = Astro.props;
+const imageProps = {
+  src,
+  alt,
+  class:
+    "rounded-lg max-w-full h-auto outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10",
+  loading: "lazy",
+  width: zoomable ? Math.min(src.width, 1008) : 800,
+} as const;
 ---
 
-<figure class="my-8 flex flex-col items-center">
-  <Image
-    src={src}
-    alt={alt}
-    class="rounded-lg max-w-full h-auto outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-    loading="lazy"
-    width={800}
-  />
+<figure class:list={["my-8 flex flex-col items-center", className]}>
+  {zoomable ? (
+    <a href={src.src} class="not-prose block max-w-full cursor-zoom-in">
+      <Image
+        {...imageProps}
+        densities={src.width >= imageProps.width * 2 ? [1, 2] : undefined}
+        quality={90}
+      />
+    </a>
+  ) : (
+    <Image {...imageProps} />
+  )}
   {title && (
-    <figcaption class="text-center text-sm text-gray-400 dark:text-white mt-2 italic">
+    <figcaption
+      class:list={[
+        source ? "chart-caption" : "text-center text-sm text-gray-400 dark:text-white mt-2 italic",
+      ]}
+    >
+      {source && (
+        <>
+          <a href={source.href}>{source.label}</a> ·{" "}
+        </>
+      )}
       {title}
     </figcaption>
   )}

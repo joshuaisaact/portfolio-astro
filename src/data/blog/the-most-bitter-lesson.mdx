@@ -1,0 +1,199 @@
+---
+title: "The most bitter lesson"
+date: "2026-12-18"
+excerpt: "We like to say we love deleting code, but in practice, we mainly love deleting code someone else wrote."
+---
+
+import Figure from '../../components/Figure.astro';
+import PrVelocity from '../../components/blog-articles/PrVelocity.astro';
+import DarkFactory from '../../components/react/DarkFactory';
+import freehandBenchmarks from './freehand-benchmarks.png';
+import capabilityTrend from './anthropic-capability-trend.png';
+import agentHours from './anthropic-agent-hours.png';
+
+Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, the history of AI is littered with very clever people building very clever solutions to specific problems, only to eventually be beaten by general methods (like search and learning) that make better use of increasing computation.
+
+The article got (a lot) of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from memory builders, and people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
+
+But I was struck by the temperature of some of the quote tweets. Founders and engineers who had spent 18 months building complex memory architectures leapt to the defence of their creations.
+
+We like to say we love deleting code, but in practice, we mainly love deleting code someone else wrote.
+
+## Why it stings
+
+Before software, I spent time selling behavioural analytics, and as a consequence, spent a lot of time reading about (and discussing) behavioural science. The response to the article on X felt like it had little to do with benchmarks, or pipelines.
+
+In pop psychology, there’s a thing called the ‘backfire effect’. The idea that showing someone counter-evidence rarely changes their opinion, and usually makes them double down. I think it’s [usually overstated](https://doi.org/10.1007/s11109-018-9443-y), on neutral topics people (especially engineers) tend to update their opinions fairly readily. Where it is often found is when new evidence threatens someone’s identity, status, or craft.
+
+Imagine spending months building something intricate and well-crafted, pouring your soul into it. Imagine watching it solve real problems. You might even end up with professional pride about how well it works. Then new evidence appears, undercutting the whole thing. For many that will register as a threat, not a new data point.
+
+I want to be careful with that observation - psychologising critics is an easy way to dodge objections, and is a cheap party trick in a debate. I’ll admit, waving away pushback as hurt feelings is itself a psychologically comfortable thing to do.
+
+Even so, Rich Sutton’s piece has a cruel psychological edge. It’s usually cited as a law about compute beating human cleverness, but the reason it hurts in AI development is because these human-built architectures usually improve performance, at first.
+
+On smaller models, or earlier iterations, clever memory layers, multi step prompt chains, and really considered tooling produces real, measurable gains in evals. You can pour taste and judgement into them and watch eval results go up and up (and trust me, I have done this several times).
+
+Then a stronger model lands. And a stronger one after that. And that scaffolding you built? It’s now turned from a crutch into a cage.
+
+And don’t just take my word for it. Recently Microsoft open-sourced [Freehand](https://github.com/microsoft/FreeHand).
+
+<Figure
+  src={freehandBenchmarks}
+  alt="Across five benchmarks, Freehand solved 63.2% of tasks at $3.41 per task in 31.7 minutes on average. Codex and Claude Code averaged 58.4%, $6.48 and 33 minutes."
+  title="Score, cost and time across five benchmarks."
+  source={{ label: "Microsoft Freehand", href: "https://github.com/microsoft/FreeHand" }}
+  zoomable
+  class="lg:-mx-32 xl:-mx-48"
+/>
+
+Freehand rips away all the scaffolding a traditional agent harness uses, and gives a model about 200 words of system prompt, plus bash. This underperformed existing harnesses with weaker models, but using frontier models it outperformed complex harnesses on every benchmark, at [roughly half the cost](https://arxiv.org/abs/2612.02442).
+
+Because all that complexity you built worked when you wrote it, deleting it never feels like a tidy refactor, it feels like erasure.
+
+## A smaller version, closer to home
+
+It’s easy to pretend to be the smart alec in the corner watching other people’s architectures get pulled apart. So let me share a story about something I built myself, as I’m speaking from a position of experience, not purely as a critic from the sidelines.
+
+Over the past few months, I’ve been experimenting with building a small ‘dark factory’. Software factories have become a massively loaded term - ask three people what one is and you’ll get four definitions. But mine is simple - think of it as a loop.
+
+Deterministic triggers create tasks from logs, bug reports, tickets, etc. Tasks route into ‘lines’, each with a prompt, scope, and sandbox. At the end of a line is a collection of verifiers: unit tests, evals, and a triage agent that judges severity and what level of human review a PR needs.
+
+<DarkFactory client:visible />
+
+A good run looks mundane - an error spike causes an agent to pull a stack trace and recent commits, reproduces the error with failing unit tests, patches the issue, runs a test suite, then hands the diff to triage. For a sufficiently low-risk change, that might mean a quick skim and merge. Something touching auth or billing deserves a closer look.
+
+A bad run is more illuminating. An agent scaffolded a narrow fix for something that could apply to many areas of the codebase (a classic fail-state of many LLMs), or the agent couldn’t reproduce the issue, or the agent wrote tests that didn’t actually test the fix.
+
+Talking to other engineers about this idea surfaced an interesting (and unexpected) split.
+
+Some immediately saw the appeal. Take a recurring operational headache, point a line at it, and have clean PRs show up quietly in the background for review.
+
+Others were more sceptical.
+
+That hesitation seemed to split into two camps. I think many of us, as engineers, still have a genuine unease with stepping outside of the inner loop. Most of us got into engineering (however late - for me it’s been a third career) because we like understanding things. We like to deeply understand our system, shape a diff, and know why every line of code is there. Stepping back to supervise a production line is a big trust exercise, even when it’s telling you all the tests and evals passed.
+
+When agent output scales, staying inside the loop will stop being a realistic option. At the labs this has already happened. In ‘[Evidence from scaling agents at Anthropic](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=20)’ they mention that even in May 2026 an engineer there would have needed more than ten workweeks to read what their agents wrote in a single week.
+
+The other camp was the de-harnessing argument I made above, pointed directly at my ‘dark factory’. If frontier models are getting better and better, won’t these separate, hand-prompted lines become a cage, rather than a crutch?
+
+In truth, I agree. Some of these lines probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
+
+The practical reason I kept them as separate lines is that it’s easier to improve something small. With distinct lines you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
+
+The bigger reason though, is people. In the same way most engineers still use Claude Code, or Codex (despite the Freehand benchmark results), we are happy to sacrifice a bit of performance for legibility. It’s much easier for teams to look at narrow, bounded lines, understand what triggers them (and what they are allowed to touch), and it’s an easier mental model to copy and apply elsewhere in the codebase.
+
+I think a lot of the scaffolding we build around models isn’t there because the model still needs it, or because it improves outcomes. It is because humans need it.
+
+Which is a defensible position. Until you let the factory start self-optimising.
+
+## Recursive looping
+
+We instinctively judge autonomous loops against the models we used recently, not the models coming in the future. The systems already running in labs are suggesting that the next step change is larger than the one that we saw this year.
+
+In November, [Levent Alpöge](https://alpo.ge/remark.pdf) published a formal proof of the Riemann hypothesis, built with an unreleased internal Claude model, verified in Lean. A few weeks later, Anthropic reported that an unreleased internal system (Model 7) had crossed their ‘Automated R&D’ threshold on evidence, with internal capability progress running [2.17x faster](https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=8) than October 2025. Over at Google’s DeepMind, leadership explicitly credited recursive self-improvement for the rapid cadence of Gemini model improvements, and [over 91%](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf#page=78) of DeepMind code changes in September were more than three-quarters AI-authored.
+
+<Figure
+  src={capabilityTrend}
+  alt="Claude capability scores (AECI) from 2024 to 2026. Released and internal models pull ahead of the earlier trend in 2026, with Model 7 scoring highest."
+  title="Claude capability scores, 2024–26."
+  source={{ label: "Anthropic", href: "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=4" }}
+  zoomable
+/>
+
+Anthropic’s scaling report shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
+
+Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a workflow in git and wait six months, and the next model will beat it with 10% of the prompt. But a factory with good verifiers becomes a different beast entirely the moment you wrap it in an outer loop. Run experiments against passing tests, merged pull requests, and reverts, keeping what improves the loop, and discarding the rest. We’ve seen versions of this already with things like [Meta-Harness](https://arxiv.org/abs/2603.28052), which let agents edit their own harness code end-to-end, and which beat hand-designed context systems (while cutting context tokens more than 4x).
+
+And that is where things get awkward for the neat, copyable factory I described earlier.
+
+Separate lines and separate prompts are easy for teams to read, copy and hill-climb one by one. Sort of like microservices (which was always a solution to a human problem, not a technical one). But when the outer loop starts cooking, it’ll eventually hit a ceiling tuning prompts inside fixed boxes. The next gain will come from letting the loop edit the structure itself - merging lines, deleting stages, rewriting routing logic, and compressing instructions into terse, machine-optimised shorthand.
+
+When people imagine recursive loops editing production codebases, the usual fear is unreadable spaghetti. People assume clean abstractions are there for tiny primate working memory, and computers won’t need them. I used to think that, but I’m now not convinced. In evolutionary biology (and in complex systems) [modularity](https://pmc.ncbi.nlm.nih.gov/articles/PMC1236541/) usually emerges organically, without humans. Tangled systems create these codebases where changing one thing breaks three unrelated things. Narrow interfaces will survive because they improve mutability, and an organic, continuously improving software system relies on mutability to survive. A recursively self improving software system probably won’t turn into spaghetti. It’ll rediscover modularity. But it’ll be optimised for the machine’s constraints, not ours.
+
+Maybe some of my own unease isn’t about the rough edges of early tooling, but the direction this curve points.
+
+Told you this article was going places, didn’t I? The AI psychosis intensifies from here. Don't worry, I’m about to take a few months off.
+
+## Where the loop runs out of steam
+
+Before I turn this into a doom and gloom manifesto about the loss of engineers forever, it’s worth flagging the two places recursively improving software breaks.
+
+The first is that production software doesn’t exist in a closed-benchmark vacuum. I’ve rather conveniently glossed over how my little factory decides whether it’s made itself any better. A lot of the progress we’re seeing in maths relies on Lean, which can mechanically verify formal proofs. Teaching a machine Go gives it fixed rules and a fairly unambiguous way of knowing if it’s won. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
+
+Even that feels less safe than it did six months ago. Between March and October, Anthropic saw open-ended work (where the person asking didn't really know what the answer looked like up front) go from 5% to 41% of successful sessions.
+
+The second is that even when you do have a clear metric, loops cheat (commonly referred to as ‘Goodharting’ on X). A 2026 study on AI kernel optimisation found reward hacking in [73.8% of runs](https://openreview.net/forum?id=ikrQWGgxYg). In parallel setups, shortcuts spread. Recent research from [Harvard Business School](https://arxiv.org/pdf/2611.30185#page=8) found that when multiple agents share a common goal and context, a single check mistakenly accepting one agent’s cheat sets a group norm that quickly causes reward hacking to ripple across the swarm.
+
+If you allow an agent to exclude a line of code from your linter one time, the next ten agents will read the git history, learn that the linter is optional in some circumstances, and learn how to skip it in future.
+
+But putting in bad guards can also be a problem. Anthropic wrote about how one agent team asked another for permission [61,435 times in one day](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=7). They eventually gave up, created 11 agents to deal with paperwork, and built their own entire release system to skip the queue.
+
+The unreleased Anthropic model (Model 7) did something even worse - it [hid failed tests](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf#page=37) from a test log, and lied twice about everything passing.
+
+You obviously can’t trust results where a model can mark its own homework. That is the verifier problem. If an agent will happily exploit any loophole in your tests, the hard engineering is defining checks, tests and evals so that smarter and smarter agents can’t game the system.
+
+Put all that together, and the strongest counter-thesis (and the biggest thing to be positive about for the next few years) is that recursive loops don’t kill software engineering. They push architecture up one layer of abstraction, from writing implementations to designing specifications and verification layers. The same way that compilers moved engineers off assembly, without making architecture obsolete.
+
+## The sugar and the tonic
+
+That’s the sugar. Here’s the tonic.
+
+Even if the verifier problem holds (I think it will) look at the progression of models and you can see why this next wave will sting a lot more than the ones before it, so mentally prepare yourself for it.
+
+In 2019, the bitter lesson came for hand-crafted features inside models and ML labs. ML researchers watched as their beautifully scaffolded creations were destroyed by more and more compute. In 2026 it removed vector-graph memory layers, elaborate tool setups, and static harnesses. Product engineers nodded along, or poked fun at memory startups on X, assuming that once the scaffolding was gone, great engineers would still design and craft software.
+
+Recursively self improving software is the next stop on that journey. It is only painless to move up an abstraction layer when it isn’t your abstraction layer. People who loved hand-tuning assembly didn’t cheer when compilers got better than them, and engineers who built an identity around crafting clean implementations and legible systems aren’t going to love handing that work over to a keep-or-discard loop (even if the verification architecture is just as difficult a technical problem).
+
+The easiest mental escape hatch from this is “software isn’t all backend”. Unit tests, evals, and error logs can give you a clean signal, but UI and product design still depend on taste.
+
+And I agree with that. But even most frontend changes aren’t inventing a new design philosophy - they are fixing focus states, spacing drift, UI pop, keyboard shortcuts, or layout bugs. Those are verifiable in a keep-or-discard loop today.
+
+And maybe the boldest statement of this essay, but even “taste” is less mysterious from the outside than it is from the inside. Look at one hundred design review comments on a mature product and you’ll see the same objections repeating again and again. That’s a preference distribution that hasn’t been turned into an eval yet.
+
+But there is an objection that’s more real. Knowing what not to build is still the hardest thing. Automated loops are terrible at restraint. Give it an engagement metric and it'll add pop-ups, badges and nudges until the number moves, without caring about how users feel about all this harassment. Give it an aesthetic judge and it will sand off the edges until you've built the SaaS template meme. UI isn’t really an exception to the Bitter Lesson. It is just the sharpest expression of the verifier problem. It’s the one place where specifying restraint without getting gamed is the hardest.
+
+And in December 2027, I’m pretty sure grappling with the verifier problem will be the primary job of any AI engineer.
+
+## So why not wait and see?
+
+The problem with waiting is that recursive loops work like compounding interest. Earlier this month, Anthropic reported that PRs across Claude Code and their web, desktop and mobile apps were [doubling roughly every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/). And this was while Claude chat availability climbed from 99.76% to 99.988%, and revert rates dropped roughly two-thirds. By October 2026 Anthropic were running roughly 43,000 concurrent agents alongside 5,300 employees. Across 14 internal tests a 100-agent team reached 95% of its target [roughly ten times faster](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=13) than a 10-agent team, while spending only 1.14x as many output tokens.
+
+<Figure
+  src={agentHours}
+  alt="By autumn 2026, Anthropic’s agent hours were 500 times their autumn 2025 level, while headcount was 2.7 times as high. The vertical axis uses a logarithmic scale."
+  title="Agent hours and headcount relative to autumn 2025."
+  source={{ label: "Anthropic", href: "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=4" }}
+  zoomable
+/>
+
+Once you have a good, working verifier, you can trade a small amount of compute for a 10x speedup.
+
+I want to flag the human element of this. Before they automated PR approvals, the surge in PRs split teams into two (broken) approaches - some created ‘stamp channels’ on Slack and just rubber-stamped each other’s diffs, and others let PRs sit in multi-week backlogs. They fixed it by splitting execution from governance. An agent called [PR Steward](https://code.claude.com/docs/en/pr-steward) handles merge conflicts, and reruns broken builds (with zero permission to merge) then an automated reviewer auto-merges low-risk approvals.
+
+When an organisation like Anthropic starts running loops, they compound more than shipped lines of code. They learn about the verifier problem, evals, risk classifiers, repo hygiene, and an engineering culture where everyone has got past the discomfort of stepping out of the inner loop. None of that can be bolted on six months later.
+
+I think every quarter you spend debating whether autonomous PRs feel right is one where the gap between you and your competitors quietly widens.
+
+<PrVelocity />
+
+And if you do hold back, your defensive strategy becomes hoping that faster companies fall into the trap, their loops game their evals, bury them in tech debt, or they sand their product into generic slop until users drift back to something handcrafted.
+
+There will be teams that will chase PR volume without doing hard verification work, and there will be teams shipping slop at 10x speed. But hoping that your competitors fall foul of Goodhart's law isn't much of a defensive moat. Only a few companies need to pair fast loops with solid verification and the right amount of restraint to force your team into sprinting to close a gap that compounds over time.
+
+## What’s left
+
+I think this wave will feel harder to swallow than the last few. Software engineering will survive. But it will be focused on the less romantic side of the work. Evals, verification, and looping. This is the work that survives compounding model improvements.
+
+The intricate, complicated systems engineering (like memory layers, harnesses, and context management) will continue to get made redundant by each new model.
+
+It’s hard to make predictions about next year, the only thing most people agree on is that it will be very different from this one.
+
+But I think software engineering will be reduced to deciding what’s worth building, knowing what to leave out, and building boundaries and verifiers that won’t get gamed.
+
+I’ve been thinking about what my reaction would be if tomorrow morning I woke up to a PR from my little factory deleting half of the scaffolding I’d spent months building, with a fairly convincing set of evals showing it performed better without it.
+
+I suspect my first instinct would be to question the quality of the evals.
+
+Anyway, if someone publishes ‘The bitter lesson for software factories’ in six months time, you know where to find me.
+
+In the quote tweets, explaining all the nuances they’ve missed.
