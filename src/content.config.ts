@@ -1,4 +1,4 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection, reference, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 const projects = defineCollection({
@@ -33,6 +33,7 @@ const blog = defineCollection({
       external_url: z.string().url().optional(),
       featured: z.boolean().optional(),
       excerpt: z.string(),
+      related: z.array(reference("blog")).min(2).max(3).optional(),
     }),
 });
 

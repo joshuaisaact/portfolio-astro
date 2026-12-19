@@ -1,8 +1,13 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntries, render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
+import Section from "../../components/Section.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -16,6 +21,14 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const related = post.data.related ?? [];
+const relatedPosts = await getEntries(related);
+const seen = new Set([post.id]);
+for (const [index, { id }] of related.entries()) {
+  if (!relatedPosts[index]) throw new Error(`Unknown related post "${id}" in "${post.id}".`);
+  if (seen.has(id)) throw new Error(`Duplicate or self link "${id}" in "${post.id}".`);
+  seen.add(id);
+}
 
 const formattedDate = new Date(post.data.date).toLocaleDateString("en-GB", {
   year: "numeric",
@@ -97,6 +110,28 @@ const ogImage = post.data.featured_image
       <div class="prose prose-lg dark:prose-invert max-w-none">
         <Content />
       </div>
+
+      {relatedPosts.length > 0 && (
+        <Section id="keep-reading" title="Keep reading">
+          <ul class="space-y-4 font-display text-lg leading-snug">
+            {relatedPosts.map(({ id, data }) => (
+              <li>
+                <a
+                  href={data.external_url ?? `/blog/${id}`}
+                  target={data.external_url ? "_blank" : undefined}
+                  rel={data.external_url ? "noopener" : undefined}
+                  class="text-link"
+                >
+                  {data.title}
+                  {data.external_url && (
+                    <span>{" "}↗<span class="sr-only"> (opens in a new tab)</span></span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </article>
   </main>
 </Layout>
