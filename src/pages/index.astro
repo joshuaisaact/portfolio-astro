@@ -2,7 +2,6 @@
 import Navbar from "../components/Navbar.astro";
 import PostList from "../components/PostList.astro";
 import ProjectList from "../components/ProjectList.astro";
-import Subscribe from "../components/Subscribe.astro";
 import Section from "../components/Section.astro";
 import Welcome from "../components/Welcome.astro";
 import Layout from "../layouts/Layout.astro";
@@ -32,6 +31,5 @@ const selectedPosts = (await getCollection("blog", (post) => post.data.featured)
     <Section id="projects" title="Projects">
       <ProjectList projects={projects} headingLevel="h3" />
     </Section>
-    <Subscribe />
   </main>
 </Layout>
