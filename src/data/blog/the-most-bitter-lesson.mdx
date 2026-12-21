@@ -57,9 +57,9 @@ Because all that complexity you built worked when you wrote it, deleting it neve
 
 It’s easy to pretend to be the smart alec in the corner watching other people’s architectures get pulled apart. So let me share a story about something I built myself, as I’m speaking from a position of experience, not purely as a critic from the sidelines.
 
-Over the past few months, I’ve been experimenting with building a small ‘dark factory’. Software factories have become a massively loaded term - ask three people what one is and you’ll get four definitions. But mine is simple - think of it as a loop.
+Over the past few months, I’ve been experimenting with automating some of the more mundane parts of software engineering. I’ve been rather grandly referring to this as my ‘dark factory’, but really it’s a handful of fairly simple feedback loops.
 
-Deterministic triggers create tasks from logs, bug reports, tickets, etc. Tasks route into ‘lines’, each with a prompt, scope, and sandbox. At the end of a line is a collection of verifiers: unit tests, evals, and a triage agent that judges severity and what level of human review a PR needs.
+Deterministic triggers create tasks from logs, bug reports, tickets, etc. Each type of task has its own workflow, with a prompt, scope, and sandbox. An agent attempts a fix, runs it against a set of verifiers (unit tests, evals, etc), and tries again if it fails. Once everything passes, a triage agent judges severity and decides how much human review a PR needs.
 
 <DarkFactory client:visible />
 
@@ -69,25 +69,25 @@ A bad run is more illuminating. An agent scaffolded a narrow fix for something t
 
 Talking to other engineers about this idea surfaced an interesting (and unexpected) split.
 
-Some immediately saw the appeal. Take a recurring operational headache, point a line at it, and have clean PRs show up quietly in the background for review.
+Some immediately saw the appeal. Take a recurring operational headache, point a loop at it, and have clean PRs show up quietly in the background for review.
 
 Others were more sceptical.
 
-That hesitation seemed to split into two camps. I think many of us, as engineers, still have a genuine unease with stepping outside of the inner loop. Most of us got into engineering (however late - for me it’s been a third career) because we like understanding things. We like to deeply understand our system, shape a diff, and know why every line of code is there. Stepping back to supervise a production line is a big trust exercise, even when it’s telling you all the tests and evals passed.
+That hesitation seemed to split into two camps. I think many of us, as engineers, still have a genuine unease with stepping outside of the inner loop. Most of us got into engineering (however late - for me it’s been a third career) because we like understanding things. We like to deeply understand our system, shape a diff, and know why every line of code is there. Stepping back to supervise an agent is a big trust exercise, even when it’s telling you all the tests and evals passed.
 
 When agent output scales, staying inside the loop will stop being a realistic option. At the labs this has already happened. In ‘[Evidence from scaling agents at Anthropic](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=20)’ they mention that even in May 2026 an engineer there would have needed more than ten workweeks to read what their agents wrote in a single week.
 
-The other camp was the de-harnessing argument I made above, pointed directly at my ‘dark factory’. If frontier models are getting better and better, won’t these separate, hand-prompted lines become a cage, rather than a crutch?
+The other camp was the de-harnessing argument I made above, pointed directly at my own setup. If frontier models are getting better and better, won’t these separate, hand-prompted workflows become a cage, rather than a crutch?
 
-In truth, I agree. Some of these lines probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
+In truth, I agree. Some of these workflows probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
 
-The practical reason I kept them as separate lines is that it’s easier to improve something small. With distinct lines you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
+The practical reason I kept them separate is that it’s easier to improve something small. With distinct workflows you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
 
-The bigger reason though, is people. In the same way most engineers still use Claude Code, or Codex (despite the Freehand benchmark results), we are happy to sacrifice a bit of performance for legibility. It’s much easier for teams to look at narrow, bounded lines, understand what triggers them (and what they are allowed to touch), and it’s an easier mental model to copy and apply elsewhere in the codebase.
+The bigger reason though, is people. In the same way most engineers still use Claude Code, or Codex (despite the Freehand benchmark results), we are happy to sacrifice a bit of performance for legibility. It’s much easier for teams to look at narrow, bounded workflows, understand what triggers them (and what they are allowed to touch), and it’s an easier mental model to copy and apply elsewhere in the codebase.
 
 I think a lot of the scaffolding we build around models isn’t there because the model still needs it, or because it improves outcomes. It is because humans need it.
 
-Which is a defensible position. Until you let the factory start self-optimising.
+Which is a defensible position. Until you let the agents start rewriting the workflows themselves.
 
 ## Recursive looping
 
@@ -105,11 +105,15 @@ In November, [Levent Alpöge](https://alpo.ge/remark.pdf) published a formal pro
 
 Anthropic’s scaling report shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
 
-Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a workflow in git and wait six months, and the next model will beat it with 10% of the prompt. But a factory with good verifiers becomes a different beast entirely the moment you wrap it in an outer loop. Run experiments against passing tests, merged pull requests, and reverts, keeping what improves the loop, and discarding the rest. We’ve seen versions of this already with things like [Meta-Harness](https://arxiv.org/abs/2603.28052), which let agents edit their own harness code end-to-end, and which beat hand-designed context systems (while cutting context tokens more than 4x).
+Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a workflow in git and wait six months, and the next model will beat it with 10% of the prompt.
 
-And that is where things get awkward for the neat, copyable factory I described earlier.
+So far, I’ve described a loop that improves a piece of code. But what happens if you point a second loop at the first one?
 
-Separate lines and separate prompts are easy for teams to read, copy and hill-climb one by one. Sort of like microservices (which was always a solution to a human problem, not a technical one). But when the outer loop starts cooking, it’ll eventually hit a ceiling tuning prompts inside fixed boxes. The next gain will come from letting the loop edit the structure itself - merging lines, deleting stages, rewriting routing logic, and compressing instructions into terse, machine-optimised shorthand.
+With good verifiers, you can have that outer loop run experiments against passing tests, merged pull requests, and reverts, keeping what improves the inner loop, and discarding the rest. We’ve seen versions of this already with things like [Meta-Harness](https://arxiv.org/abs/2603.28052), which let agents edit their own harness code end-to-end, and which beat hand-designed context systems (while cutting context tokens more than 4x).
+
+And that is where things get awkward for the neat, copyable setup I described earlier.
+
+Separate workflows and separate prompts are easy for teams to read, copy and hill-climb one by one. Sort of like microservices (which was always a solution to a human problem, not a technical one). But when the outer loop starts cooking, it’ll eventually hit a ceiling tuning prompts inside fixed boxes. The next gain will come from letting the loop edit the structure itself - merging workflows, deleting stages, rewriting routing logic, and compressing instructions into terse, machine-optimised shorthand.
 
 When people imagine recursive loops editing production codebases, the usual fear is unreadable spaghetti. People assume clean abstractions are there for tiny primate working memory, and computers won’t need them. I used to think that, but I’m now not convinced. In evolutionary biology (and in complex systems) [modularity](https://pmc.ncbi.nlm.nih.gov/articles/PMC1236541/) usually emerges organically, without humans. Tangled systems create these codebases where changing one thing breaks three unrelated things. Narrow interfaces will survive because they improve mutability, and an organic, continuously improving software system relies on mutability to survive. A recursively self improving software system probably won’t turn into spaghetti. It’ll rediscover modularity. But it’ll be optimised for the machine’s constraints, not ours.
 
@@ -121,7 +125,7 @@ Told you this article was going places, didn’t I? The AI psychosis intensifies
 
 Before I turn this into a doom and gloom manifesto about the loss of engineers forever, it’s worth flagging the two places recursively improving software breaks.
 
-The first is that production software doesn’t exist in a closed-benchmark vacuum. I’ve rather conveniently glossed over how my little factory decides whether it’s made itself any better. A lot of the progress we’re seeing in maths relies on Lean, which can mechanically verify formal proofs. Teaching a machine Go gives it fixed rules and a fairly unambiguous way of knowing if it’s won. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
+The first is that production software doesn’t exist in a closed-benchmark vacuum. I’ve rather conveniently glossed over how the outer loop decides whether it’s made itself any better. A lot of the progress we’re seeing in maths relies on Lean, which can mechanically verify formal proofs. Teaching a machine Go gives it fixed rules and a fairly unambiguous way of knowing if it’s won. Real engineering is figuring out what a spec ought to be, in a world of continuously shifting customer needs and product bets.
 
 Even that feels less safe than it did six months ago. Between March and October, Anthropic saw open-ended work (where the person asking didn't really know what the answer looked like up front) go from 5% to 41% of successful sessions.
 
@@ -193,10 +197,10 @@ It’s hard to make predictions about next year, the only thing most people agre
 
 But I think software engineering will be reduced to deciding what’s worth building, knowing what to leave out, and building boundaries and verifiers that won’t get gamed.
 
-I’ve been thinking about what my reaction would be if tomorrow morning I woke up to a PR from my little factory deleting half of the scaffolding I’d spent months building, with a fairly convincing set of evals showing it performed better without it.
+I’ve been thinking about what my reaction would be if tomorrow morning I woke up to a PR from one of my agents deleting half of the scaffolding I’d spent months building, with a fairly convincing set of evals showing it performed better without it.
 
 I suspect my first instinct would be to question the quality of the evals.
 
-Anyway, if someone publishes ‘The bitter lesson for software factories’ in six months time, you know where to find me.
+Anyway, if someone publishes ‘The bitter lesson for verifiers’ in six months’ time, you know where to find me.
 
 In the quote tweets, explaining all the nuances they’ve missed.

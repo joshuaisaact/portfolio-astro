@@ -221,7 +221,7 @@ export default function DarkFactory() {
   }
 
   return (
-    <figure className="factory not-prose" aria-label="Dark factory workflow">
+    <figure className="factory not-prose" aria-label="Bug-fixing feedback loop">
       <div className="factory-background">
         <div className="factory-map">
           <div className="factory-inputs" role="group" aria-label="Triggers">
