@@ -57,7 +57,7 @@ Because all that complexity you built worked when you wrote it, deleting it neve
 
 It’s easy to pretend to be the smart alec in the corner watching other people’s architectures get pulled apart. So let me share a story about something I built myself, as I’m speaking from a position of experience, not purely as a critic from the sidelines.
 
-Over the past few months, I’ve been experimenting with automating some of the more mundane parts of software engineering. I’ve been rather grandly referring to this as my little ‘software factory’, but really it’s a handful of fairly simple feedback loops.
+Over the past few months, I’ve been experimenting with automating some of the more mundane parts of software engineering. I’ve been rather grandly referring to this as my ‘dark factory’, but really it’s a handful of fairly simple feedback loops.
 
 Deterministic triggers create tasks from logs, bug reports, tickets, etc. Each type of task has its own workflow, with a prompt, scope, and sandbox. An agent attempts a fix, runs it against a set of verifiers (unit tests, evals, etc), and tries again if it fails. Once everything passes, a triage agent judges severity and decides how much human review a PR needs.
 
