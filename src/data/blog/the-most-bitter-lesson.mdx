@@ -14,23 +14,23 @@ import freehandBenchmarks from './freehand-benchmarks.png';
 import capabilityTrend from './anthropic-capability-trend.png';
 import agentHours from './anthropic-agent-hours.png';
 
-Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for focusing on retrieval and search, rather than write-time memory systems (like knowledge graphs, fact extractors, etc). Arjun borrowed the framing of Rich Sutton’s (now famous) 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, the history of AI is littered with very clever people building very clever solutions to specific problems, only to eventually be beaten by general methods (like search and learning) that make better use of increasing computation.
+Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for letting agents search their own logs instead of deciding up front which facts to extract and store. Arjun borrowed the framing of Rich Sutton’s 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, the history of AI is littered with clever people building clever solutions to specific problems, only to eventually be beaten by general methods (like search and learning) that make better use of increasing computation.
 
-The article got (a lot) of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from memory builders, and people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
+The article got a lot of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
 
-But I was struck by the temperature of some of the quote tweets. Founders and engineers who had spent 18 months building complex memory architectures leapt to the defence of their creations.
+But the temperature of some of the quote tweets surprised me. Founders and engineers who had spent 18 months building complex memory architectures leapt to the defence of their creations.
 
 We like to say we love deleting code, but in practice, we mainly love deleting code someone else wrote.
 
 ## Why it stings
 
-Before software, I spent time selling behavioural analytics, and as a consequence, spent a lot of time reading about (and discussing) behavioural science. The response to the article on X felt like it had little to do with benchmarks, or pipelines.
+The responses on X felt to me like they had little to do with benchmarks or pipelines. Before software, I spent time selling behavioural analytics, and as a consequence, spent a lot of time reading about and discussing behavioural science.
 
-In pop psychology, there’s a thing called the ‘backfire effect’. The idea that showing someone counter-evidence rarely changes their opinion, and usually makes them double down. I think it’s [usually overstated](https://doi.org/10.1007/s11109-018-9443-y), on neutral topics people (especially engineers) tend to update their opinions fairly readily. Where it is often found is when new evidence threatens someone’s identity, status, or craft.
+In pop psychology, there’s a thing called the ‘backfire effect’. The idea that showing someone counter-evidence can make them double down. I think it’s [usually overstated](https://doi.org/10.1007/s11109-018-9443-y). On neutral topics people (especially engineers) tend to update their opinions fairly readily. But how readily do we change our minds when the evidence threatens our identity, status, or craft?
 
 Imagine spending months building something intricate and well-crafted, pouring your soul into it. Imagine watching it solve real problems. You might even end up with professional pride about how well it works. Then new evidence appears, undercutting the whole thing. For many that will register as a threat, not a new data point.
 
-I want to be careful with that observation - psychologising critics is an easy way to dodge objections, and is a cheap party trick in a debate. I’ll admit, waving away pushback as hurt feelings is itself a psychologically comfortable thing to do.
+I want to be careful with that observation - psychologising critics is an easy way to dodge objections, and is a cheap trick in a debate. I’ll admit, waving away pushback as hurt feelings is itself a psychologically comfortable thing to do.
 
 Even so, Rich Sutton’s piece has a cruel psychological edge. It’s usually cited as a law about compute beating human cleverness, but the reason it hurts in AI development is because these human-built architectures usually improve performance, at first.
 
@@ -38,7 +38,7 @@ On smaller models, or earlier iterations, clever memory layers, multi step promp
 
 Then a stronger model lands. And a stronger one after that. And that scaffolding you built? It’s now turned from a crutch into a cage.
 
-And don’t just take my word for it. Recently Microsoft open-sourced [Freehand](https://github.com/microsoft/FreeHand).
+Recently Microsoft open-sourced [Freehand](https://github.com/microsoft/FreeHand).
 
 <Figure
   src={freehandBenchmarks}
@@ -49,23 +49,21 @@ And don’t just take my word for it. Recently Microsoft open-sourced [Freehand]
   class="lg:-mx-32 xl:-mx-48"
 />
 
-Freehand rips away all the scaffolding a traditional agent harness uses, and gives a model about 200 words of system prompt, plus bash. This underperformed existing harnesses with weaker models, but using frontier models it outperformed complex harnesses on every benchmark, at [roughly half the cost](https://arxiv.org/abs/2612.02442).
+Freehand rips away all the scaffolding a traditional agent harness uses, and gives a model about 200 words of system prompt, plus bash. With weaker models, Codex and Claude Code both beat Freehand on Terminal-Bench 4. With frontier models, Freehand beat them on all five benchmarks at [roughly half the cost](https://arxiv.org/abs/2612.02442) on average.
 
-Because all that complexity you built worked when you wrote it, deleting it never feels like a tidy refactor, it feels like erasure.
+Because all that complexity you built worked when you wrote it, deleting it feels less like a tidy refactor and more like erasure.
 
 ## A smaller version, closer to home
 
-It’s easy to pretend to be the smart alec in the corner watching other people’s architectures get pulled apart. So let me share a story about something I built myself, as I’m speaking from a position of experience, not purely as a critic from the sidelines.
+Over the past few months, I’ve been experimenting with automating some of the more mundane parts of software engineering. I’ve been rather grandly (or pompously, depending on who you ask) referring to this as my ‘dark factory’, but really it’s a handful of data-driven feedback loops.
 
-Over the past few months, I’ve been experimenting with automating some of the more mundane parts of software engineering. I’ve been rather grandly referring to this as my ‘dark factory’, but really it’s a handful of fairly simple feedback loops.
-
-Deterministic triggers create tasks from logs, bug reports, tickets, etc. Each type of task has its own workflow, with a prompt, scope, and sandbox. An agent attempts a fix, runs it against a set of verifiers (unit tests, evals, etc), and tries again if it fails. Once everything passes, a triage agent judges severity and decides how much human review a PR needs.
+Triggers create new tasks from logs, bug reports, tickets, etc. Each type of task has its own loop, with a prompt, scope, and sandbox. An agent attempts a fix, runs it against a set of verifiers (unit tests, evals, etc), and tries again if it fails. Once everything passes, a triage agent judges severity and decides how much human review a PR needs.
 
 <DarkFactory client:visible />
 
 A good run looks mundane - an error spike causes an agent to pull a stack trace and recent commits, reproduces the error with failing unit tests, patches the issue, runs a test suite, then hands the diff to triage. For a sufficiently low-risk change, that might mean a quick skim and merge. Something touching auth or billing deserves a closer look.
 
-A bad run is more illuminating. An agent scaffolded a narrow fix for something that could apply to many areas of the codebase (a classic fail-state of many LLMs), or the agent couldn’t reproduce the issue, or the agent wrote tests that didn’t actually test the fix.
+Even the bad runs tell you how to improve the loop. An agent might fix a bug in one place and miss the other five, fail to reproduce the issue, or write a test that passes even without the fix.
 
 Talking to other engineers about this idea surfaced an interesting (and unexpected) split.
 
@@ -77,17 +75,17 @@ That hesitation seemed to split into two camps. I think many of us, as engineers
 
 When agent output scales, staying inside the loop will stop being a realistic option. At the labs this has already happened. In ‘[Evidence from scaling agents at Anthropic](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=20)’ they mention that even in May 2026 an engineer there would have needed more than ten workweeks to read what their agents wrote in a single week.
 
-The other camp was the de-harnessing argument I made above, pointed directly at my own setup. If frontier models are getting better and better, won’t these separate, hand-prompted workflows become a cage, rather than a crutch?
+The other camp was the de-harnessing argument I made above, pointed directly at my own setup. If frontier models are getting better and better, won’t these separate, hand-prompted loops become a cage, rather than a crutch?
 
-In truth, I agree. Some of these workflows probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
+In truth, I agree. Some of these loops probably are temporary crutches. And I wouldn’t be surprised if half of them are redundant in six months.
 
-The practical reason I kept them separate is that it’s easier to improve something small. With distinct workflows you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
+The practical reason I kept them separate is that it’s easier to improve something small. With distinct loops you can iterate one prompt against one set of checks without accidentally regressing elsewhere, or breaking everything else. If you want multiple agents working in parallel, you want them working on small, verifiable problems, or else they tend to trip over each other.
 
-The bigger reason though, is people. In the same way most engineers still use Claude Code, or Codex (despite the Freehand benchmark results), we are happy to sacrifice a bit of performance for legibility. It’s much easier for teams to look at narrow, bounded workflows, understand what triggers them (and what they are allowed to touch), and it’s an easier mental model to copy and apply elsewhere in the codebase.
+The bigger reason though, is people. In the same way most engineers still use Claude Code, or Codex (despite the Freehand benchmark results), we are happy to sacrifice a bit of performance for legibility. It’s much easier for teams to look at narrow, bounded loops, understand what triggers them (and what they are allowed to touch), and it’s an easier mental model to copy and apply elsewhere in the codebase.
 
 I think a lot of the scaffolding we build around models isn’t there because the model still needs it, or because it improves outcomes. It is because humans need it.
 
-Which is a defensible position. Until you let the agents start rewriting the workflows themselves.
+Which is a defensible position. Until you let the agents start rewriting the loops themselves.
 
 ## Recursive looping
 
@@ -105,7 +103,7 @@ In November, [Levent Alpöge](https://alpo.ge/remark.pdf) published a formal pro
 
 Anthropic’s scaling report shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
 
-Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a workflow in git and wait six months, and the next model will beat it with 10% of the prompt.
+Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a loop in git and wait six months, and the next model will beat it with 10% of the prompt.
 
 So far, I’ve described a loop that improves a piece of code. But what happens if you point a second loop at the first one?
 
@@ -113,7 +111,7 @@ With good verifiers, you can have that outer loop run experiments against passin
 
 And that is where things get awkward for the neat, copyable setup I described earlier.
 
-Separate workflows and separate prompts are easy for teams to read, copy and hill-climb one by one. Sort of like microservices (which was always a solution to a human problem, not a technical one). But when the outer loop starts cooking, it’ll eventually hit a ceiling tuning prompts inside fixed boxes. The next gain will come from letting the loop edit the structure itself - merging workflows, deleting stages, rewriting routing logic, and compressing instructions into terse, machine-optimised shorthand.
+Separate loops and separate prompts are easy for teams to read, copy and hill-climb one by one. Sort of like microservices (which was always a solution to a human problem, not a technical one). But when the outer loop starts cooking, it’ll eventually hit a ceiling tuning prompts inside fixed boxes. The next gain will come from letting the loop edit the structure itself - merging loops, deleting stages, rewriting routing logic, and compressing instructions into terse, machine-optimised shorthand.
 
 When people imagine recursive loops editing production codebases, the usual fear is unreadable spaghetti. People assume clean abstractions are there for tiny primate working memory, and computers won’t need them. I used to think that, but I’m now not convinced. In evolutionary biology (and in complex systems) [modularity](https://pmc.ncbi.nlm.nih.gov/articles/PMC1236541/) usually emerges organically, without humans. Tangled systems create these codebases where changing one thing breaks three unrelated things. Narrow interfaces will survive because they improve mutability, and an organic, continuously improving software system relies on mutability to survive. A recursively self improving software system probably won’t turn into spaghetti. It’ll rediscover modularity. But it’ll be optimised for the machine’s constraints, not ours.
 
