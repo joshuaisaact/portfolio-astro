@@ -16,9 +16,11 @@ import freehandBenchmarks from './freehand-benchmarks.png';
 import capabilityTrend from './anthropic-capability-trend.png';
 import agentHours from './anthropic-agent-hours.png';
 
-Earlier this month an article did the rounds on X by Arjun Kumar: ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’. It made the case for letting agents search their own logs instead of deciding up front which facts to extract and store. Arjun borrowed the framing of Rich Sutton’s 2019 essay ‘[the bitter lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’ - paraphrased, the history of AI is littered with clever people building clever solutions to specific problems, only to eventually be beaten by general methods (like search and learning) that make better use of increasing computation.
+Arjun Kumar’s ‘[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)’ did the rounds on X earlier this month. He made the case for letting agents search their own logs instead of trying to guess up front what they’ll need to remember.
 
-The article got a lot of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
+The title is a nod to Rich Sutton’s 2019 essay ‘[The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)’. To paraphrase Sutton, the history of AI is littered with clever people building clever solutions to very specific problems. Given enough compute, general methods like search and learning tend to beat them.
+
+Arjun’s article got a lot of [pushback on X](https://x.com/samzliu/status/2128394785690206501), mainly from people building memory systems. Some of it was fair - append-only logs can’t easily distinguish current truth (‘I drive a Honda’ from 2023 next to ‘I sold the Honda’ in 2025) so you do need something to track the change in state of things over time. And some of their benchmarks could have been stronger (they topped out at 10 million tokens).
 
 But the temperature of some of the quote tweets surprised me. Founders and engineers who had spent 18 months building complex memory architectures leapt to the defence of their creations.
 
@@ -69,7 +71,7 @@ Even the bad runs tell you how to improve the loop. An agent might fix a bug in 
 
 Talking to other engineers about this idea surfaced an interesting (and unexpected) split.
 
-Some immediately saw the appeal. Take a recurring operational headache, point a loop at it, and have clean PRs show up quietly in the background for review.
+Some immediately saw the appeal. If I’m going to get the same alert for the third Monday in a row, I’d quite like it to come with a PR.
 
 Others were more sceptical.
 
@@ -124,8 +126,6 @@ Separate loops and separate prompts are easy for teams to read, copy and hill-cl
 When people imagine recursive loops editing production codebases, the usual fear is unreadable spaghetti. People assume clean abstractions are there for tiny primate working memory, and computers won’t need them. I used to think that, but I’m now not convinced. In evolutionary biology (and in complex systems) [modularity](https://pmc.ncbi.nlm.nih.gov/articles/PMC1236541/) usually emerges organically, without humans. Tangled systems create these codebases where changing one thing breaks three unrelated things. Narrow interfaces will survive because they improve mutability, and an organic, continuously improving software system relies on mutability to survive. A recursively self improving software system probably won’t turn into spaghetti. It’ll rediscover modularity. But it’ll be optimised for the machine’s constraints, not ours.
 
 Maybe some of my own unease isn’t about the rough edges of early tooling, but the direction this curve points.
-
-Told you this article was going places, didn’t I? The AI psychosis intensifies from here. Don't worry, I’m about to take a few months off.
 
 ## Where the loop runs out of steam
 
