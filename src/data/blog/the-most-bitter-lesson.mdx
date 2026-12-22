@@ -3,6 +3,7 @@ title: "The most bitter lesson"
 date: "2026-12-18"
 excerpt: "We like to say we love deleting code, but in practice, we mainly love deleting code someone else wrote."
 featured: true
+featured_image: "./the-most-bitter-lesson-clay.jpg"
 related:
   - compaction
   - agent-safety
@@ -102,7 +103,13 @@ In November, [Levent Alpöge](https://alpo.ge/remark.pdf) published a formal pro
   zoomable
 />
 
-Anthropic’s scaling report shows how model capability improvements sharply change what an autonomous loop is willing to touch. In a team of four agents tasked with speeding up model training, Opus 4.8 managed a 1.08x gain. Opus 5 hit 1.4x while leaving most of the code unchanged. Opus 5.5 rewrote large chunks of the codebase to hit 2.2x.
+Anthropic’s [scaling report](https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf#page=14) shows how model capability improvements sharply change what an autonomous loop is willing to touch. In one experiment, teams of four agents had three hours to speed up a single training step.
+
+| Model | Speedup | What changed |
+| --- | ---: | --- |
+| Opus 4.8 | 1.08x | Made one small improvement |
+| Opus 5 | 1.4x | Tuned settings, leaving most of the code alone |
+| Opus 5.5 | 2.2x | Rewrote large chunks of the training code |
 
 Which is basically me saying ‘I hear you, this loop will become a cage, if we let it’. Freeze a loop in git and wait six months, and the next model will beat it with 10% of the prompt.
 
@@ -140,7 +147,7 @@ You obviously can’t trust results where a model can mark its own homework. Tha
 
 Put all that together, and the strongest counter-thesis (and the biggest thing to be positive about for the next few years) is that recursive loops don’t kill software engineering. They push architecture up one layer of abstraction, from writing implementations to designing specifications and verification layers. The same way that compilers moved engineers off assembly, without making architecture obsolete.
 
-## The sugar and the tonic
+## When it’s your layer of abstraction
 
 That’s the sugar. Here’s the tonic.
 
@@ -174,7 +181,7 @@ The problem with waiting is that recursive loops work like compounding interest.
 
 Once you have a good, working verifier, you can trade a small amount of compute for a 10x speedup.
 
-I want to flag the human element of this. Before they automated PR approvals, the surge in PRs split teams into two (broken) approaches - some created ‘stamp channels’ on Slack and just rubber-stamped each other’s diffs, and others let PRs sit in multi-week backlogs. They fixed it by splitting execution from governance. An agent called [PR Steward](https://code.claude.com/docs/en/pr-steward) handles merge conflicts, and reruns broken builds (with zero permission to merge) then an automated reviewer auto-merges low-risk approvals.
+Before Anthropic automated PR approvals, the surge in PRs split teams into two (broken) approaches - some created ‘stamp channels’ on Slack and just rubber-stamped each other’s diffs, and others let PRs sit in multi-week backlogs. They fixed it by splitting execution from governance. An agent called [PR Steward](https://code.claude.com/docs/en/pr-steward) handles merge conflicts, and reruns broken builds (with zero permission to merge) then an automated reviewer auto-merges low-risk approvals.
 
 When an organisation like Anthropic starts running loops, they compound more than shipped lines of code. They learn about the verifier problem, evals, risk classifiers, repo hygiene, and an engineering culture where everyone has got past the discomfort of stepping out of the inner loop. None of that can be bolted on six months later.
 
@@ -188,7 +195,7 @@ There will be teams that will chase PR volume without doing hard verification wo
 
 ## What’s left
 
-I think this wave will feel harder to swallow than the last few. Software engineering will survive. But it will be focused on the less romantic side of the work. Evals, verification, and looping. This is the work that survives compounding model improvements.
+I think the bitter lessons coming in 2027 will feel harder to swallow than the last few. Software engineering will survive. But it will be focused on the less romantic side of the work. Evals, verification, and looping. This is the work that survives compounding model improvements.
 
 The intricate, complicated systems engineering (like memory layers, harnesses, and context management) will continue to get made redundant by each new model.
 
